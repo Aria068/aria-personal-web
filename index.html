@@ -201,18 +201,18 @@
       z-index: 5;
     }
 
-    /* 00 Intro: Right-Center flanked by Top GTM Focus Pill & Bottom Full-Title Papers Card */
-    .experience[data-planet="intro"]    .portal-wrap { left: 78.2%; top: 39.5%; width: min(172px, 14.8vw); }
-    /* 01 AdaL: Dead-Center Core surrounded by full 8-node 360° Orbital Ring! */
-    .experience[data-planet="adal"]     .portal-wrap { left: 50%; top: 48.5%; width: min(192px, 16vw); }
-    /* 02 Content: Left-Center flanked by Top Story Pill & Bottom Channel Mix Card! */
-    .experience[data-planet="content"]  .portal-wrap { left: 18%; top: 47%; width: min(188px, 16vw); }
-    /* 03 Events: Upper-Right cleanly below ticker and above right Polaroids! */
-    .experience[data-planet="events"]   .portal-wrap { left: 78%; top: 32%; width: min(186px, 15.8vw); }
-    /* 04 AutoFlow: Lower-Left cleanly below Node 01 and left of Research Papers Panel! */
-    .experience[data-planet="autoflow"] .portal-wrap { left: 18.5%; top: 65%; width: min(186px, 15.8vw); }
-    /* 05 Career: Upper-Left cleanly below ticker and above Core Skills Card! */
-    .experience[data-planet="career"]   .portal-wrap { left: 18%; top: 32%; width: min(186px, 15.8vw); }
+    /* 00 Intro: Balanced Upper-Right above spacious Research & GTM Stack card */
+    .experience[data-planet="intro"]    .portal-wrap { left: 76%; top: 32.5%; width: min(192px, 15.4vw); }
+    /* 01 AdaL: Dead-Center Core framed by Symmetric Left/Right 2+2 Powerhouse Arcs + Crown/Anchor */
+    .experience[data-planet="adal"]     .portal-wrap { left: 50%; top: 49%; width: min(196px, 15.8vw); }
+    /* 02 Content: Left-Upper-Center above Editorial Manifesto, left of Wide 2-Col Waterfall */
+    .experience[data-planet="content"]  .portal-wrap { left: 17%; top: 33.5%; width: min(192px, 15.4vw); }
+    /* 03 Events: Far Upper-Right above Full-Width 4-Polaroid Exhibition Gallery Shelf */
+    .experience[data-planet="events"]   .portal-wrap { left: 83%; top: 30.5%; width: min(178px, 14.4vw); }
+    /* 04 AutoFlow: Lower-Left beside Wide 72% Research & Papers Panel */
+    .experience[data-planet="autoflow"] .portal-wrap { left: 16.5%; top: 67%; width: min(184px, 15vw); }
+    /* 05 Career: Upper-Left above Core Competencies Card, beside Balanced 3-Col Terrace */
+    .experience[data-planet="career"]   .portal-wrap { left: 16.5%; top: 31%; width: min(184px, 15vw); }
 
     .portal-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; font-size: 13px; opacity: 0; text-shadow: 0 2px 12px rgba(0, 0, 0, .68); }
     .portal-heading strong { font-size: 16px; margin-left: 5px; }
@@ -428,13 +428,13 @@
     }
 
     .exp-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
-      font-family: var(--font-mono); font-size: 9.2px; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: rgba(255, 255, 255, .64); margin-bottom: 6px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .18);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255, 255, 255, .74); margin-bottom: 6px;
     }
-    .exp-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 8px #7cf4d4; }
-    .exp-pill.is-warm { background: rgba(255, 206, 154, .08); border-color: rgba(255, 208, 152, .24); color: rgba(255, 227, 191, .86); }
+    .exp-pill::before { content: ''; width: 5.5px; height: 5.5px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 8px #7cf4d4; }
+    .exp-pill.is-warm { background: rgba(255, 206, 154, .09); border-color: rgba(255, 208, 152, .26); color: rgba(255, 232, 202, .9); }
     .exp-pill.is-warm::before { background: #ffbe76; box-shadow: 0 0 8px #ffbe76; }
 
     .shimmer-text {
@@ -455,23 +455,23 @@
     .num-mono      { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; text-shadow: 0 0 22px rgba(139, 245, 218, .32); }
     .num-bold      { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; font-variant-numeric: tabular-nums; text-shadow: 0 6px 24px rgba(0, 0, 0, .48); }
 
-    .micro-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1.25; color: rgba(255, 255, 255, .56); margin-top: 4px; }
-    .serif-label { display: block; font-family: var(--font-serif); font-style: italic; font-size: 16px; line-height: 1.22; padding-right: .1em; color: rgba(255, 255, 255, .86); margin-top: 3px; }
-    .mono-label  { display: block; font-family: var(--font-mono); font-size: 9.8px; line-height: 1.3; letter-spacing: .08em; color: rgba(166, 250, 228, .82); margin-top: 4px; }
-    .node-desc   { margin: 5px 0 0; font-size: 12px; line-height: 1.46; color: rgba(255, 255, 255, .68); overflow-wrap: break-word; }
-    .node-desc strong { color: rgba(255, 255, 255, .96); font-weight: 600; }
+    .micro-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; line-height: 1.28; color: rgba(255, 255, 255, .66); margin-top: 4px; }
+    .serif-label { display: block; font-family: var(--font-serif); font-style: italic; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.24; padding-right: .1em; color: rgba(255, 255, 255, .9); margin-top: 3px; }
+    .mono-label  { display: block; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.32; letter-spacing: .07em; color: rgba(166, 250, 228, .88); margin-top: 5px; }
+    .node-desc   { margin: 6px 0 0; font-size: clamp(13.5px, 1vw, 15px); line-height: 1.48; color: rgba(255, 255, 255, .76); overflow-wrap: break-word; }
+    .node-desc strong { color: #fff; font-weight: 600; }
 
     /* =====================================================================
-       SCENE 00 · INTRO — HARMONIOUS 2-COLUMN GTM HERO + RIGHT PAPERS & PORTAL
-       Left 56%: Executive Hero (GTM Playbook) + 4-Cell GTM Impact Strip
-       Right 41%: Top GTM Focus Pill + Center-Right Portal + Bottom 3-Paper Card
+       SCENE 00 · INTRO — BALANCED 52/48 EDITORIAL SPLIT
+       Left 52%: Large-Font Hero + 3-Stat Bold KPI Bar
+       Right 48%: Upper Portal + Generous Bottom Papers & GTM Stack Card
        ===================================================================== */
     .layout-intro {
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
-      gap: clamp(18px, 2.2vw, 30px);
+      grid-template-columns: minmax(0, 52%) minmax(0, 1fr);
+      gap: clamp(20px, 2.4vw, 34px);
       align-items: stretch;
     }
 
@@ -479,7 +479,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       height: 100%;
       min-height: 0;
     }
@@ -489,98 +489,83 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
-      padding: clamp(14px, 1.8vh, 24px) clamp(18px, 2.2vw, 28px);
+      padding: clamp(16px, 2vh, 26px) clamp(20px, 2.4vw, 30px);
       border-radius: 24px;
       background:
         radial-gradient(ellipse at top, rgba(255, 255, 255, .05) 0%, transparent 65%),
-        linear-gradient(155deg, rgba(8, 14, 26, .62) 0%, rgba(5, 8, 16, .48) 100%);
+        linear-gradient(155deg, rgba(8, 14, 26, .64) 0%, rgba(5, 8, 16, .5) 100%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, .16), 0 28px 72px rgba(0, 0, 0, .48);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(7px, 1.05vh, 12px);
+      gap: clamp(8px, 1.2vh, 14px);
       scrollbar-width: none;
     }
     .intro-hero::-webkit-scrollbar { display: none; }
 
-    .intro-status { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
-    .intro-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 10px #7cf4d4; animation: pulse-dot 2s ease-in-out infinite; }
+    .intro-status { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; padding: 5px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07); font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .82); }
+    .intro-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 10px #7cf4d4; animation: pulse-dot 2s ease-in-out infinite; }
     @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .55; } }
 
-    .intro-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .intro-name { font-family: var(--font-serif); font-size: clamp(40px, 4.4vw, 68px); font-weight: 400; line-height: 1.02; letter-spacing: -.01em; margin: 0; }
+    .intro-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .intro-name { font-family: var(--font-serif); font-size: clamp(48px, 5vw, 76px); font-weight: 400; line-height: 1.02; letter-spacing: -.01em; margin: 0; }
     .intro-name em { font-style: italic; color: rgba(255, 255, 255, .74); padding-right: .08em; }
-    .intro-sub-cred { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .52); line-height: 1.3; }
-    .intro-tagline { font-family: var(--font-sans); font-weight: 400; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.34; color: rgba(255, 255, 255, .92); margin: 0; letter-spacing: -.01em; }
-    .intro-tagline em { font-family: var(--font-serif); font-style: italic; font-size: 1.14em; color: rgba(255, 255, 255, .68); padding-right: .08em; }
-    .intro-bio { font-size: clamp(11.5px, .88vw, 13.5px); line-height: 1.5; color: rgba(255, 255, 255, .68); margin: 0; }
+    .intro-sub-cred { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .62); line-height: 1.3; }
+    .intro-tagline { font-family: var(--font-sans); font-weight: 400; font-size: clamp(16px, 1.4vw, 21px); line-height: 1.36; color: rgba(255, 255, 255, .94); margin: 0; letter-spacing: -.01em; }
+    .intro-tagline em { font-family: var(--font-serif); font-style: italic; font-size: 1.14em; color: rgba(255, 255, 255, .72); padding-right: .08em; }
+    .intro-bio { font-size: clamp(13.5px, 1vw, 15px); line-height: 1.54; color: rgba(255, 255, 255, .76); margin: 0; }
     .intro-bio strong { color: #fff; font-weight: 600; }
 
-    /* Editorial Hairline-Separated GTM Playbook (less boxed noise, more luxury breathing room) */
     .intro-gtm-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 18px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, .12);
+      gap: 10px 20px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, .14);
     }
-    .intro-gtm-item {
-      padding: 4px 0;
-      border-radius: 0;
-      border: none;
-      background: transparent;
-    }
-    .intro-gtm-k { display: block; font-family: var(--font-mono); font-size: 9.2px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.25; color: rgba(255, 255, 255, .48); margin-bottom: 2px; }
-    .intro-gtm-v { display: block; font-size: 11.4px; line-height: 1.38; color: rgba(255, 255, 255, .84); }
+    .intro-gtm-item { padding: 3px 0; border: none; background: transparent; }
+    .intro-gtm-k { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; line-height: 1.28; color: rgba(162, 234, 255, .86); margin-bottom: 3px; }
+    .intro-gtm-v { display: block; font-size: clamp(12.5px, .92vw, 13.8px); line-height: 1.4; color: rgba(255, 255, 255, .86); }
 
-    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
-    .intro-cta-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 20px; border-radius: 999px; border: 0; background: #fff; color: #050a14; font-family: inherit; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 30px rgba(255, 255, 255, .18); transition: transform .25s ease, box-shadow .25s ease; }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 2px; }
+    .intro-cta-primary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 22px; border-radius: 999px; border: 0; background: #fff; color: #050a14; font-family: inherit; font-size: 14px; font-weight: 700; box-shadow: 0 10px 30px rgba(255, 255, 255, .18); transition: transform .25s ease, box-shadow .25s ease; }
     .intro-cta-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 36px rgba(255, 255, 255, .28); }
-    .intro-cta-ghost { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: rgba(255, 255, 255, .04); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .88); text-decoration: none; font-family: inherit; font-size: 12px; transition: background .25s ease, color .25s ease, transform .25s ease; }
+    .intro-cta-ghost { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 999px; border: none; background: rgba(255, 255, 255, .05); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .9); text-decoration: none; font-family: inherit; font-size: 13.5px; transition: background .25s ease, color .25s ease, transform .25s ease; }
     .intro-cta-ghost::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.4) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
     .intro-cta-ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; transform: translateY(-1px); }
 
     .intro-kpi-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       flex-shrink: 0;
     }
     .intro-kpi {
-      padding: 9px 11px;
-      border-radius: 16px;
+      padding: 12px 15px;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       flex-shrink: 0;
     }
-    .intro-kpi .kpi-sub { font-size: 10px; color: rgba(255, 255, 255, .78); line-height: 1.3; }
+    .intro-kpi .kpi-sub { font-size: 12.5px; color: rgba(255, 255, 255, .8); line-height: 1.32; }
 
     .intro-right-col {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: stretch;
       height: 100%;
       pointer-events: none;
     }
 
-    .intro-focus-pill {
-      padding: 9px 14px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .intro-focus-tags { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
-    .intro-focus-tags span { font-family: var(--font-mono); font-size: 9.5px; line-height: 1.2; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(162, 232, 255, .35); background: rgba(120, 212, 255, .12); color: #dcf6ff; white-space: nowrap; }
+    .intro-focus-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .intro-focus-tags span { font-family: var(--font-mono); font-size: 11px; line-height: 1.25; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(162, 232, 255, .32); background: rgba(120, 212, 255, .1); color: #e2f8ff; white-space: nowrap; }
 
     .intro-papers-card {
-      padding: 11px 14px;
-      border-radius: 18px;
+      padding: 16px 20px;
+      border-radius: 22px;
       width: 100%;
       flex-shrink: 0;
     }
@@ -588,58 +573,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
+      gap: 10px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .intro-paper-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
+    .intro-paper-list { display: flex; flex-direction: column; gap: 0; }
     .intro-paper-row {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      padding: 6px 2px;
-      border-top: 1px solid rgba(255, 255, 255, .1);
+      gap: 10px;
+      padding: 8px 2px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
       background: transparent;
     }
-    .intro-paper-row:first-child { border-top: none; padding-top: 2px; }
+    .intro-paper-row:first-child { border-top: none; padding-top: 3px; }
     .intro-paper-row:last-child { padding-bottom: 0; }
     .paper-venue-tag {
       flex-shrink: 0;
       font-family: var(--font-mono);
-      font-size: 8.8px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: .08em;
+      letter-spacing: .07em;
       text-transform: uppercase;
       line-height: 1.25;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(139, 245, 218, .12);
-      border: 1px solid rgba(139, 245, 218, .32);
-      color: #b4ffea;
+      background: rgba(139, 245, 218, .14);
+      border: 1px solid rgba(139, 245, 218, .36);
+      color: #b8ffec;
       margin-top: 1px;
     }
     .paper-row-title {
-      font-size: 11.2px;
-      line-height: 1.36;
-      color: rgba(255, 255, 255, .86);
+      font-size: clamp(13px, .98vw, 14.5px);
+      line-height: 1.38;
+      color: rgba(255, 255, 255, .92);
       white-space: normal;
       overflow: visible;
     }
 
     /* =====================================================================
-       SCENE 01 · ADAL — SYMMETRIC 360° 8-NODE ORBITAL RING (Zero-Overlap!)
+       SCENE 01 · ADAL — PERFECTLY SYMMETRIC 2+2 ORBITAL ARCS + CENTER CROWN/ANCHOR
+       Left 33% (2 Large Cards) = Right 33% (2 Large Cards) around Center Portal!
        ===================================================================== */
     .layout-orbit {
       position: relative;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: minmax(276px, 31%) 1fr minmax(276px, 31%);
-      gap: 16px;
+      grid-template-columns: minmax(300px, 33%) 1fr minmax(300px, 33%);
+      gap: 20px;
       align-items: stretch;
     }
 
@@ -662,16 +644,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       height: 100%;
       z-index: 2;
     }
 
     .orbit-col.is-left  { align-items: stretch; }
     .orbit-col.is-right { align-items: stretch; }
-
-    .orbit-col.is-left  .orbit-arc-in { margin-left: clamp(10px, 1.8vw, 26px); width: calc(100% - clamp(10px, 1.8vw, 26px)); }
-    .orbit-col.is-right .orbit-arc-in { margin-right: clamp(10px, 1.8vw, 26px); width: calc(100% - clamp(10px, 1.8vw, 26px)); }
 
     .orbit-center-col {
       display: flex;
@@ -685,78 +664,96 @@
     }
 
     .orbit-crown {
-      padding: 10px 18px;
+      padding: 12px 20px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
       max-width: 100%;
+      flex-shrink: 0;
     }
 
     .orbit-crown-stat {
       display: inline-flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
     }
 
     .orbit-bottom-card {
-      padding: 11px 18px;
-      width: min(370px, 100%);
+      padding: 14px 20px;
+      width: min(410px, 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      flex-shrink: 0;
     }
 
-    .orbit-sat { padding: 11px 15px; width: 100%; flex-shrink: 0; }
-    .orbit-sat.is-pill { border-radius: 20px; padding: 11px 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; flex-shrink: 0; }
-    .orbit-sat-photo { padding: 0; width: 100%; flex-shrink: 0; }
-    .orbit-sat-photo img { width: 100%; height: clamp(58px, 8.2vh, 90px); object-fit: cover; display: block; }
-    .orbit-sat-photo .pad { padding: 9px 14px 11px; }
+    .orbit-sat {
+      padding: 16px 20px;
+      width: 100%;
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .orbit-dual-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+    .orbit-sat-photo {
+      padding: 0;
+      width: 100%;
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .orbit-sat-photo .orbit-photo-wrap { width: 100%; height: clamp(86px, 12.5vh, 130px); flex-shrink: 0; overflow: hidden; }
+    .orbit-sat-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .orbit-sat-photo .pad { padding: 13px 18px 15px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
     /* =====================================================================
-       SCENE 02 · CONTENT — HARMONIOUS LEFT ANCHORS + RIGHT 3-COL WATERFALL
-       Portal sits Left-Center (left: 18%), framed by Top Story Pill & Bottom Channels!
+       SCENE 02 · CONTENT — BALANCED LEFT PORTAL + WIDE 2-COLUMN WATERFALL
+       Left 30%: Upper Portal + Bottom Editorial Thesis Card
+       Right 70%: Wide 2-Col Staggered Editorial Waterfall (~420px wide cards!)
        ===================================================================== */
     .layout-waterfall {
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 32% 1fr;
-      gap: 20px;
+      grid-template-columns: 30% 1fr;
+      gap: 24px;
       align-items: stretch;
     }
 
     .wf-left-col {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: stretch;
       height: 100%;
       pointer-events: none;
     }
-    .wf-anchor-pill {
-      padding: 10px 14px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
     .wf-anchor-card {
-      padding: 12px 15px;
-      border-radius: 18px;
+      padding: 18px 20px;
+      border-radius: 22px;
       width: 100%;
+      flex-shrink: 0;
     }
 
     .wf-grid {
       grid-column: 2;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
       height: 100%;
       align-items: stretch;
     }
@@ -765,46 +762,66 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       height: 100%;
     }
-    .wf-col-1 { padding-bottom: clamp(12px, 2.2vh, 24px); }
+    .wf-col-1 { padding-bottom: clamp(16px, 2.8vh, 30px); }
     .wf-col-2 { padding-top: clamp(16px, 2.8vh, 30px); }
-    .wf-col-3 { padding-top: clamp(8px, 1.4vh, 16px); padding-bottom: clamp(6px, 1vh, 12px); }
 
-    .wf-card { padding: 13px 15px; width: 100%; flex-shrink: 0; }
-    .wf-photo { padding: 0; width: 100%; flex-shrink: 0; }
-    .wf-photo .wf-img-wrap { width: 100%; height: clamp(78px, 11.5vh, 118px); overflow: hidden; }
+    .wf-card {
+      padding: 16px 20px;
+      width: 100%;
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wf-photo {
+      padding: 0;
+      width: 100%;
+      flex: 1.25 1 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .wf-photo .wf-img-wrap { width: 100%; height: clamp(96px, 14vh, 148px); flex-shrink: 0; overflow: hidden; }
     .wf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
     .wf-photo:hover img { transform: scale(1.07); }
-    .wf-photo .wf-body { padding: 9px 13px 11px; }
+    .wf-photo .wf-body { padding: 13px 18px 15px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
     /* =====================================================================
-       SCENE 03 · EVENTS — BALANCED GALLERY BASELINE + UPPER-RIGHT PORTAL
+       SCENE 03 · EVENTS — BALANCED 2-ROW EXHIBITION GRID
+       Top Row: Giant Stats + Thesis Bar (Left 64%) + Upper-Right Portal (36%)
+       Bottom Row: Full-Width 4-Polaroid Gallery Shelf!
        ===================================================================== */
     .layout-events {
       width: 100%;
       height: 100%;
-      display: grid;
-      grid-template-columns: 55% 1fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .events-left {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 18px;
+    }
+
+    .events-top-row {
+      display: grid;
+      grid-template-columns: 66% 1fr;
+      gap: 20px;
+      align-items: center;
+      flex: 1 1 auto;
+    }
+
+    .events-hero-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       gap: 14px;
-      padding-left: clamp(4px, 1.4vw, 20px);
-      padding-top: 6px;
-      height: 100%;
+      padding-left: clamp(4px, 1vw, 14px);
     }
 
     .events-stats-band {
       display: flex;
       align-items: flex-end;
-      gap: clamp(18px, 3vw, 40px);
+      gap: clamp(24px, 3.6vw, 52px);
       flex-wrap: wrap;
     }
 
@@ -819,35 +836,28 @@
     }
 
     .events-thesis-bar {
-      padding: 9px 14px;
-      border-radius: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      max-width: 560px;
+      gap: 14px;
+      max-width: 680px;
     }
 
-    .events-photo-pair {
+    .events-gallery-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
       width: 100%;
-    }
-
-    .events-right {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: stretch;
-      height: 100%;
+      flex-shrink: 0;
     }
 
     .polaroid {
-      padding: 7px 7px 10px;
-      border-radius: 15px;
-      border: 1.5px solid rgba(255, 255, 255, .44);
-      background: rgba(10, 14, 22, .74);
+      padding: 8px 8px 12px;
+      border-radius: 17px;
+      border: 1.5px solid rgba(255, 255, 255, .42);
+      background: rgba(10, 14, 22, .72);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       box-shadow: 0 20px 48px rgba(0, 0, 0, .48);
       color: #fff; text-align: left; font-family: inherit;
@@ -856,21 +866,21 @@
     }
     .polaroid:hover {
       animation-play-state: paused !important;
-      transform: rotate(0deg) scale(1.06) translateY(-5px) !important;
+      transform: rotate(0deg) scale(1.05) translateY(-5px) !important;
       border-color: #fff;
       z-index: 16;
       box-shadow: 0 28px 60px rgba(0, 0, 0, .62), 0 0 30px rgba(255, 210, 160, .3);
     }
-    .polaroid .p-img { position: relative; width: 100%; height: clamp(72px, 10.5vh, 108px); border-radius: 9px; overflow: hidden; margin-bottom: 7px; }
+    .polaroid .p-img { position: relative; width: 100%; height: clamp(92px, 13.5vh, 138px); border-radius: 10px; overflow: hidden; margin-bottom: 9px; }
     .polaroid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .polaroid .p-tag { position: absolute; left: 7px; top: 7px; padding: 3px 8px; border-radius: 999px; background: rgba(6, 10, 16, .78); border: 1px solid rgba(255, 255, 255, .28); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .polaroid .p-title { font-size: 13px; font-weight: 700; margin: 0 3px 2px; line-height: 1.25; }
-    .polaroid .p-sub { font-family: var(--font-serif); font-style: italic; font-size: 11.5px; color: rgba(255, 255, 255, .86); margin: 0 3px; }
+    .polaroid .p-tag { position: absolute; left: 8px; top: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(6, 10, 16, .8); border: 1px solid rgba(255, 255, 255, .28); font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .polaroid .p-title { font-size: 15px; font-weight: 700; margin: 0 4px 3px; line-height: 1.28; }
+    .polaroid .p-sub { font-family: var(--font-serif); font-style: italic; font-size: 14px; color: rgba(255, 255, 255, .82); margin: 0 4px; }
 
     /* =====================================================================
-       SCENE 04 · AUTOFLOW & RESEARCH — MILKY WAY PIPELINE + 3 PUBLISHED PAPERS
-       Top Band: 3 Star-Nodes (Market Intel · Auto-GTM 6× · AdalFlow 4.2K+★)
-       Lower-Right Band: Full Ph.D. Research & 3-Paper Showcase Panel!
+       SCENE 04 · AUTOFLOW & RESEARCH — BALANCED 2-BAND CONSTELLATION
+       Top Band: 3 Equal-Height Star Nodes
+       Bottom Band: Lower-Left Portal (28%) + Wide 72% 3-Paper Showcase Panel
        ===================================================================== */
     .layout-galaxy {
       position: relative;
@@ -879,7 +889,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 18px;
     }
 
     .galaxy-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
@@ -891,23 +901,27 @@
       z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1 1 0;
     }
 
     .galaxy-bottom-row {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 34% 1fr;
-      gap: 16px;
-      align-items: end;
-      padding-bottom: 4px;
+      grid-template-columns: 28% 1fr;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1.12 1 0;
     }
 
     .research-papers-panel {
-      padding: 14px 16px;
+      padding: 16px 20px;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .research-head {
       display: flex;
@@ -915,68 +929,72 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .research-sub { font-size: 11.5px; color: rgba(255, 255, 255, .82); }
+    .research-sub { font-size: 13px; color: rgba(255, 255, 255, .78); }
     .papers-stage-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
+      flex: 1;
     }
     .paper-mini-card {
-      padding: 10px 12px;
-      border-radius: 14px;
-      border-top: 1px solid rgba(255, 255, 255, .14);
-      background: rgba(255, 255, 255, .04);
+      padding: 12px 14px;
+      border-radius: 15px;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
     .paper-mini-title {
-      font-size: 12px;
+      font-size: clamp(13px, .98vw, 14.5px);
       font-weight: 600;
-      line-height: 1.34;
-      color: rgba(255, 255, 255, .94);
+      line-height: 1.38;
+      color: #fff;
       margin: 0;
     }
     .paper-mini-focus {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 13px;
-      color: rgba(255, 255, 255, .64);
+      font-size: 15px;
+      color: rgba(255, 255, 255, .7);
       margin: 0;
     }
 
     .star-node {
       position: relative;
-      padding: 13px 16px;
+      padding: 16px 20px;
       border-radius: 20px;
       border: none;
-      background: linear-gradient(155deg, rgba(6, 22, 28, .58) 0%, rgba(5, 12, 18, .46) 100%);
+      background: linear-gradient(155deg, rgba(6, 22, 28, .6) 0%, rgba(5, 12, 18, .48) 100%);
       background-blend-mode: luminosity;
       backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 0 32px rgba(84, 236, 198, .14), 0 18px 42px rgba(0, 0, 0, .42);
       color: #fff; text-align: left; font-family: inherit;
       width: 100%;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform .3s ease, background .28s ease, box-shadow .32s ease;
     }
-    .star-node:hover { background: linear-gradient(155deg, rgba(8, 28, 36, .72) 0%, rgba(6, 16, 24, .58) 100%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 0 42px rgba(84, 236, 198, .28), 0 22px 48px rgba(0, 0, 0, .52); }
+    .star-node:hover { background: linear-gradient(155deg, rgba(8, 28, 36, .74) 0%, rgba(6, 16, 24, .6) 100%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 0 42px rgba(84, 236, 198, .28), 0 22px 48px rgba(0, 0, 0, .52); }
 
-    .star-beacon { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9bfce2; margin-bottom: 5px; }
+    .star-beacon { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9bfce2; margin-bottom: 6px; }
     .star-beacon::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #8bf5da; box-shadow: 0 0 12px #8bf5da; animation: pulse-dot 2.4s ease-in-out infinite; }
 
     /* =====================================================================
-       SCENE 05 · CAREER — ZERO-OVERLAP ASCENDING TERRACE + UPPER-LEFT PORTAL
-       Left-Bottom (below Upper-Left Portal): Core Skills;
-       Right 66%: Ascending 3-Step Staircase (JD -> EZDealer -> Meta)!
+       SCENE 05 · CAREER — BALANCED GENTLY-STEPPED ALPINE TERRACE
+       Left 29%: Upper-Left Portal + Bottom Core Competencies Card
+       Right 71%: 3 Generous Equal-Height Cards with Gentle Ascending Rhythm!
        ===================================================================== */
     .layout-career {
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 31% 1fr;
+      grid-template-columns: 29% 1fr;
       gap: 22px;
       align-items: stretch;
     }
@@ -985,29 +1003,35 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding-top: 0;
-      padding-bottom: 10px;
+      padding: 0;
     }
 
-    .terrace-skills { padding: 14px 16px; width: 100%; }
+    .terrace-skills { padding: 16px 18px; width: 100%; flex-shrink: 0; }
 
     .career-stairs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 18px;
       height: 100%;
       align-items: stretch;
     }
 
-    .stair-slot { display: flex; flex-direction: column; }
-    .stair-1 { justify-content: flex-end; padding-bottom: 10px; }
-    .stair-2 { justify-content: center; }
-    .stair-3 { justify-content: flex-start; padding-top: 4px; }
+    .stair-slot { display: flex; flex-direction: column; justify-content: center; }
+    .stair-1 { padding-top: clamp(32px, 5.5vh, 64px); }
+    .stair-2 { padding-top: clamp(16px, 2.8vh, 32px); padding-bottom: clamp(16px, 2.8vh, 32px); }
+    .stair-3 { padding-bottom: clamp(32px, 5.5vh, 64px); }
 
-    .terrace-card { padding: 15px 17px; width: 100%; }
-    .terrace-metrics { display: flex; align-items: baseline; gap: 14px; margin: 8px 0; flex-wrap: wrap; }
-    .mini-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .mini-pills span { font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .12); color: #fff; }
+    .terrace-card {
+      padding: 18px 20px;
+      width: 100%;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .terrace-metrics { display: flex; align-items: baseline; gap: 16px; margin: 10px 0; flex-wrap: wrap; }
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-pills span { font-size: 11.8px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .94); }
 
     /* BOTTOM-LEFT CHAPTER TITLE (Compact height so it NEVER overlaps stage above!) */
     .planet-content {
@@ -1231,39 +1255,40 @@
     .lightbox-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .lightbox-body { padding: 20px 24px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
 
-    /* RESPONSIVE — SHORT LAPTOP VIEWPORTS (ZERO VERTICAL CLIPPING!) */
+    /* RESPONSIVE — SHORT LAPTOP VIEWPORTS (READABLE FONTS, ZERO CLIPPING!) */
     @media (max-height: 760px) and (min-width: 821px) {
       .spatial-stage { top: 90px; bottom: 96px; }
       .planet-content { bottom: 10px; gap: 3px; }
-      .planet-content h1 { font-size: clamp(36px, 4.4vw, 56px); }
-      .planet-content h1.title-events { font-size: clamp(40px, 4.8vw, 64px); }
+      .planet-content h1 { font-size: clamp(38px, 4.4vw, 58px); }
+      .planet-content h1.title-events { font-size: clamp(42px, 4.8vw, 66px); }
       .scenic-minimap { bottom: 10px; }
       .thumb-node { height: 40px; }
-      .orbit-col, .wf-col { gap: 8px; }
-      .orbit-sat, .orbit-sat.is-pill { padding: 8px 13px; }
-      .orbit-sat-photo img { height: 52px; }
-      .orbit-sat-photo .pad { padding: 7px 12px 8px; }
-      .wf-card { padding: 10px 13px; }
-      .wf-photo .wf-img-wrap { height: 68px; }
-      .wf-photo .wf-body { padding: 7px 11px 8px; }
-      .wf-col-1, .wf-col-2, .wf-col-3 { padding-top: 4px; padding-bottom: 4px; }
-      .polaroid .p-img { height: 68px; }
-      .intro-hero { padding: 10px 16px; gap: 6px; }
-      .intro-name { font-size: clamp(34px, 3.8vw, 52px); }
-      .intro-bio { font-size: 11.5px; line-height: 1.4; }
-      .intro-gtm-item { padding: 5px 8px; }
-      .intro-kpi { padding: 7px 10px; }
-      .intro-papers-card { padding: 9px 12px; }
-      .paper-row-title { font-size: 10.8px; line-height: 1.28; }
-      .node-desc { font-size: 11.3px; line-height: 1.36; margin-top: 3px; }
+      .orbit-col, .wf-col { gap: 12px; }
+      .orbit-sat, .wf-card, .terrace-card { padding: 12px 16px; }
+      .orbit-sat-photo .orbit-photo-wrap { height: 74px; }
+      .wf-photo .wf-img-wrap { height: 84px; }
+      .wf-col-1 { padding-bottom: 10px; }
+      .wf-col-2 { padding-top: 10px; }
+      .polaroid .p-img { height: 80px; }
+      .intro-hero { padding: 13px 18px; gap: 7px; }
+      .intro-name { font-size: clamp(40px, 4.2vw, 58px); }
+      .intro-tagline { font-size: 15.5px; }
+      .intro-bio { font-size: 13px; line-height: 1.44; }
+      .intro-gtm-grid { gap: 6px 14px; padding-top: 7px; }
+      .intro-gtm-v { font-size: 12.2px; }
+      .intro-kpi { padding: 9px 12px; }
+      .intro-papers-card { padding: 12px 16px; }
+      .paper-row-title { font-size: 12.8px; line-height: 1.32; }
+      .node-desc { font-size: 13px; line-height: 1.4; }
+      .stair-1 { padding-top: 20px; }
+      .stair-2 { padding-top: 10px; padding-bottom: 10px; }
+      .stair-3 { padding-bottom: 20px; }
     }
 
     /* RESPONSIVE */
     @media (max-width: 1120px) {
       .nav { display: none; }
-      .wf-col-3 { display: none; }
-      .wf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .intro-focus-tags { display: none; }
+      .events-gallery-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .papers-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .thumb-node { width: 62px; height: 42px; }
     }
@@ -1272,18 +1297,16 @@
       .hud-frame, .exp-ticker { display: none; }
       .spatial-stage { top: 64px; left: 14px; right: 14px; bottom: 72px; overflow-y: auto; pointer-events: auto; }
       .layout-intro, .layout-orbit, .layout-waterfall, .layout-events, .layout-galaxy, .layout-career {
-        display: flex !important; flex-direction: column; gap: 10px; height: auto;
+        display: flex !important; flex-direction: column; gap: 12px; height: auto;
       }
-      .intro-left-col, .intro-right-col, .wf-left-col { height: auto; gap: 10px; }
-      .intro-hero { width: 100%; padding: 16px; }
-      .intro-name { font-size: 46px; }
-      .intro-gtm-grid, .intro-kpi-strip, .papers-stage-grid { grid-template-columns: 1fr; }
-      .paper-row-title { white-space: normal; }
-      .wf-grid, .career-stairs, .galaxy-top-row, .galaxy-bottom-row, .events-photo-pair { display: grid; grid-template-columns: 1fr; gap: 10px; }
-      .wf-col-1, .wf-col-2, .wf-col-3, .career-left, .events-right { padding: 0; }
-      .orbit-col.is-left .orbit-arc-in, .orbit-col.is-right .orbit-arc-in { margin: 0; width: 100%; }
-      .orbit-sat, .orbit-sat-photo, .orbit-bottom-card { width: 100%; }
-      .orbit-center-col { height: auto; gap: 10px; }
+      .intro-left-col, .intro-right-col, .wf-left-col { height: auto; gap: 12px; }
+      .intro-hero { width: 100%; padding: 18px; }
+      .intro-name { font-size: 48px; }
+      .intro-gtm-grid, .intro-kpi-strip, .papers-stage-grid, .events-top-row, .events-gallery-row { grid-template-columns: 1fr; }
+      .wf-grid, .career-stairs, .galaxy-top-row, .galaxy-bottom-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+      .wf-col-1, .wf-col-2, .career-left, .stair-1, .stair-2, .stair-3 { padding: 0; }
+      .orbit-sat, .orbit-sat-photo, .orbit-bottom-card { width: 100%; flex: none; }
+      .orbit-center-col { height: auto; gap: 12px; }
       .orbit-ring-svg, .galaxy-svg, .portal-wrap { display: none; }
       .planet-content { display: none; }
       .scenic-minimap { left: 14px; right: 14px; bottom: 10px; align-items: stretch; }
@@ -1667,7 +1690,7 @@
           renderStage: () => `
             <div class="layout-intro">
               <div class="intro-left-col">
-                <article class="spatial-node intro-hero glass-box" style="--d:.08s;--sheen-delay:1s">
+                <article class="spatial-node intro-hero glass-box" style="--d:.08s">
                   <span class="intro-status">San Francisco Bay Area · AI-Native GTM &amp; Growth Lead</span>
                   <div class="intro-head-row">
                     <h2 class="intro-name">Aria <em>Shi</em></h2>
@@ -1675,24 +1698,24 @@
                   </div>
                   <p class="intro-tagline">Scaling AI &amp; B2B SaaS from 0→1 — where frontier <em>research</em> meets repeatable <em>GTM</em>.</p>
                   <p class="intro-bio">
-                    Hi, I’m <strong>Aria Shi</strong> — an AI-native GTM &amp; Growth leader and <strong>Santa Clara University CS Ph.D.</strong> bridging <strong>ICP positioning</strong>, <strong>PLG &amp; community flywheels</strong>, <strong>growth analytics</strong>, and <strong>multi-agent AI automation</strong>. At <strong>AdaL</strong>, I scaled ARR <strong>9×</strong>, monthly signups <strong>40×</strong>, and built a <strong>200K developer community</strong>; previously drove <strong>+36% marginal revenue</strong> at <strong>Meta</strong>, <strong>5× ARR</strong> 0→1 at <strong>EZDealer</strong>, and <strong>1M-DAU</strong> AI products at <strong>JD.COM AI Lab</strong>.
+                    Hi, I’m <strong>Aria Shi</strong> — an AI-native GTM &amp; Growth leader and <strong>CS Ph.D. (Santa Clara University)</strong> combining <strong>ICP positioning</strong>, <strong>PLG &amp; community flywheels</strong>, <strong>A/B experimentation</strong>, and <strong>multi-agent AI automation</strong>. Scaled <strong>AdaL</strong> to <strong>9× ARR</strong>, <strong>40× signups</strong> &amp; <strong>200K builders</strong>; previously drove <strong>+36% marginal rev</strong> at <strong>Meta</strong>, <strong>5× ARR</strong> at <strong>EZDealer</strong>, and <strong>1M-DAU</strong> AI systems at <strong>JD.COM</strong>.
                   </p>
                   <div class="intro-gtm-grid">
                     <div class="intro-gtm-item">
                       <span class="intro-gtm-k">0→1 Positioning &amp; Launches</span>
-                      <span class="intro-gtm-v">50+ customer interviews · 20+ AI competitor teardowns · 5+ product launches</span>
+                      <span class="intro-gtm-v">50+ interviews · 20+ AI teardowns · 5+ launches</span>
                     </div>
                     <div class="intro-gtm-item">
                       <span class="intro-gtm-k">PLG &amp; Community Flywheel</span>
-                      <span class="intro-gtm-v">~40% first-request activation · 60+ events · 30K learners · ~21% ambassadors</span>
+                      <span class="intro-gtm-v">~40% activation · 60+ events · 30K learners</span>
                     </div>
                     <div class="intro-gtm-item">
-                      <span class="intro-gtm-k">AI-Native Auto-GTM Systems</span>
-                      <span class="intro-gtm-v">Multi-agent market intel, content, social &amp; outbound pipelines at 6× velocity</span>
+                      <span class="intro-gtm-k">AI-Native Auto-GTM</span>
+                      <span class="intro-gtm-v">Multi-agent intel, content &amp; outbound at 6× speed</span>
                     </div>
                     <div class="intro-gtm-item">
-                      <span class="intro-gtm-k">Experimentation &amp; Monetization</span>
-                      <span class="intro-gtm-v">VP-level A/B testing · Spark SQL &amp; Python ETL · +16% ROI &amp; +36% rev at Meta</span>
+                      <span class="intro-gtm-k">Growth Analytics &amp; A/B</span>
+                      <span class="intro-gtm-v">Spark SQL &amp; Python · +16% ROI &amp; +36% rev at Meta</span>
                     </div>
                   </div>
                   <div class="intro-actions">
@@ -1705,36 +1728,28 @@
 
                 <div class="intro-kpi-strip">
                   <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.16s;--float-anim:float-a;--float-dur:6.8s" data-open-chapter="adal" type="button">
-                    <span class="num-thin shimmer-text" data-count="9" data-suffix="×" style="font-size:clamp(26px,2.4vw,34px)">9×</span>
+                    <span class="num-thin shimmer-text" data-count="9" data-suffix="×" style="font-size:clamp(32px,3vw,44px)">9×</span>
                     <span class="kpi-sub"><strong>AdaL ARR</strong> · 40× Signups</span>
                   </button>
-                  <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.22s;--float-anim:float-b;--float-dur:7.2s;--sheen-delay:1.2s" data-open-chapter="events" type="button">
-                    <span class="num-condensed" data-count="200" data-suffix="K" style="font-size:clamp(26px,2.4vw,34px)">200K</span>
+                  <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.22s;--float-anim:float-b;--float-dur:7.2s" data-open-chapter="events" type="button">
+                    <span class="num-condensed" data-count="200" data-suffix="K" style="font-size:clamp(32px,3vw,44px)">200K</span>
                     <span class="kpi-sub"><strong>Builders</strong> · 60+ Events</span>
                   </button>
-                  <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.28s;--float-anim:float-a;--float-dur:7.6s;--sheen-delay:2.4s" data-open-chapter="career" type="button">
-                    <span class="num-bold" data-count="36" data-prefix="+" data-suffix="%" style="font-size:clamp(24px,2.2vw,30px);color:#9cecff">+36%</span>
-                    <span class="kpi-sub"><strong>Meta Rev</strong> · 5× EZDealer</span>
-                  </button>
-                  <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.34s;--float-anim:float-b;--float-dur:6.6s;--sheen-delay:3.2s" data-open-chapter="autoflow" type="button">
-                    <span class="num-mono" data-count="4.2" data-decimals="1" data-suffix="K★" style="font-size:clamp(22px,2vw,28px);color:#9cfce4">4.2K★</span>
+                  <button class="spatial-node kinetic-bob glass-box intro-kpi" style="--d:.28s;--float-anim:float-a;--float-dur:7.6s" data-open-chapter="autoflow" type="button">
+                    <span class="num-mono" data-count="4.2" data-decimals="1" data-suffix="K★" style="font-size:clamp(28px,2.5vw,38px);color:#9cfce4">4.2K★</span>
                     <span class="kpi-sub"><strong>AdalFlow</strong> · 6× Auto-GTM</span>
                   </button>
                 </div>
               </div>
 
               <div class="intro-right-col">
-                <button class="spatial-node kinetic-bob glass-box intro-focus-pill" style="--d:.18s;--float-anim:float-a;--float-dur:7s" data-open-drawer="career" type="button">
-                  <span class="exp-pill" style="margin:0">GTM Core Stack</span>
-                  <div class="intro-focus-tags">
-                    <span>GTM Strategy</span><span>ICP</span><span>PLG</span><span>B2B SaaS</span><span>AI Agents</span>
-                  </div>
-                </button>
-
-                <button class="spatial-node kinetic-bob glass-box intro-papers-card" style="--d:.30s;--float-anim:float-b;--float-dur:7.8s;--sheen-delay:2.2s" data-open-drawer="papers" type="button">
+                <button class="spatial-node kinetic-bob glass-box intro-papers-card" style="--d:.28s;--float-anim:float-b;--float-dur:7.8s" data-open-drawer="papers" type="button">
                   <div class="intro-papers-head">
                     <span class="exp-pill is-warm" style="margin:0">Selected Papers · Ph.D. CS (SCU · eBay)</span>
                     ${ARROW_BADGE}
+                  </div>
+                  <div class="intro-focus-tags">
+                    <span>GTM Strategy</span><span>ICP &amp; PLG</span><span>B2B SaaS</span><span>LLM Agents</span><span>Responsible AI</span>
                   </div>
                   <div class="intro-paper-list">
                     <div class="intro-paper-row">
@@ -1758,7 +1773,7 @@
 
         adal: {
           idx: '01', name: 'AdaL', titleClass: 'title-thin',
-          kicker: '01 / 05 · AdaL · Head of Growth · 360° Orbital Ring',
+          kicker: '01 / 05 · AdaL · Head of Growth · Symmetric Orbital Ring',
           nextKey: 'content', next: 'Content', nextMeaning: 'Waterfall · 1M+ Views', number: '[02]',
           isEarthVideo: false, sceneryUrl: ASSETS.SCENES.adal, thumbUrl: ASSETS.SCENES.adal,
           tint: ['#0e3848', '#071422'],
@@ -1778,90 +1793,104 @@
                 <ellipse cx="400" cy="300" rx="212" ry="148" stroke="rgba(162,232,255,0.14)" stroke-width="1"/>
               </svg>
 
-              <!-- LEFT ORBITAL ARC -->
+              <!-- LEFT SYMMETRIC ARC (2 GENEROUS EQUAL CARDS) -->
               <div class="orbit-col is-left">
-                <button class="spatial-node kinetic-bob glass-box orbit-sat orbit-arc-in" style="--d:.06s;--float-anim:orbit-bob-1;--float-dur:7.2s" data-open-drawer="adal" type="button">
-                  <span class="exp-pill">AdaL · Head of Growth</span>
-                  <div style="display:flex;align-items:baseline;gap:12px">
-                    <span class="num-thin shimmer-text" data-count="9" data-suffix="×" style="font-size:clamp(46px,4.8vw,68px)">9×</span>
-                    <span class="serif-label" style="margin:0;font-size:16px">ARR Growth</span>
+                <button class="spatial-node kinetic-bob glass-box orbit-sat" style="--d:.06s;--float-anim:orbit-bob-1;--float-dur:7.4s" data-open-drawer="adal" type="button">
+                  <div class="card-head-row">
+                    <span class="exp-pill" style="margin:0">AdaL · Head of Growth</span>
+                    ${ARROW_BADGE}
                   </div>
+                  <div class="orbit-dual-stats">
+                    <div>
+                      <span class="num-thin shimmer-text" data-count="9" data-suffix="×" style="font-size:clamp(50px,5vw,74px)">9×</span>
+                      <span class="micro-label">ARR Growth</span>
+                    </div>
+                    <div style="text-align:right">
+                      <span class="num-mono" data-count="40" data-prefix="~" data-suffix="%" style="font-size:clamp(34px,3.2vw,46px);color:#9cecff">~40%</span>
+                      <span class="micro-label">1st-Req Activation</span>
+                    </div>
+                  </div>
+                  <div class="editorial-divider"></div>
                   <p class="node-desc">Owned end-to-end <strong>GTM strategy</strong>, positioning, customer acquisition &amp; funnel optimization.</p>
                 </button>
 
-                <button class="spatial-node kinetic-bob glass-box orbit-sat orbit-sat-photo" style="--d:.16s;--float-anim:float-b;--float-dur:7.6s;--sheen-delay:2.4s" data-open-drawer="adal" type="button">
-                  <img src="${ASSETS.PHOTOS.builders}" alt="PMF & Customer Research">
+                <button class="spatial-node kinetic-bob glass-box orbit-sat-photo" style="--d:.16s;--float-anim:float-b;--float-dur:7.8s" data-open-drawer="adal" type="button">
+                  <div class="orbit-photo-wrap video-media-wrap">
+                    <img src="${ASSETS.PHOTOS.builders}" alt="PMF & Customer Research">
+                  </div>
                   <div class="pad">
-                    <span class="exp-pill">PMF · Positioning · Launches</span>
-                    <span class="num-serif" data-count="50" data-suffix="+ Interviews" style="font-size:clamp(20px,2vw,30px);display:block">50+ Interviews</span>
+                    <div class="card-head-row">
+                      <span class="exp-pill" style="margin:0">PMF · Positioning · Launches</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-serif" data-count="50" data-suffix="+ Interviews" style="font-size:clamp(26px,2.5vw,38px);display:block">50+ Interviews</span>
                     <p class="node-desc">Competitive analysis of <strong>20+ AI teams</strong> &amp; led <strong>5+ product launches</strong> (demos, films &amp; campaigns).</p>
                   </div>
-                </button>
-
-                <button class="spatial-node kinetic-bob glass-box orbit-sat is-pill orbit-arc-in" style="--d:.26s;--float-anim:orbit-bob-2;--float-dur:6.6s;--sheen-delay:1.6s" data-open-drawer="adal" type="button">
-                  <div>
-                    <span class="exp-pill" style="margin-bottom:4px">Activation Funnel</span>
-                    <span class="serif-label" style="margin:0;font-size:14px">First-Request Activation</span>
-                  </div>
-                  <span class="num-mono" data-count="40" data-prefix="~" data-suffix="%" style="font-size:clamp(30px,3vw,44px);color:#9cecff">~40%</span>
                 </button>
               </div>
 
               <!-- CENTER ORBITAL CROWN (ABOVE PORTAL) + ANCHOR (BELOW PORTAL) -->
               <div class="orbit-center-col">
-                <button class="spatial-node kinetic-bob glass-box orbit-crown" style="--d:.12s;--float-anim:float-a;--float-dur:7s;--sheen-delay:1.2s" data-open-chapter="content" type="button">
+                <button class="spatial-node kinetic-bob glass-box orbit-crown" style="--d:.12s;--float-anim:float-a;--float-dur:7s" data-open-chapter="content" type="button">
                   <span class="orbit-crown-stat">
-                    <span class="num-serif shimmer-text" data-count="1" data-prefix="~" data-suffix="M" style="font-size:26px">~1M</span>
+                    <span class="num-serif shimmer-text" data-count="1" data-prefix="~" data-suffix="M" style="font-size:clamp(26px,2.2vw,34px)">~1M</span>
                     <span class="micro-label" style="margin:0">Views</span>
                   </span>
                   <span class="orbit-crown-stat">
-                    <span class="num-mono" data-count="1" data-prefix="+" data-suffix="K★" style="font-size:22px;color:#9cfce4">+1K★</span>
+                    <span class="num-mono" data-count="1" data-prefix="+" data-suffix="K★" style="font-size:clamp(22px,1.9vw,28px);color:#9cfce4">+1K★</span>
                     <span class="micro-label" style="margin:0">2-Mo Stars</span>
                   </span>
                   <span class="orbit-crown-stat">
-                    <span class="num-bold" data-count="21" data-prefix="~" data-suffix="%" style="font-size:22px;color:#ffe3bf">~21%</span>
+                    <span class="num-bold" data-count="21" data-prefix="~" data-suffix="%" style="font-size:clamp(22px,1.9vw,28px);color:#ffe3bf">~21%</span>
                     <span class="micro-label" style="margin:0">Ambassadors</span>
                   </span>
                 </button>
 
-                <button class="spatial-node kinetic-bob glass-box orbit-bottom-card" style="--d:.34s;--float-anim:float-b;--float-dur:7.4s;--sheen-delay:3.2s" data-open-chapter="content" type="button">
+                <button class="spatial-node kinetic-bob glass-box orbit-bottom-card" style="--d:.30s;--float-anim:float-b;--float-dur:7.4s" data-open-chapter="content" type="button">
                   <div>
-                    <span class="exp-pill is-warm" style="margin-bottom:4px">Developer Education · 0→1</span>
+                    <span class="exp-pill is-warm" style="margin-bottom:5px">Developer Education · 0→1</span>
                     <p class="node-desc" style="margin:0">Led <strong>10+ agentic engineering bootcamps</strong> — curriculum, live demos &amp; adoption playbooks.</p>
                   </div>
                   <div style="text-align:right;flex-shrink:0">
-                    <span class="num-condensed shimmer-text" data-count="30" data-suffix="K" style="font-size:clamp(34px,3.2vw,46px);display:block">30K</span>
+                    <span class="num-condensed shimmer-text" data-count="30" data-suffix="K" style="font-size:clamp(40px,3.6vw,54px);display:block">30K</span>
                     <span class="micro-label" style="margin:0">Learners</span>
                   </div>
                 </button>
               </div>
 
-              <!-- RIGHT ORBITAL ARC -->
+              <!-- RIGHT SYMMETRIC ARC (2 GENEROUS EQUAL CARDS) -->
               <div class="orbit-col is-right">
-                <button class="spatial-node kinetic-bob glass-box orbit-sat orbit-arc-in" style="--d:.10s;text-align:right;--float-anim:orbit-bob-2;--float-dur:8s;--sheen-delay:1.8s" data-open-drawer="adal" type="button">
-                  <span class="exp-pill is-warm">Acquisition Engine</span>
-                  <div style="display:flex;align-items:baseline;justify-content:flex-end;gap:12px">
-                    <span class="micro-label" style="margin:0">Monthly Signups</span>
-                    <span class="num-bold shimmer-text" data-count="40" data-suffix="×" style="font-size:clamp(44px,4.6vw,66px)">40×</span>
+                <button class="spatial-node kinetic-bob glass-box orbit-sat" style="--d:.10s;--float-anim:orbit-bob-2;--float-dur:8s" data-open-chapter="autoflow" type="button">
+                  <div class="card-head-row">
+                    <span class="exp-pill is-warm" style="margin:0">Acquisition &amp; Auto-GTM</span>
+                    ${ARROW_BADGE}
                   </div>
-                  <p class="node-desc">Repeatable PLG + organic social + community-led acquisition programs.</p>
+                  <div class="orbit-dual-stats">
+                    <div>
+                      <span class="num-bold shimmer-text" data-count="40" data-suffix="×" style="font-size:clamp(48px,4.8vw,72px)">40×</span>
+                      <span class="micro-label">Monthly Signups</span>
+                    </div>
+                    <div style="text-align:right">
+                      <span class="num-serif" data-count="6" data-suffix="×" style="font-size:clamp(38px,3.6vw,52px);color:#ffe3bf">6×</span>
+                      <span class="micro-label">AI Content Speed</span>
+                    </div>
+                  </div>
+                  <div class="editorial-divider"></div>
+                  <p class="node-desc">Repeatable PLG, organic social &amp; <strong>multi-agent auto-GTM workflows</strong> scaling pipeline.</p>
                 </button>
 
-                <button class="spatial-node kinetic-bob glass-box orbit-sat orbit-sat-photo" style="--d:.22s;--float-anim:float-a;--float-dur:6.8s;--sheen-delay:3.6s" data-open-photo="2" type="button">
-                  <img src="${ASSETS.PHOTOS.panel}" alt="200K Global Community">
+                <button class="spatial-node kinetic-bob glass-box orbit-sat-photo" style="--d:.22s;--float-anim:float-a;--float-dur:6.8s" data-open-photo="2" type="button">
+                  <div class="orbit-photo-wrap video-media-wrap">
+                    <img src="${ASSETS.PHOTOS.panel}" alt="200K Global Community">
+                  </div>
                   <div class="pad">
-                    <span class="exp-pill is-warm">Closed-Loop Growth Flywheel</span>
-                    <span class="num-condensed" data-count="200" data-suffix="K BUILDERS" style="font-size:clamp(24px,2.4vw,36px);display:block">200K BUILDERS</span>
-                    <p class="node-desc"><strong>60+ in-person events</strong> &amp; global ecosystem partnerships turning builders into users.</p>
+                    <div class="card-head-row">
+                      <span class="exp-pill is-warm" style="margin:0">Closed-Loop Growth Flywheel</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-condensed" data-count="200" data-suffix="K BUILDERS" style="font-size:clamp(28px,2.7vw,42px);display:block">200K BUILDERS</span>
+                    <p class="node-desc"><strong>60+ in-person events</strong> &amp; global ecosystem partnerships turning builders into active users.</p>
                   </div>
-                </button>
-
-                <button class="spatial-node kinetic-bob glass-box orbit-sat is-pill orbit-arc-in" style="--d:.32s;--float-anim:orbit-bob-1;--float-dur:7.2s;--sheen-delay:2.8s" data-open-chapter="autoflow" type="button">
-                  <div>
-                    <span class="exp-pill" style="margin-bottom:4px">Auto-GTM Workflows</span>
-                    <span class="serif-label" style="margin:0;font-size:14px">AI Agent Content Velocity</span>
-                  </div>
-                  <span class="num-serif shimmer-text" data-count="6" data-suffix="×" style="font-size:clamp(34px,3.2vw,46px)">6×</span>
                 </button>
               </div>
             </div>
@@ -1870,89 +1899,93 @@
 
         content: {
           idx: '02', name: 'Content', titleClass: 'title-serif',
-          kicker: '02 / 05 · Flowing Editorial Waterfall · Storytelling & Demos',
+          kicker: '02 / 05 · Editorial Waterfall · Storytelling, Demos & Bootcamps',
           nextKey: 'events', next: 'Events', nextMeaning: 'Gallery · 60+ Events', number: '[03]',
           isEarthVideo: false, sceneryUrl: ASSETS.SCENES.content, thumbUrl: ASSETS.SCENES.content,
           tint: ['#6b3622', '#1d100d'],
           renderStage: () => `
             <div class="layout-waterfall">
               <div class="wf-left-col">
-                <button class="spatial-node kinetic-bob glass-box wf-anchor-pill" style="--d:.06s;--float-anim:float-a;--float-dur:7s" data-open-drawer="content" type="button">
-                  <div>
-                    <span class="exp-pill is-warm" style="margin-bottom:3px">GTM Content Engine</span>
-                    <span class="serif-label" style="margin:0;font-size:13.5px">Narrative → Demo → Adoption</span>
+                <button class="spatial-node kinetic-bob glass-box wf-anchor-card" style="--d:.24s;--float-anim:float-b;--float-dur:7.6s" data-open-drawer="content" type="button">
+                  <div class="card-head-row">
+                    <span class="exp-pill is-warm" style="margin:0">GTM Content Engine</span>
+                    ${ARROW_BADGE}
                   </div>
-                  <span class="num-bold" data-count="6" data-suffix="×" style="font-size:28px;color:#ffe3bf">6×</span>
-                </button>
-
-                <button class="spatial-node kinetic-bob glass-box wf-anchor-card" style="--d:.28s;--float-anim:float-b;--float-dur:7.6s;--sheen-delay:2s" data-open-drawer="content" type="button">
-                  <span class="exp-pill" style="margin-bottom:5px">Full-Funnel Channels</span>
-                  <p class="node-desc" style="margin:0">Turning deep AI workflows into <strong>viral demos</strong>, <strong>release films</strong>, and <strong>developer bootcamps</strong> that convert organic viewers into active product users.</p>
+                  <span class="num-serif shimmer-text" data-count="6" data-suffix="× Velocity" style="font-size:clamp(30px,2.8vw,42px);display:block">6× Velocity</span>
+                  <div class="editorial-divider"></div>
+                  <p class="node-desc">Translating deep AI agent workflows into <strong>viral demos</strong>, <strong>launch films</strong>, and <strong>developer bootcamps</strong> that convert organic viewers into active product users.</p>
                 </button>
               </div>
 
               <div class="wf-grid">
                 <div class="wf-col wf-col-1">
-                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.08s;--float-anim:wf-stream-down;--float-dur:6.8s" data-open-drawer="content" type="button">
-                    <span class="exp-pill is-warm">Organic Social</span>
-                    <span class="num-serif shimmer-text" data-count="1" data-prefix="~" data-suffix="M" style="font-size:clamp(46px,5vw,74px);display:block">~1M</span>
-                    <p class="node-desc">Views via <strong>technical storytelling</strong> &amp; use-case product demos.</p>
-                  </button>
-
-                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.24s;--float-anim:wf-stream-down;--float-dur:8s;--sheen-delay:2.8s" data-open-drawer="content" type="button">
-                    <span class="exp-pill is-warm">Product Marketing</span>
-                    <span class="num-outline" data-count="5" data-suffix="+ FILMS" style="font-size:clamp(30px,3.2vw,48px);display:block">5+ FILMS</span>
-                    <p class="node-desc">Multi-channel <strong>AI product launches</strong> &amp; release storytelling.</p>
-                  </button>
-                </div>
-
-                <div class="wf-col wf-col-2">
-                  <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.14s;--float-anim:wf-stream-up;--float-dur:7.4s;--sheen-delay:1.6s" data-open-drawer="content" type="button">
+                  <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.08s;--float-anim:wf-stream-down;--float-dur:7.2s" data-open-drawer="content" type="button">
                     <div class="wf-img-wrap video-media-wrap">
                       <img class="video-poster-bg" src="${ASSETS.PHOTOS.demoRoom}" alt="Viral Product Demos">
                       <video data-smooth-loop="1" src="${ASSETS.AMBIENT_VIDEOS.craft}" muted playsinline preload="metadata"></video>
                     </div>
                     <div class="wf-body">
                       <div class="card-head-row">
-                        <span class="exp-pill" style="margin:0">Developer Virality</span>
+                        <span class="exp-pill" style="margin:0">Organic Social &amp; Developer Virality</span>
                         ${ARROW_BADGE}
                       </div>
-                      <span class="num-mono" data-count="1" data-prefix="+" data-suffix="K★" style="font-size:clamp(26px,2.5vw,34px);display:block;color:#9cfce4">+1K★</span>
-                      <span class="serif-label">GitHub Stars in 2 Months</span>
+                      <div class="orbit-dual-stats" style="margin:4px 0">
+                        <div>
+                          <span class="num-serif shimmer-text" data-count="1" data-prefix="~" data-suffix="M" style="font-size:clamp(42px,4.2vw,62px)">~1M</span>
+                          <span class="micro-label">Organic Views</span>
+                        </div>
+                        <div style="text-align:right">
+                          <span class="num-mono" data-count="1" data-prefix="+" data-suffix="K★" style="font-size:clamp(30px,2.8vw,42px);color:#9cfce4">+1K★</span>
+                          <span class="micro-label">GitHub Stars / 2 Mo</span>
+                        </div>
+                      </div>
+                      <p class="node-desc">Use-case-driven technical storytelling and live product demos fueling organic developer pull.</p>
                     </div>
                   </button>
 
-                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.30s;--float-anim:wf-stream-up;--float-dur:7.2s;--sheen-delay:3.5s" data-open-drawer="content" type="button">
+                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.22s;--float-anim:wf-stream-down;--float-dur:8s" data-open-drawer="content" type="button">
                     <div class="card-head-row">
-                      <span class="exp-pill" style="margin:0">Dev Education</span>
+                      <span class="exp-pill is-warm" style="margin:0">Product Launches &amp; Films</span>
                       ${ARROW_BADGE}
                     </div>
-                    <span class="num-thin shimmer-text" data-count="10" data-suffix="+" style="font-size:clamp(42px,4.4vw,62px);display:block">10+</span>
-                    <span class="serif-label">Agentic Engineering Bootcamps</span>
-                    <p class="node-desc">Built curriculum &amp; playbooks from 0→1.</p>
+                    <span class="num-outline" data-count="5" data-suffix="+ LAUNCHES" style="font-size:clamp(34px,3.4vw,52px);display:block">5+ LAUNCHES</span>
+                    <div class="editorial-divider"></div>
+                    <p class="node-desc">End-to-end <strong>release films</strong>, launch narratives, and multi-channel AI product campaigns.</p>
                   </button>
                 </div>
 
-                <div class="wf-col wf-col-3">
-                  <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.20s;--float-anim:wf-stream-down;--float-dur:7.8s;--sheen-delay:2.2s" data-open-photo="1" type="button">
+                <div class="wf-col wf-col-2">
+                  <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.16s;--float-anim:wf-stream-up;--float-dur:7.6s" data-open-photo="1" type="button">
                     <div class="wf-img-wrap video-media-wrap">
                       <img class="video-poster-bg" src="${ASSETS.PHOTOS.workshop}" alt="30K Bootcamp Learners">
                       <video data-smooth-loop="1" src="${ASSETS.AMBIENT_VIDEOS.featured}" muted playsinline preload="metadata"></video>
                     </div>
                     <div class="wf-body">
                       <div class="card-head-row">
-                        <span class="exp-pill is-warm" style="margin:0">Global Reach</span>
+                        <span class="exp-pill is-warm" style="margin:0">Developer Education · 0→1</span>
                         ${ARROW_BADGE}
                       </div>
-                      <span class="num-condensed" data-count="30" data-suffix="K LEARNERS" style="font-size:clamp(24px,2.5vw,38px);display:block">30K LEARNERS</span>
-                      <p class="node-desc">Hands-on projects connecting education to adoption.</p>
+                      <div class="orbit-dual-stats" style="margin:4px 0">
+                        <div>
+                          <span class="num-condensed shimmer-text" data-count="30" data-suffix="K LEARNERS" style="font-size:clamp(32px,3.2vw,48px)">30K LEARNERS</span>
+                        </div>
+                        <div style="text-align:right">
+                          <span class="num-thin" data-count="10" data-suffix="+" style="font-size:clamp(30px,2.8vw,42px);color:#ffe3bf">10+</span>
+                          <span class="micro-label">Bootcamps</span>
+                        </div>
+                      </div>
+                      <p class="node-desc">Owned curriculum, live agentic engineering workshops, and hands-on projects driving adoption.</p>
                     </div>
                   </button>
 
-                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.36s;--float-anim:wf-stream-down;--float-dur:8.4s;--sheen-delay:4s" data-open-drawer="content" type="button">
-                    <span class="exp-pill">ICP Discovery</span>
-                    <span class="num-serif" data-count="50" data-suffix="+ Interviews" style="font-size:clamp(20px,2.1vw,32px);display:block">50+ Interviews</span>
-                    <p class="node-desc">Competitive teardowns across <strong>20+ AI companies</strong>.</p>
+                  <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.30s;--float-anim:wf-stream-up;--float-dur:7.2s" data-open-drawer="content" type="button">
+                    <div class="card-head-row">
+                      <span class="exp-pill" style="margin:0">ICP Discovery &amp; Playbooks</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-serif" data-count="50" data-suffix="+ Interviews" style="font-size:clamp(30px,2.8vw,44px);display:block">50+ Interviews</span>
+                    <div class="editorial-divider"></div>
+                    <p class="node-desc">Competitive teardowns across <strong>20+ AI teams</strong> shaping positioning and product roadmap.</p>
                   </button>
                 </div>
               </div>
@@ -1968,55 +2001,52 @@
           tint: ['#5d3528', '#151014'],
           renderStage: () => `
             <div class="layout-events">
-              <div class="events-left">
-                <div class="events-stats-band">
-                  <div class="spatial-node kinetic-bob" style="--d:.08s;--float-anim:hero-breathe;--float-dur:5.8s">
-                    <span class="ev-big-outline" data-count="60" data-suffix="+" style="font-size:clamp(88px,10.6vw,156px);display:block">60+</span>
-                    <span class="micro-label" style="font-size:12px;margin-top:4px">In-Person Events Worldwide</span>
+              <div class="events-top-row">
+                <div class="events-hero-col">
+                  <div class="events-stats-band">
+                    <div class="spatial-node kinetic-bob" style="--d:.08s;--float-anim:hero-breathe;--float-dur:5.8s">
+                      <span class="ev-big-outline" data-count="60" data-suffix="+" style="font-size:clamp(84px,9.8vw,148px);display:block">60+</span>
+                      <span class="micro-label" style="font-size:13px;color:rgba(255,255,255,.86)">In-Person Events Worldwide</span>
+                    </div>
+                    <div class="spatial-node kinetic-bob" style="--d:.16s;--float-anim:hero-breathe;--float-dur:6.4s;--float-delay:.7s">
+                      <span class="num-serif shimmer-text" data-count="21" data-prefix="~" data-suffix="%" style="font-size:clamp(68px,7.8vw,118px);display:block">~21%</span>
+                      <span class="serif-label" style="font-size:19px">Ambassador Signups</span>
+                    </div>
+                    <div class="spatial-node kinetic-bob" style="--d:.22s;--float-anim:hero-breathe;--float-dur:6.8s;--float-delay:1.1s">
+                      <span class="num-condensed" data-count="200" data-suffix="K" style="font-size:clamp(62px,7vw,106px);display:block">200K</span>
+                      <span class="micro-label" style="font-size:13px;color:rgba(255,255,255,.86)">Global Builders</span>
+                    </div>
                   </div>
-                  <div class="spatial-node kinetic-bob" style="--d:.16s;--float-anim:hero-breathe;--float-dur:6.4s;--float-delay:.7s">
-                    <span class="num-serif shimmer-text" data-count="21" data-prefix="~" data-suffix="%" style="font-size:clamp(70px,8.2vw,122px);display:block">~21%</span>
-                    <span class="serif-label" style="font-size:15.5px">Ambassador Signups</span>
-                  </div>
-                  <div class="spatial-node kinetic-bob" style="--d:.22s;--float-anim:hero-breathe;--float-dur:6.8s;--float-delay:1.1s">
-                    <span class="num-condensed" data-count="200" data-suffix="K" style="font-size:clamp(62px,7.2vw,108px);display:block">200K</span>
-                    <span class="micro-label" style="font-size:11.5px;margin-top:4px">Global Builders</span>
-                  </div>
-                </div>
 
-                <div class="spatial-node glass-box events-thesis-bar" style="--d:.24s">
-                  <span class="exp-pill is-warm" style="margin:0;flex-shrink:0">Closed-Loop Offline GTM</span>
-                  <span class="node-desc" style="margin:0;font-size:11.5px">Live demos + global ambassadors turning <strong>in-person energy</strong> into tracked PLG signups.</span>
+                  <div class="spatial-node glass-box events-thesis-bar" style="--d:.24s">
+                    <span class="exp-pill is-warm" style="margin:0;flex-shrink:0">Closed-Loop Offline GTM</span>
+                    <span class="node-desc" style="margin:0">Live stage demos, Bay Area summits &amp; global ambassador chapters turning <strong>offline energy</strong> into tracked PLG signups.</span>
+                  </div>
                 </div>
-
-                <div class="events-photo-pair">
-                  <button class="spatial-node kinetic-bob polaroid" style="--d:.28s;--float-anim:polaroid-sway-a;--float-dur:7.2s" data-open-photo="0" type="button">
-                    <div class="p-img"><img src="${EVENT_PHOTOS[0].image}" alt="${EVENT_PHOTOS[0].title}"><span class="p-tag">SF Bay Area</span></div>
-                    <h4 class="p-title">${EVENT_PHOTOS[0].title}</h4>
-                    <p class="p-sub">Keynote &amp; Live Agent Demo</p>
-                  </button>
-                  <button class="spatial-node kinetic-bob polaroid" style="--d:.34s;--float-anim:polaroid-sway-b;--float-dur:8s;--float-delay:.5s" data-open-photo="2" type="button">
-                    <div class="p-img"><img src="${EVENT_PHOTOS[2].image}" alt="${EVENT_PHOTOS[2].title}"><span class="p-tag">200K Builders</span></div>
-                    <h4 class="p-title">${EVENT_PHOTOS[2].title}</h4>
-                    <p class="p-sub">Global Ecosystem Panels</p>
-                  </button>
-                </div>
+                <div></div><!-- Reserved Upper-Right Portal Zone -->
               </div>
 
-              <div class="events-right">
-                <!-- Cleanly below the Upper-Right Portal! -->
-                <div class="events-photo-pair">
-                  <button class="spatial-node kinetic-bob polaroid" style="--d:.40s;--float-anim:polaroid-sway-b;--float-dur:7.5s;--float-delay:.9s" data-open-photo="1" type="button">
-                    <div class="p-img"><img src="${EVENT_PHOTOS[1].image}" alt="${EVENT_PHOTOS[1].title}"><span class="p-tag">30K Learners</span></div>
-                    <h4 class="p-title">${EVENT_PHOTOS[1].title}</h4>
-                    <p class="p-sub">10+ Hands-On Cohorts</p>
-                  </button>
-                  <button class="spatial-node kinetic-bob polaroid" style="--d:.46s;--float-anim:polaroid-sway-a;--float-dur:8.4s;--float-delay:.3s" data-open-photo="3" type="button">
-                    <div class="p-img"><img src="${EVENT_PHOTOS[3].image}" alt="${EVENT_PHOTOS[3].title}"><span class="p-tag">Global Chapters</span></div>
-                    <h4 class="p-title">${EVENT_PHOTOS[3].title}</h4>
-                    <p class="p-sub">Hackathons &amp; Ambassadors</p>
-                  </button>
-                </div>
+              <div class="events-gallery-row">
+                <button class="spatial-node kinetic-bob polaroid" style="--d:.28s;--float-anim:polaroid-sway-a;--float-dur:7.2s" data-open-photo="0" type="button">
+                  <div class="p-img"><img src="${EVENT_PHOTOS[0].image}" alt="${EVENT_PHOTOS[0].title}"><span class="p-tag">SF Bay Area</span></div>
+                  <h4 class="p-title">${EVENT_PHOTOS[0].title}</h4>
+                  <p class="p-sub">Keynote &amp; Live Agent Demo</p>
+                </button>
+                <button class="spatial-node kinetic-bob polaroid" style="--d:.34s;--float-anim:polaroid-sway-b;--float-dur:8s;--float-delay:.5s" data-open-photo="2" type="button">
+                  <div class="p-img"><img src="${EVENT_PHOTOS[2].image}" alt="${EVENT_PHOTOS[2].title}"><span class="p-tag">200K Builders</span></div>
+                  <h4 class="p-title">${EVENT_PHOTOS[2].title}</h4>
+                  <p class="p-sub">Global Ecosystem Panels</p>
+                </button>
+                <button class="spatial-node kinetic-bob polaroid" style="--d:.40s;--float-anim:polaroid-sway-b;--float-dur:7.5s;--float-delay:.9s" data-open-photo="1" type="button">
+                  <div class="p-img"><img src="${EVENT_PHOTOS[1].image}" alt="${EVENT_PHOTOS[1].title}"><span class="p-tag">30K Learners</span></div>
+                  <h4 class="p-title">${EVENT_PHOTOS[1].title}</h4>
+                  <p class="p-sub">10+ Hands-On Cohorts</p>
+                </button>
+                <button class="spatial-node kinetic-bob polaroid" style="--d:.46s;--float-anim:polaroid-sway-a;--float-dur:8.4s;--float-delay:.3s" data-open-photo="3" type="button">
+                  <div class="p-img"><img src="${EVENT_PHOTOS[3].image}" alt="${EVENT_PHOTOS[3].title}"><span class="p-tag">Global Chapters</span></div>
+                  <h4 class="p-title">${EVENT_PHOTOS[3].title}</h4>
+                  <p class="p-sub">Hackathons &amp; Ambassadors</p>
+                </button>
               </div>
             </div>
           `
@@ -2057,32 +2087,35 @@
                       <span class="star-beacon" style="margin:0">Node 01 · Market Intel &amp; Outbound</span>
                       ${ARROW_BADGE}
                     </div>
-                    <span class="num-mono" data-count="20" data-suffix="+ Signals" style="font-size:clamp(22px,2.2vw,32px);display:block;color:#9cfce4">20+ Signals</span>
+                    <span class="num-mono" data-count="20" data-suffix="+ Signals" style="font-size:clamp(28px,2.7vw,40px);display:block;color:#9cfce4;margin:6px 0">20+ Signals</span>
+                    <div class="editorial-divider"></div>
                     <p class="node-desc">Automated competitor tracking, ICP research, social distribution &amp; email prospecting.</p>
                   </div>
                 </button>
 
-                <button class="spatial-node kinetic-bob star-node" style="--d:.16s;margin-top:8px;--float-anim:float-a;--float-dur:6.6s;--sheen-delay:1.5s" data-open-drawer="autoflow" type="button">
+                <button class="spatial-node kinetic-bob star-node" style="--d:.16s;--float-anim:float-a;--float-dur:6.6s" data-open-drawer="autoflow" type="button">
                   <video class="node-bg-video" data-smooth-loop="1" data-target-opacity="0.38" src="${ASSETS.AMBIENT_VIDEOS.vision}" muted playsinline preload="metadata"></video>
                   <div class="node-fg">
                     <div class="card-head-row">
                       <span class="star-beacon" style="margin:0">Node 02 · Auto-GTM Engine</span>
                       ${ARROW_BADGE}
                     </div>
-                    <span class="num-thin shimmer-text" data-count="6" data-suffix="×" style="font-size:clamp(44px,4.4vw,64px);display:block">6×</span>
+                    <span class="num-thin shimmer-text" data-count="6" data-suffix="×" style="font-size:clamp(48px,4.8vw,72px);display:block;margin:2px 0">6×</span>
                     <span class="mono-label">CONTENT PRODUCTION EFFICIENCY</span>
+                    <p class="node-desc">Multi-agent orchestration scaling demos, technical blogs &amp; outbound loops.</p>
                   </div>
                 </button>
 
-                <button class="spatial-node kinetic-bob star-node" style="--d:.24s;margin-top:14px;--float-anim:float-b;--float-dur:7.8s;--sheen-delay:2.8s" data-open-drawer="autoflow" type="button">
+                <button class="spatial-node kinetic-bob star-node" style="--d:.24s;--float-anim:float-b;--float-dur:7.8s" data-open-drawer="autoflow" type="button">
                   <video class="node-bg-video" data-smooth-loop="1" data-target-opacity="0.38" src="${ASSETS.AMBIENT_VIDEOS.strategy}" muted playsinline preload="metadata"></video>
                   <div class="node-fg">
                     <div class="card-head-row">
                       <span class="star-beacon" style="margin:0">Node 03 · Open Source · GitHub</span>
                       ${ARROW_BADGE}
                     </div>
-                    <span class="num-mono shimmer-text" data-count="4.2" data-decimals="1" data-suffix="K+ ★" style="font-size:clamp(32px,3.2vw,46px);display:block">4.2K+ ★</span>
+                    <span class="num-mono shimmer-text" data-count="4.2" data-decimals="1" data-suffix="K+ ★" style="font-size:clamp(36px,3.6vw,54px);display:block;margin:4px 0">4.2K+ ★</span>
                     <span class="mono-label">ADALFLOW · AUTO-OPTIMIZING LLMS</span>
+                    <p class="node-desc">PyTorch-inspired framework for building &amp; optimizing agentic LLM pipelines.</p>
                   </div>
                 </button>
               </div>
@@ -2090,12 +2123,12 @@
               <div class="galaxy-bottom-row">
                 <div></div><!-- Reserved Lower-Left Portal Zone -->
 
-                <button class="spatial-node kinetic-bob star-node research-papers-panel" style="--d:.34s;--float-anim:galaxy-drift;--float-dur:7.6s;--sheen-delay:1.4s" data-open-drawer="papers" type="button">
-                  <div class="node-fg">
+                <button class="spatial-node kinetic-bob star-node research-papers-panel" style="--d:.34s;--float-anim:galaxy-drift;--float-dur:7.6s" data-open-drawer="papers" type="button">
+                  <div class="node-fg" style="display:flex;flex-direction:column;height:100%;justify-content:space-between">
                     <div class="research-head">
                       <span class="star-beacon" style="margin:0">Santa Clara University · Ph.D. CS · Published Papers</span>
                       <div style="display:flex;align-items:center;gap:10px">
-                        <span class="research-sub">LLMs · Self-Evolving Agents · Responsible AI</span>
+                        <span class="research-sub">LLMs · Self-Evolving Agents · Responsible AI (eBay · ACL &amp; CAIS)</span>
                         ${ARROW_BADGE}
                       </div>
                     </div>
@@ -2134,7 +2167,10 @@
               <div class="career-left">
                 <!-- Cleanly below the Upper-Left Portal! -->
                 <button class="spatial-node kinetic-bob glass-box terrace-skills" style="--d:.08s;--float-anim:float-a;--float-dur:8s" data-open-drawer="career" type="button">
-                  <span class="exp-pill">Core Competencies · 12 Pillars</span>
+                  <div class="card-head-row">
+                    <span class="exp-pill" style="margin:0">Core Competencies · 12 Pillars</span>
+                    ${ARROW_BADGE}
+                  </div>
                   <div class="mini-pills">
                     <span>GTM Strategy</span><span>ICP</span><span>Positioning</span><span>Launches</span>
                     <span>B2B Acquisition</span><span>PLG</span><span>Community</span><span>Analytics</span>
@@ -2145,48 +2181,48 @@
 
               <div class="career-stairs">
                 <div class="stair-slot stair-1">
-                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.18s;--float-anim:float-b;--float-dur:7.2s;--sheen-delay:1.2s" data-open-drawer="career" type="button">
+                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.18s;--float-anim:float-b;--float-dur:7.2s" data-open-drawer="career" type="button">
                     <div class="card-head-row">
                       <span class="exp-pill is-warm" style="margin:0">JD.COM AI Lab · PM</span>
                       ${ARROW_BADGE}
                     </div>
                     <div class="terrace-metrics">
-                      <div><span class="num-condensed shimmer-text" data-count="1" data-suffix="M" style="font-size:clamp(38px,3.8vw,54px)">1M</span><span class="micro-label" style="margin:0">UGC DAU</span></div>
-                      <div><span class="num-serif" data-count="43" data-prefix="+" data-suffix="%" style="font-size:clamp(28px,2.6vw,38px)">+43%</span><span class="micro-label" style="margin:0">Retention</span></div>
-                      <div><span class="num-mono" data-count="10" data-prefix="¥" data-suffix="M" style="font-size:clamp(22px,2vw,28px);color:#ffe3bf">¥10M</span><span class="micro-label" style="margin:0">Sales</span></div>
+                      <div><span class="num-condensed shimmer-text" data-count="1" data-suffix="M" style="font-size:clamp(42px,4vw,60px)">1M</span><span class="micro-label" style="margin:0">UGC DAU</span></div>
+                      <div><span class="num-serif" data-count="43" data-prefix="+" data-suffix="%" style="font-size:clamp(32px,3vw,44px)">+43%</span><span class="micro-label" style="margin:0">Retention</span></div>
+                      <div><span class="num-mono" data-count="10" data-prefix="¥" data-suffix="M" style="font-size:clamp(24px,2.2vw,32px);color:#ffe3bf">¥10M</span><span class="micro-label" style="margin:0">Sales</span></div>
                     </div>
                     <div class="editorial-divider"></div>
-                    <p class="node-desc"><strong>100K daily posts</strong>, TB-scale logs (<strong>+30% CTR</strong>) &amp; Warehouse Detection (<strong>85% acc</strong>).</p>
+                    <p class="node-desc">Scaled UGC platform to <strong>100K daily posts</strong> (<strong>+30% CTR</strong> via TB-scale logs) &amp; shipped Warehouse Detection at <strong>85% real-time accuracy</strong>.</p>
                   </button>
                 </div>
 
                 <div class="stair-slot stair-2">
-                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.28s;--float-anim:float-a;--float-dur:6.8s;--sheen-delay:2.6s" data-open-drawer="career" type="button">
+                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.28s;--float-anim:float-a;--float-dur:6.8s" data-open-drawer="career" type="button">
                     <div class="card-head-row">
                       <span class="exp-pill" style="margin:0">EZDealer · Product &amp; GTM</span>
                       ${ARROW_BADGE}
                     </div>
                     <div class="terrace-metrics">
-                      <div><span class="num-serif shimmer-text" data-count="5" data-suffix="×" style="font-size:clamp(42px,4.2vw,58px)">5×</span><span class="micro-label" style="margin:0">ARR Growth</span></div>
-                      <div><span class="num-outline" data-count="20" data-suffix="+" style="font-size:clamp(34px,3.4vw,48px)">20+</span><span class="micro-label" style="margin:0">Dealerships</span></div>
+                      <div><span class="num-serif shimmer-text" data-count="5" data-suffix="×" style="font-size:clamp(46px,4.5vw,66px)">5×</span><span class="micro-label" style="margin:0">ARR Growth</span></div>
+                      <div><span class="num-outline" data-count="20" data-suffix="+" style="font-size:clamp(38px,3.6vw,54px)">20+</span><span class="micro-label" style="margin:0">Dealerships</span></div>
                     </div>
                     <div class="editorial-divider"></div>
-                    <p class="node-desc">Built B2B product from <strong>zero to one</strong> &amp; led on-site dealership acquisition.</p>
+                    <p class="node-desc">Led <strong>0→1 B2B product prototyping</strong>, engineering specs, and GTM launch — closing <strong>20+ automotive dealerships</strong> via on-site outreach.</p>
                   </button>
                 </div>
 
                 <div class="stair-slot stair-3">
-                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.38s;--float-anim:float-b;--float-dur:7.6s;--sheen-delay:3.8s" data-open-drawer="career" type="button">
+                  <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.38s;--float-anim:float-b;--float-dur:7.6s" data-open-drawer="career" type="button">
                     <div class="card-head-row">
                       <span class="exp-pill" style="margin:0">Meta · Product Growth</span>
                       ${ARROW_BADGE}
                     </div>
                     <div class="terrace-metrics">
-                      <div><span class="num-thin shimmer-text" data-count="2" data-suffix="M" style="font-size:clamp(44px,4.4vw,62px)">2M</span><span class="micro-label" style="margin:0">Users</span></div>
-                      <div><span class="num-bold" data-count="36" data-prefix="+" data-suffix="%" style="font-size:clamp(32px,3.1vw,44px);color:#9cecff">+36%</span><span class="micro-label" style="margin:0">Marginal Rev</span></div>
+                      <div><span class="num-thin shimmer-text" data-count="2" data-suffix="M" style="font-size:clamp(48px,4.6vw,68px)">2M</span><span class="micro-label" style="margin:0">Users</span></div>
+                      <div><span class="num-bold" data-count="36" data-prefix="+" data-suffix="%" style="font-size:clamp(36px,3.4vw,50px);color:#9cecff">+36%</span><span class="micro-label" style="margin:0">Marginal Rev</span></div>
                     </div>
                     <div class="editorial-divider"></div>
-                    <p class="node-desc"><strong>+16% ROI</strong> · Director/VP A/B strategy · <strong>Spark SQL &amp; Python ETL</strong> over billion-row data.</p>
+                    <p class="node-desc">Delivered <strong>+16% ROI</strong> across <strong>10+ segments</strong> — Director/VP A/B experimentation &amp; <strong>Spark SQL / Python ETL</strong> over billion-row datasets.</p>
                   </button>
                 </div>
               </div>
