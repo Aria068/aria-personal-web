@@ -6,6 +6,8 @@
   <title>Aria Shi — AI-Native GTM &amp; Growth Leader</title>
   <meta name="description" content="Aria Shi — AI-native GTM &amp; Growth Lead and Computer Science Ph.D. Explore AdaL 9× ARR growth, 1M+ views content &amp; bootcamps, 60+ global events, AutoFlow AI workflows &amp; AdalFlow 4.2K★ open source, and prior career at Meta, EZDealer &amp; JD.COM AI Lab.">
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
     @font-face {
       font-family: 'SF Pro';
       font-weight: 400;
@@ -39,7 +41,7 @@
       --font-sans: 'SF Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
       --font-thin: 'SF Pro Thin', 'Helvetica Neue UltraLight', 'Segoe UI Light', Arial, sans-serif;
       --font-condensed: Aalto, 'Arial Narrow', 'Liberation Sans Narrow', 'Nimbus Sans Narrow', sans-serif;
-      --font-serif: 'Didot', 'Bodoni MT', 'Baskerville', 'Georgia', 'Times New Roman', serif;
+      --font-serif: 'Instrument Serif', 'Didot', 'Bodoni MT', 'Baskerville', 'Georgia', 'Times New Roman', serif;
       --font-mono: 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
       font-family: var(--font-sans);
       color: #fff;
@@ -133,34 +135,47 @@
     .identity-role { font-size: 11px; color: rgba(255, 255, 255, .84); text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
     .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 
+    /* LIQUID GLASS NAV & TICKER */
     .nav {
+      position: relative;
       display: flex; align-items: center; height: 38px; padding: 3px 4px;
-      border: 1px solid rgba(255, 255, 255, .38); background: rgba(6, 12, 22, .46);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+      border: none; background: rgba(8, 13, 22, .42);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 10px 28px rgba(0, 0, 0, .3);
+      overflow: hidden;
     }
-    .nav a { color: rgba(255, 255, 255, .92); text-decoration: none; padding: 7px 13px; border-radius: 999px; line-height: 1; font-size: 12.5px; white-space: nowrap; transition: background .25s ease, color .25s ease; }
-    .nav a:hover:not(.active) { background: rgba(255, 255, 255, .18); }
-    .nav a.active { background: #fff; color: #000; font-weight: 700; }
+    .nav::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
+      background: linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.16) 24%, rgba(255,255,255,.02) 50%, rgba(255,255,255,.14) 78%, rgba(255,255,255,.46) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .nav a { position: relative; z-index: 1; color: rgba(255, 255, 255, .78); text-decoration: none; padding: 7px 13px; border-radius: 999px; line-height: 1; font-size: 12.5px; white-space: nowrap; transition: background .25s ease, color .25s ease; }
+    .nav a:hover:not(.active) { color: #fff; background: rgba(255, 255, 255, .12); }
+    .nav a.active { background: #fff; color: #05080f; font-weight: 700; }
 
     .menu {
-      height: 38px; padding: 0 17px; border: 0; border-radius: 999px;
-      background: linear-gradient(135deg, #fff 0%, #d8f2ff 100%); color: #000;
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      box-shadow: 0 6px 22px rgba(140, 220, 255, .28); transition: transform .2s ease;
+      position: relative;
+      height: 38px; padding: 0 18px; border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, #fff 0%, #e4f5ff 100%); color: #05080f;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .01em;
+      box-shadow: 0 8px 24px rgba(140, 220, 255, .24); transition: transform .22s ease, box-shadow .22s ease;
     }
-    .menu:hover { transform: scale(1.04); }
+    .menu:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(170, 232, 255, .36); }
 
-    /* LIVE EXPERIENCE TICKER */
+    /* LIVE EXPERIENCE TICKER — LIQUID GLASS */
     .exp-ticker {
       left: clamp(20px, 2.2vw, 34px);
       right: clamp(20px, 2.2vw, 34px);
       top: 60px;
       height: 28px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(6, 11, 20, .48);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(6, 10, 18, .44);
+      backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .08);
       overflow: hidden;
       display: flex; align-items: center;
       mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -244,51 +259,182 @@
     @keyframes polaroid-sway-b{ 0%,100%{transform:rotate(2deg) translateY(0)} 50%{transform:rotate(.4deg) translateY(6px)} }
     @keyframes galaxy-drift   { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(6px,-6px,0)} }
 
-    /* PROMINENT HIGH-CONTRAST GLASS CARDS */
+    /* =====================================================================
+       APPLE LIQUID GLASS SURFACE SYSTEM
+       Luminosity glass + 1.4px top/bottom specular gradient mask rim + cursor aura
+       ===================================================================== */
     .glass-box {
       position: relative;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, .34);
-      border-top-color: rgba(255, 255, 255, .58);
-      background: linear-gradient(150deg, rgba(8, 15, 28, .7) 0%, rgba(6, 10, 18, .54) 100%);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .22);
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(160deg, rgba(10, 16, 28, .54) 0%, rgba(5, 9, 17, .42) 100%);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 18px 46px rgba(0, 0, 0, .38);
       color: #fff; text-align: left; font-family: inherit;
       overflow: hidden;
-      transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, background .25s ease, box-shadow .32s ease;
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1), background .28s ease, box-shadow .34s ease;
     }
 
-    .glass-box::after, .star-node::after {
-      content: ''; position: absolute; top: -60%; left: -130%; width: 70%; height: 220%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .13), transparent);
-      transform: rotate(24deg);
-      animation: card-sheen 7.5s ease-in-out infinite;
-      animation-delay: var(--sheen-delay, 0s);
+    /* Liquid Glass Specular 1.4px Gradient Rim (bright top & bottom, airy sides) */
+    .glass-box::before, .star-node::before, .liquid-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, .56) 0%,
+        rgba(255, 255, 255, .18) 20%,
+        rgba(255, 255, 255, .02) 40%,
+        rgba(255, 255, 255, .02) 60%,
+        rgba(255, 255, 255, .16) 80%,
+        rgba(255, 255, 255, .48) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
       pointer-events: none;
+      z-index: 3;
+      transition: opacity .3s ease;
     }
-    @keyframes card-sheen { 0%, 58% { left: -130%; } 100% { left: 165%; } }
 
-    .glass-box::before, .star-node::before {
-      content: ''; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(164, 232, 255, .24), transparent 60%);
-      opacity: 0; transition: opacity .3s ease; pointer-events: none; z-index: 1;
+    /* Interactive Cursor Specular Spotlight */
+    .glass-box::after, .star-node::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(190, 238, 255, .18), transparent 62%);
+      opacity: 0;
+      transition: opacity .32s ease;
+      pointer-events: none;
+      z-index: 2;
     }
-    .glass-box:hover::before, .star-node:hover::before { opacity: 1; }
+    .glass-box:hover::after, .star-node:hover::after { opacity: 1; }
 
     button.glass-box:hover {
-      border-color: rgba(186, 238, 255, .88);
-      background: linear-gradient(150deg, rgba(12, 22, 40, .84) 0%, rgba(8, 14, 24, .7) 100%);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, .54), 0 0 36px rgba(130, 218, 255, .28);
+      background: linear-gradient(160deg, rgba(16, 25, 42, .68) 0%, rgba(8, 13, 24, .54) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 24px 58px rgba(0, 0, 0, .5), 0 0 34px rgba(154, 226, 255, .18);
+    }
+
+    /* Circular Liquid Glass ArrowUpRight Action Badge (from reference Section 5) */
+    .glass-arrow {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, .05);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .16);
+      color: rgba(255, 255, 255, .8);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), background .25s ease, color .25s ease;
+    }
+    .glass-arrow::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
+      background: linear-gradient(180deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.08) 50%, rgba(255,255,255,.42) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    button:hover .glass-arrow {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      transform: translate(2px, -2px) scale(1.06);
+    }
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    /* Ambient Video Media Header inside Liquid Glass Cards */
+    .video-media-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #08111e;
+    }
+    .video-media-wrap video, .video-media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+    }
+    .video-media-wrap video {
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+    }
+    .video-media-wrap .video-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .video-media-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(to top, rgba(4, 8, 16, .66) 0%, rgba(4, 8, 16, .12) 55%, transparent 100%);
+      pointer-events: none;
+    }
+    button:hover .video-media-wrap video,
+    button:hover .video-media-wrap img {
+      transform: scale(1.06);
+    }
+
+    /* Subtle Ambient Video Backdrop inside Star Nodes */
+    .node-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      filter: saturate(1.1) brightness(.52);
+      transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+    }
+    .star-node:hover .node-bg-video { transform: scale(1.06); }
+    .node-fg { position: relative; z-index: 1; }
+
+    /* Editorial Hairline Divider (from reference Section 4) */
+    .editorial-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .08) 70%, transparent 100%);
+      margin: 2px 0;
+    }
+
+    /* Instrument Serif Editorial Italic Highlight (from reference Sections 1, 2, 4) */
+    .editorial-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: rgba(255, 255, 255, .68);
+      padding-right: .08em;
     }
 
     .exp-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
-      background: rgba(142, 224, 255, .16); border: 1px solid rgba(154, 230, 255, .44);
-      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .09em;
-      text-transform: uppercase; color: #c6f3ff; margin-bottom: 6px;
+      background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16);
+      font-family: var(--font-mono); font-size: 9.2px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255, 255, 255, .64); margin-bottom: 6px;
     }
     .exp-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 8px #7cf4d4; }
-    .exp-pill.is-warm { background: rgba(255, 198, 134, .16); border-color: rgba(255, 208, 152, .48); color: #ffe3bf; }
+    .exp-pill.is-warm { background: rgba(255, 206, 154, .08); border-color: rgba(255, 208, 152, .24); color: rgba(255, 227, 191, .86); }
     .exp-pill.is-warm::before { background: #ffbe76; box-shadow: 0 0 8px #ffbe76; }
 
     .shimmer-text {
@@ -309,11 +455,11 @@
     .num-mono      { font-family: var(--font-mono); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; text-shadow: 0 0 22px rgba(139, 245, 218, .32); }
     .num-bold      { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; font-variant-numeric: tabular-nums; text-shadow: 0 6px 24px rgba(0, 0, 0, .48); }
 
-    .micro-label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; line-height: 1.25; color: rgba(255, 255, 255, .88); margin-top: 4px; }
-    .serif-label { display: block; font-family: var(--font-serif); font-style: italic; font-size: 14px; line-height: 1.25; padding-right: .1em; color: rgba(255, 255, 255, .95); margin-top: 3px; }
-    .mono-label  { display: block; font-family: var(--font-mono); font-size: 10px; line-height: 1.3; letter-spacing: .06em; color: #a6fae4; margin-top: 4px; }
-    .node-desc   { margin: 5px 0 0; font-size: 12px; line-height: 1.44; color: rgba(255, 255, 255, .9); overflow-wrap: break-word; }
-    .node-desc strong { color: #fff; font-weight: 700; }
+    .micro-label { display: block; font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1.25; color: rgba(255, 255, 255, .56); margin-top: 4px; }
+    .serif-label { display: block; font-family: var(--font-serif); font-style: italic; font-size: 16px; line-height: 1.22; padding-right: .1em; color: rgba(255, 255, 255, .86); margin-top: 3px; }
+    .mono-label  { display: block; font-family: var(--font-mono); font-size: 9.8px; line-height: 1.3; letter-spacing: .08em; color: rgba(166, 250, 228, .82); margin-top: 4px; }
+    .node-desc   { margin: 5px 0 0; font-size: 12px; line-height: 1.46; color: rgba(255, 255, 255, .68); overflow-wrap: break-word; }
+    .node-desc strong { color: rgba(255, 255, 255, .96); font-weight: 600; }
 
     /* =====================================================================
        SCENE 00 · INTRO — HARMONIOUS 2-COLUMN GTM HERO + RIGHT PAPERS & PORTAL
@@ -343,49 +489,56 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
-      padding: clamp(12px, 1.6vh, 22px) clamp(16px, 2vw, 26px);
-      border-radius: 22px;
-      border: 1px solid rgba(178, 232, 255, .36);
-      background: linear-gradient(145deg, rgba(6, 15, 30, .78) 0%, rgba(5, 10, 22, .58) 100%);
-      box-shadow: 0 28px 72px rgba(0, 0, 0, .52), 0 0 40px rgba(102, 198, 255, .14);
+      padding: clamp(14px, 1.8vh, 24px) clamp(18px, 2.2vw, 28px);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at top, rgba(255, 255, 255, .05) 0%, transparent 65%),
+        linear-gradient(155deg, rgba(8, 14, 26, .62) 0%, rgba(5, 8, 16, .48) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .16), 0 28px 72px rgba(0, 0, 0, .48);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(6px, 1vh, 11px);
+      gap: clamp(7px, 1.05vh, 12px);
       scrollbar-width: none;
     }
     .intro-hero::-webkit-scrollbar { display: none; }
 
-    .intro-status { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(154, 224, 255, .44); background: rgba(102, 198, 255, .16); font-family: var(--font-mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase; color: #d4f4ff; }
-    .intro-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 12px #7cf4d4; animation: pulse-dot 2s ease-in-out infinite; }
+    .intro-status { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase; color: rgba(255, 255, 255, .72); }
+    .intro-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7cf4d4; box-shadow: 0 0 10px #7cf4d4; animation: pulse-dot 2s ease-in-out infinite; }
     @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: .55; } }
 
     .intro-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .intro-name { font-family: var(--font-condensed); font-size: clamp(38px, 4.4vw, 68px); font-weight: 400; line-height: 1.02; letter-spacing: .02em; margin: 0; }
-    .intro-sub-cred { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #a6fae4; line-height: 1.3; }
-    .intro-tagline { font-family: var(--font-serif); font-style: italic; font-size: clamp(13.5px, 1.15vw, 17px); line-height: 1.3; padding-right: .1em; color: #fff; margin: 0; }
-    .intro-bio { font-size: clamp(11.5px, .88vw, 13.5px); line-height: 1.48; color: rgba(255, 255, 255, .88); margin: 0; }
-    .intro-bio strong { color: #b5ecff; font-weight: 700; }
+    .intro-name { font-family: var(--font-serif); font-size: clamp(40px, 4.4vw, 68px); font-weight: 400; line-height: 1.02; letter-spacing: -.01em; margin: 0; }
+    .intro-name em { font-style: italic; color: rgba(255, 255, 255, .74); padding-right: .08em; }
+    .intro-sub-cred { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .52); line-height: 1.3; }
+    .intro-tagline { font-family: var(--font-sans); font-weight: 400; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.34; color: rgba(255, 255, 255, .92); margin: 0; letter-spacing: -.01em; }
+    .intro-tagline em { font-family: var(--font-serif); font-style: italic; font-size: 1.14em; color: rgba(255, 255, 255, .68); padding-right: .08em; }
+    .intro-bio { font-size: clamp(11.5px, .88vw, 13.5px); line-height: 1.5; color: rgba(255, 255, 255, .68); margin: 0; }
+    .intro-bio strong { color: #fff; font-weight: 600; }
 
+    /* Editorial Hairline-Separated GTM Playbook (less boxed noise, more luxury breathing room) */
     .intro-gtm-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px 18px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
     }
     .intro-gtm-item {
-      padding: 7px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(255, 255, 255, .06);
+      padding: 4px 0;
+      border-radius: 0;
+      border: none;
+      background: transparent;
     }
-    .intro-gtm-k { display: block; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; line-height: 1.25; color: #9cecff; margin-bottom: 2px; }
-    .intro-gtm-v { display: block; font-size: 11px; line-height: 1.34; color: rgba(255, 255, 255, .92); }
+    .intro-gtm-k { display: block; font-family: var(--font-mono); font-size: 9.2px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.25; color: rgba(255, 255, 255, .48); margin-bottom: 2px; }
+    .intro-gtm-v { display: block; font-size: 11.4px; line-height: 1.38; color: rgba(255, 255, 255, .84); }
 
-    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .intro-cta-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 18px; border-radius: 999px; border: 0; background: linear-gradient(135deg, #fff 0%, #c6eeff 100%); color: #050a14; font-family: inherit; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 30px rgba(140, 220, 255, .4); transition: transform .25s ease; }
-    .intro-cta-primary:hover { transform: translateY(-2px) scale(1.03); }
-    .intro-cta-ghost { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .36); background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; font-family: inherit; font-size: 12px; transition: background .25s ease, border-color .25s ease; }
-    .intro-cta-ghost:hover { background: rgba(255, 255, 255, .2); border-color: rgba(180, 238, 255, .8); }
+    .intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+    .intro-cta-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 20px; border-radius: 999px; border: 0; background: #fff; color: #050a14; font-family: inherit; font-size: 12.5px; font-weight: 700; box-shadow: 0 10px 30px rgba(255, 255, 255, .18); transition: transform .25s ease, box-shadow .25s ease; }
+    .intro-cta-primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 36px rgba(255, 255, 255, .28); }
+    .intro-cta-ghost { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: rgba(255, 255, 255, .04); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .88); text-decoration: none; font-family: inherit; font-size: 12px; transition: background .25s ease, color .25s ease, transform .25s ease; }
+    .intro-cta-ghost::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.4) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .intro-cta-ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; transform: translateY(-1px); }
 
     .intro-kpi-strip {
       display: grid;
@@ -442,36 +595,37 @@
     .intro-paper-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 0;
     }
     .intro-paper-row {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 5px 8px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(255, 255, 255, .12);
+      gap: 9px;
+      padding: 6px 2px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      background: transparent;
     }
+    .intro-paper-row:first-child { border-top: none; padding-top: 2px; }
+    .intro-paper-row:last-child { padding-bottom: 0; }
     .paper-venue-tag {
       flex-shrink: 0;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 8.8px;
       font-weight: 700;
-      letter-spacing: .06em;
+      letter-spacing: .08em;
       text-transform: uppercase;
       line-height: 1.25;
       padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(139, 245, 218, .18);
-      border: 1px solid rgba(139, 245, 218, .44);
+      background: rgba(139, 245, 218, .12);
+      border: 1px solid rgba(139, 245, 218, .32);
       color: #b4ffea;
       margin-top: 1px;
     }
     .paper-row-title {
       font-size: 11.2px;
-      line-height: 1.34;
-      color: rgba(255, 255, 255, .94);
+      line-height: 1.36;
+      color: rgba(255, 255, 255, .86);
       white-space: normal;
       overflow: visible;
     }
@@ -770,10 +924,10 @@
       gap: 10px;
     }
     .paper-mini-card {
-      padding: 10px 11px;
-      border-radius: 13px;
-      border: 1px solid rgba(154, 248, 226, .28);
-      background: rgba(255, 255, 255, .06);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -781,33 +935,34 @@
     }
     .paper-mini-title {
       font-size: 12px;
-      font-weight: 700;
-      line-height: 1.32;
-      color: #fff;
+      font-weight: 600;
+      line-height: 1.34;
+      color: rgba(255, 255, 255, .94);
       margin: 0;
     }
     .paper-mini-focus {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 11px;
-      color: rgba(210, 248, 240, .86);
+      font-size: 13px;
+      color: rgba(255, 255, 255, .64);
       margin: 0;
     }
 
     .star-node {
       position: relative;
       padding: 13px 16px;
-      border-radius: 18px;
-      border: 1.2px solid rgba(154, 248, 226, .48);
-      background: linear-gradient(150deg, rgba(6, 24, 30, .74) 0%, rgba(5, 14, 20, .6) 100%);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 0 34px rgba(84, 236, 198, .2), 0 16px 40px rgba(0, 0, 0, .44);
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(155deg, rgba(6, 22, 28, .58) 0%, rgba(5, 12, 18, .46) 100%);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(18px) saturate(145%); -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 0 32px rgba(84, 236, 198, .14), 0 18px 42px rgba(0, 0, 0, .42);
       color: #fff; text-align: left; font-family: inherit;
       width: 100%;
       overflow: hidden;
-      transition: transform .3s ease, border-color .25s ease, box-shadow .3s ease;
+      transition: transform .3s ease, background .28s ease, box-shadow .32s ease;
     }
-    .star-node:hover { border-color: #b4ffea; box-shadow: 0 0 46px rgba(84, 236, 198, .42), 0 20px 46px rgba(0, 0, 0, .52); }
+    .star-node:hover { background: linear-gradient(155deg, rgba(8, 28, 36, .72) 0%, rgba(6, 16, 24, .58) 100%); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 0 42px rgba(84, 236, 198, .28), 0 22px 48px rgba(0, 0, 0, .52); }
 
     .star-beacon { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9bfce2; margin-bottom: 5px; }
     .star-beacon::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #8bf5da; box-shadow: 0 0 12px #8bf5da; animation: pulse-dot 2.4s ease-in-out infinite; }
@@ -901,9 +1056,18 @@
     .scenic-minimap { right: clamp(20px, 2.2vw, 34px); bottom: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; pointer-events: auto; z-index: 6; }
     .minimap-caption { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .82); text-shadow: 0 2px 10px rgba(0, 0, 0, .65); }
     .planet-list {
-      position: static; transform: none; display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 6px;
-      border-radius: 16px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(6, 11, 22, .6);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, .44);
+      position: relative; transform: none; display: flex; flex-direction: row; align-items: center; gap: 7px; padding: 6px;
+      border-radius: 18px; border: none; background: rgba(6, 10, 18, .48);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 16px 38px rgba(0, 0, 0, .44);
+      overflow: hidden;
+    }
+    .planet-list::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px;
+      background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.38) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 3;
     }
     .thumb-node { position: relative; width: clamp(66px, 5.8vw, 88px); height: clamp(44px, 3.8vw, 56px); padding: 0; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, .24); overflow: hidden; background: #0d1624; color: #fff; font-family: inherit; text-align: left; transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .25s ease; }
     .thumb-node:hover { transform: translateY(-4px) scale(1.06); border-color: rgba(255, 255, 255, .86); }
@@ -995,7 +1159,7 @@
     /* DRAWER & LIGHTBOX */
     .drawer-backdrop { position: fixed; inset: 0; z-index: 35; background: rgba(4, 8, 14, .58); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .38s ease, visibility .38s ease; }
     .drawer-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-    .dossier-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(740px, 95vw); display: flex; flex-direction: column; background: rgba(9, 13, 20, .94); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-left: 1px solid rgba(255, 255, 255, .18); transform: translateX(100%); visibility: hidden; transition: transform .48s cubic-bezier(.16, 1, .3, 1), visibility .48s ease; }
+    .dossier-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(740px, 95vw); display: flex; flex-direction: column; background: radial-gradient(ellipse at top, rgba(255, 255, 255, .04) 0%, transparent 60%), rgba(6, 9, 15, .92); backdrop-filter: blur(28px) saturate(140%); -webkit-backdrop-filter: blur(28px) saturate(140%); border-left: 1px solid rgba(255, 255, 255, .14); transform: translateX(100%); visibility: hidden; transition: transform .48s cubic-bezier(.16, 1, .3, 1), visibility .48s ease; }
     .dossier-drawer.is-open { transform: translateX(0); visibility: visible; }
     .drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid rgba(255, 255, 255, .14); flex-shrink: 0; }
     .drawer-tabs { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .06); overflow-x: auto; max-width: calc(100% - 82px); scrollbar-width: none; }
@@ -1457,8 +1621,16 @@
           demoRoom: 'https://images.unsplash.com/photo-1627931539006-d5c4677e05ea?auto=format&fit=crop&w=960&q=80',
           workshop: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=960&q=80',
           builders: 'https://images.unsplash.com/photo-1622674850896-dafe9f125ed2?auto=format&fit=crop&w=960&q=80'
+        },
+        AMBIENT_VIDEOS: {
+          featured: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4',
+          vision:   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4',
+          strategy: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4',
+          craft:    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4'
         }
       };
+
+      const ARROW_BADGE = `<span class="glass-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>`;
 
       const CONTENT_ITEMS = [
         { badge: 'Launch Film', stat: '5+ Launches', title: 'AI Agent Release Videos & Storytelling', desc: 'Translated complex AI agent capabilities into clear customer value narratives across multi-channel launches.', url: 'https://www.linkedin.com/in/aria-ailearning/' },
@@ -1498,10 +1670,10 @@
                 <article class="spatial-node intro-hero glass-box" style="--d:.08s;--sheen-delay:1s">
                   <span class="intro-status">San Francisco Bay Area · AI-Native GTM &amp; Growth Lead</span>
                   <div class="intro-head-row">
-                    <h2 class="intro-name shimmer-text">ARIA SHI</h2>
+                    <h2 class="intro-name">Aria <em>Shi</em></h2>
                     <span class="intro-sub-cred">Ph.D. CS (SCU) · AdaL · Meta · EZDealer · JD.COM</span>
                   </div>
-                  <p class="intro-tagline">Scaling AI &amp; B2B SaaS products from zero to category leadership — where frontier LLM research meets repeatable GTM engines.</p>
+                  <p class="intro-tagline">Scaling AI &amp; B2B SaaS from 0→1 — where frontier <em>research</em> meets repeatable <em>GTM</em>.</p>
                   <p class="intro-bio">
                     Hi, I’m <strong>Aria Shi</strong> — an AI-native GTM &amp; Growth leader and <strong>Santa Clara University CS Ph.D.</strong> bridging <strong>ICP positioning</strong>, <strong>PLG &amp; community flywheels</strong>, <strong>growth analytics</strong>, and <strong>multi-agent AI automation</strong>. At <strong>AdaL</strong>, I scaled ARR <strong>9×</strong>, monthly signups <strong>40×</strong>, and built a <strong>200K developer community</strong>; previously drove <strong>+36% marginal revenue</strong> at <strong>Meta</strong>, <strong>5× ARR</strong> 0→1 at <strong>EZDealer</strong>, and <strong>1M-DAU</strong> AI products at <strong>JD.COM AI Lab</strong>.
                   </p>
@@ -1562,7 +1734,7 @@
                 <button class="spatial-node kinetic-bob glass-box intro-papers-card" style="--d:.30s;--float-anim:float-b;--float-dur:7.8s;--sheen-delay:2.2s" data-open-drawer="papers" type="button">
                   <div class="intro-papers-head">
                     <span class="exp-pill is-warm" style="margin:0">Selected Papers · Ph.D. CS (SCU · eBay)</span>
-                    <span class="mono-label" style="margin:0">All Papers →</span>
+                    ${ARROW_BADGE}
                   </div>
                   <div class="intro-paper-list">
                     <div class="intro-paper-row">
@@ -1736,16 +1908,25 @@
 
                 <div class="wf-col wf-col-2">
                   <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.14s;--float-anim:wf-stream-up;--float-dur:7.4s;--sheen-delay:1.6s" data-open-drawer="content" type="button">
-                    <div class="wf-img-wrap"><img src="${ASSETS.PHOTOS.demoRoom}" alt="Viral Product Demos"></div>
+                    <div class="wf-img-wrap video-media-wrap">
+                      <img class="video-poster-bg" src="${ASSETS.PHOTOS.demoRoom}" alt="Viral Product Demos">
+                      <video data-smooth-loop="1" src="${ASSETS.AMBIENT_VIDEOS.craft}" muted playsinline preload="metadata"></video>
+                    </div>
                     <div class="wf-body">
-                      <span class="exp-pill">Developer Virality</span>
+                      <div class="card-head-row">
+                        <span class="exp-pill" style="margin:0">Developer Virality</span>
+                        ${ARROW_BADGE}
+                      </div>
                       <span class="num-mono" data-count="1" data-prefix="+" data-suffix="K★" style="font-size:clamp(26px,2.5vw,34px);display:block;color:#9cfce4">+1K★</span>
                       <span class="serif-label">GitHub Stars in 2 Months</span>
                     </div>
                   </button>
 
                   <button class="spatial-node kinetic-bob glass-box wf-card" style="--d:.30s;--float-anim:wf-stream-up;--float-dur:7.2s;--sheen-delay:3.5s" data-open-drawer="content" type="button">
-                    <span class="exp-pill">Dev Education</span>
+                    <div class="card-head-row">
+                      <span class="exp-pill" style="margin:0">Dev Education</span>
+                      ${ARROW_BADGE}
+                    </div>
                     <span class="num-thin shimmer-text" data-count="10" data-suffix="+" style="font-size:clamp(42px,4.4vw,62px);display:block">10+</span>
                     <span class="serif-label">Agentic Engineering Bootcamps</span>
                     <p class="node-desc">Built curriculum &amp; playbooks from 0→1.</p>
@@ -1754,9 +1935,15 @@
 
                 <div class="wf-col wf-col-3">
                   <button class="spatial-node kinetic-bob glass-box wf-photo" style="--d:.20s;--float-anim:wf-stream-down;--float-dur:7.8s;--sheen-delay:2.2s" data-open-photo="1" type="button">
-                    <div class="wf-img-wrap"><img src="${ASSETS.PHOTOS.workshop}" alt="30K Bootcamp Learners"></div>
+                    <div class="wf-img-wrap video-media-wrap">
+                      <img class="video-poster-bg" src="${ASSETS.PHOTOS.workshop}" alt="30K Bootcamp Learners">
+                      <video data-smooth-loop="1" src="${ASSETS.AMBIENT_VIDEOS.featured}" muted playsinline preload="metadata"></video>
+                    </div>
                     <div class="wf-body">
-                      <span class="exp-pill is-warm">Global Reach</span>
+                      <div class="card-head-row">
+                        <span class="exp-pill is-warm" style="margin:0">Global Reach</span>
+                        ${ARROW_BADGE}
+                      </div>
                       <span class="num-condensed" data-count="30" data-suffix="K LEARNERS" style="font-size:clamp(24px,2.5vw,38px);display:block">30K LEARNERS</span>
                       <p class="node-desc">Hands-on projects connecting education to adoption.</p>
                     </div>
@@ -1865,21 +2052,38 @@
 
               <div class="galaxy-top-row">
                 <button class="spatial-node kinetic-bob star-node" style="--d:.08s;--float-anim:galaxy-drift;--float-dur:7.2s" data-open-drawer="autoflow" type="button">
-                  <span class="star-beacon">Node 01 · Market Intel &amp; Outbound</span>
-                  <span class="num-mono" data-count="20" data-suffix="+ Signals" style="font-size:clamp(22px,2.2vw,32px);display:block;color:#9cfce4">20+ Signals</span>
-                  <p class="node-desc">Automated competitor tracking, ICP research, social distribution &amp; email prospecting.</p>
+                  <div class="node-fg">
+                    <div class="card-head-row">
+                      <span class="star-beacon" style="margin:0">Node 01 · Market Intel &amp; Outbound</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-mono" data-count="20" data-suffix="+ Signals" style="font-size:clamp(22px,2.2vw,32px);display:block;color:#9cfce4">20+ Signals</span>
+                    <p class="node-desc">Automated competitor tracking, ICP research, social distribution &amp; email prospecting.</p>
+                  </div>
                 </button>
 
                 <button class="spatial-node kinetic-bob star-node" style="--d:.16s;margin-top:8px;--float-anim:float-a;--float-dur:6.6s;--sheen-delay:1.5s" data-open-drawer="autoflow" type="button">
-                  <span class="star-beacon">Node 02 · Auto-GTM Engine</span>
-                  <span class="num-thin shimmer-text" data-count="6" data-suffix="×" style="font-size:clamp(44px,4.4vw,64px);display:block">6×</span>
-                  <span class="mono-label">CONTENT PRODUCTION EFFICIENCY</span>
+                  <video class="node-bg-video" data-smooth-loop="1" data-target-opacity="0.38" src="${ASSETS.AMBIENT_VIDEOS.vision}" muted playsinline preload="metadata"></video>
+                  <div class="node-fg">
+                    <div class="card-head-row">
+                      <span class="star-beacon" style="margin:0">Node 02 · Auto-GTM Engine</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-thin shimmer-text" data-count="6" data-suffix="×" style="font-size:clamp(44px,4.4vw,64px);display:block">6×</span>
+                    <span class="mono-label">CONTENT PRODUCTION EFFICIENCY</span>
+                  </div>
                 </button>
 
                 <button class="spatial-node kinetic-bob star-node" style="--d:.24s;margin-top:14px;--float-anim:float-b;--float-dur:7.8s;--sheen-delay:2.8s" data-open-drawer="autoflow" type="button">
-                  <span class="star-beacon">Node 03 · Open Source · GitHub</span>
-                  <span class="num-mono shimmer-text" data-count="4.2" data-decimals="1" data-suffix="K+ ★" style="font-size:clamp(32px,3.2vw,46px);display:block">4.2K+ ★</span>
-                  <span class="mono-label">ADALFLOW · AUTO-OPTIMIZING LLMS</span>
+                  <video class="node-bg-video" data-smooth-loop="1" data-target-opacity="0.38" src="${ASSETS.AMBIENT_VIDEOS.strategy}" muted playsinline preload="metadata"></video>
+                  <div class="node-fg">
+                    <div class="card-head-row">
+                      <span class="star-beacon" style="margin:0">Node 03 · Open Source · GitHub</span>
+                      ${ARROW_BADGE}
+                    </div>
+                    <span class="num-mono shimmer-text" data-count="4.2" data-decimals="1" data-suffix="K+ ★" style="font-size:clamp(32px,3.2vw,46px);display:block">4.2K+ ★</span>
+                    <span class="mono-label">ADALFLOW · AUTO-OPTIMIZING LLMS</span>
+                  </div>
                 </button>
               </div>
 
@@ -1887,25 +2091,30 @@
                 <div></div><!-- Reserved Lower-Left Portal Zone -->
 
                 <button class="spatial-node kinetic-bob star-node research-papers-panel" style="--d:.34s;--float-anim:galaxy-drift;--float-dur:7.6s;--sheen-delay:1.4s" data-open-drawer="papers" type="button">
-                  <div class="research-head">
-                    <span class="star-beacon" style="margin:0">Santa Clara University · Ph.D. CS · Published Papers</span>
-                    <span class="research-sub">LLMs · Self-Evolving Agents · Responsible AI (eBay · ACL &amp; CAIS) →</span>
-                  </div>
-                  <div class="papers-stage-grid">
-                    <div class="paper-mini-card">
-                      <span class="paper-venue-tag" style="align-self:flex-start">CAIS 2026</span>
-                      <p class="paper-mini-title">Scaling Textual Gradients via Sampling-Based Momentum</p>
-                      <p class="paper-mini-focus">Self-evolving LLM optimization</p>
+                  <div class="node-fg">
+                    <div class="research-head">
+                      <span class="star-beacon" style="margin:0">Santa Clara University · Ph.D. CS · Published Papers</span>
+                      <div style="display:flex;align-items:center;gap:10px">
+                        <span class="research-sub">LLMs · Self-Evolving Agents · Responsible AI</span>
+                        ${ARROW_BADGE}
+                      </div>
                     </div>
-                    <div class="paper-mini-card">
-                      <span class="paper-venue-tag" style="align-self:flex-start">PrivateNLP 2026</span>
-                      <p class="paper-mini-title">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</p>
-                      <p class="paper-mini-focus">Responsible AI &amp; privacy</p>
-                    </div>
-                    <div class="paper-mini-card">
-                      <span class="paper-venue-tag" style="align-self:flex-start">EdgeSP 2025</span>
-                      <p class="paper-mini-title">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</p>
-                      <p class="paper-mini-focus">Synthetic data · eBay collab</p>
+                    <div class="papers-stage-grid">
+                      <div class="paper-mini-card">
+                        <span class="paper-venue-tag" style="align-self:flex-start">CAIS 2026</span>
+                        <p class="paper-mini-title">Scaling Textual Gradients via Sampling-Based Momentum</p>
+                        <p class="paper-mini-focus">Self-evolving LLM optimization</p>
+                      </div>
+                      <div class="paper-mini-card">
+                        <span class="paper-venue-tag" style="align-self:flex-start">PrivateNLP 2026</span>
+                        <p class="paper-mini-title">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</p>
+                        <p class="paper-mini-focus">Responsible AI &amp; privacy</p>
+                      </div>
+                      <div class="paper-mini-card">
+                        <span class="paper-venue-tag" style="align-self:flex-start">EdgeSP 2025</span>
+                        <p class="paper-mini-title">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</p>
+                        <p class="paper-mini-focus">Synthetic data · eBay collab</p>
+                      </div>
                     </div>
                   </div>
                 </button>
@@ -1937,34 +2146,46 @@
               <div class="career-stairs">
                 <div class="stair-slot stair-1">
                   <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.18s;--float-anim:float-b;--float-dur:7.2s;--sheen-delay:1.2s" data-open-drawer="career" type="button">
-                    <span class="exp-pill is-warm">JD.COM AI Lab · PM</span>
+                    <div class="card-head-row">
+                      <span class="exp-pill is-warm" style="margin:0">JD.COM AI Lab · PM</span>
+                      ${ARROW_BADGE}
+                    </div>
                     <div class="terrace-metrics">
                       <div><span class="num-condensed shimmer-text" data-count="1" data-suffix="M" style="font-size:clamp(38px,3.8vw,54px)">1M</span><span class="micro-label" style="margin:0">UGC DAU</span></div>
                       <div><span class="num-serif" data-count="43" data-prefix="+" data-suffix="%" style="font-size:clamp(28px,2.6vw,38px)">+43%</span><span class="micro-label" style="margin:0">Retention</span></div>
                       <div><span class="num-mono" data-count="10" data-prefix="¥" data-suffix="M" style="font-size:clamp(22px,2vw,28px);color:#ffe3bf">¥10M</span><span class="micro-label" style="margin:0">Sales</span></div>
                     </div>
+                    <div class="editorial-divider"></div>
                     <p class="node-desc"><strong>100K daily posts</strong>, TB-scale logs (<strong>+30% CTR</strong>) &amp; Warehouse Detection (<strong>85% acc</strong>).</p>
                   </button>
                 </div>
 
                 <div class="stair-slot stair-2">
                   <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.28s;--float-anim:float-a;--float-dur:6.8s;--sheen-delay:2.6s" data-open-drawer="career" type="button">
-                    <span class="exp-pill">EZDealer · Product &amp; GTM</span>
+                    <div class="card-head-row">
+                      <span class="exp-pill" style="margin:0">EZDealer · Product &amp; GTM</span>
+                      ${ARROW_BADGE}
+                    </div>
                     <div class="terrace-metrics">
                       <div><span class="num-serif shimmer-text" data-count="5" data-suffix="×" style="font-size:clamp(42px,4.2vw,58px)">5×</span><span class="micro-label" style="margin:0">ARR Growth</span></div>
                       <div><span class="num-outline" data-count="20" data-suffix="+" style="font-size:clamp(34px,3.4vw,48px)">20+</span><span class="micro-label" style="margin:0">Dealerships</span></div>
                     </div>
+                    <div class="editorial-divider"></div>
                     <p class="node-desc">Built B2B product from <strong>zero to one</strong> &amp; led on-site dealership acquisition.</p>
                   </button>
                 </div>
 
                 <div class="stair-slot stair-3">
                   <button class="spatial-node kinetic-bob glass-box terrace-card" style="--d:.38s;--float-anim:float-b;--float-dur:7.6s;--sheen-delay:3.8s" data-open-drawer="career" type="button">
-                    <span class="exp-pill">Meta · Product Growth</span>
+                    <div class="card-head-row">
+                      <span class="exp-pill" style="margin:0">Meta · Product Growth</span>
+                      ${ARROW_BADGE}
+                    </div>
                     <div class="terrace-metrics">
                       <div><span class="num-thin shimmer-text" data-count="2" data-suffix="M" style="font-size:clamp(44px,4.4vw,62px)">2M</span><span class="micro-label" style="margin:0">Users</span></div>
                       <div><span class="num-bold" data-count="36" data-prefix="+" data-suffix="%" style="font-size:clamp(32px,3.1vw,44px);color:#9cecff">+36%</span><span class="micro-label" style="margin:0">Marginal Rev</span></div>
                     </div>
+                    <div class="editorial-divider"></div>
                     <p class="node-desc"><strong>+16% ROI</strong> · Director/VP A/B strategy · <strong>Spark SQL &amp; Python ETL</strong> over billion-row data.</p>
                   </button>
                 </div>
@@ -2543,6 +2764,77 @@
         requestAnimationFrame(draw);
       }
 
+      // Vanilla JS rAF Smooth Crossfade Video Loop (zero jump-cut between loops!)
+      let smoothVideoCleanups = [];
+      function bindSmoothLoopVideos(container) {
+        smoothVideoCleanups.forEach((fn) => fn());
+        smoothVideoCleanups = [];
+
+        container.querySelectorAll('video[data-smooth-loop]').forEach((vid) => {
+          const targetOpacity = parseFloat(vid.dataset.targetOpacity || '1');
+          let rafId = 0;
+          let timerId = 0;
+          let fadingOut = false;
+          let destroyed = false;
+
+          const animateOpacity = (from, to, duration) => {
+            if (rafId) cancelAnimationFrame(rafId);
+            const start = performance.now();
+            const step = (now) => {
+              if (destroyed) return;
+              const t = Math.min(1, (now - start) / duration);
+              vid.style.opacity = String(from + (to - from) * t);
+              if (t < 1) rafId = requestAnimationFrame(step);
+            };
+            rafId = requestAnimationFrame(step);
+          };
+
+          const onCanPlay = () => {
+            if (destroyed) return;
+            vid.play().then(() => {
+              if (!destroyed) animateOpacity(parseFloat(vid.style.opacity || '0'), targetOpacity, 500);
+            }).catch(() => {});
+          };
+
+          const onTimeUpdate = () => {
+            if (destroyed || fadingOut || !Number.isFinite(vid.duration) || vid.duration <= 0) return;
+            if (vid.duration - vid.currentTime <= 0.55) {
+              fadingOut = true;
+              animateOpacity(parseFloat(vid.style.opacity || String(targetOpacity)), 0, 500);
+            }
+          };
+
+          const onEnded = () => {
+            if (destroyed) return;
+            vid.style.opacity = '0';
+            timerId = window.setTimeout(() => {
+              if (destroyed) return;
+              fadingOut = false;
+              vid.currentTime = 0;
+              vid.play().then(() => {
+                if (!destroyed) animateOpacity(0, targetOpacity, 500);
+              }).catch(() => {});
+            }, 100);
+          };
+
+          vid.style.opacity = '0';
+          vid.addEventListener('canplay', onCanPlay, { once: true });
+          vid.addEventListener('timeupdate', onTimeUpdate);
+          vid.addEventListener('ended', onEnded);
+          if (vid.readyState >= 3) onCanPlay();
+
+          smoothVideoCleanups.push(() => {
+            destroyed = true;
+            if (rafId) cancelAnimationFrame(rafId);
+            if (timerId) clearTimeout(timerId);
+            vid.removeEventListener('canplay', onCanPlay);
+            vid.removeEventListener('timeupdate', onTimeUpdate);
+            vid.removeEventListener('ended', onEnded);
+            try { vid.pause(); } catch {}
+          });
+        });
+      }
+
       // Render & Transitions
       function render() {
         const st = states[current];
@@ -2557,6 +2849,7 @@
 
         activeTiltCard = null;
         spatialStage.innerHTML = st.renderStage();
+        bindSmoothLoopVideos(spatialStage);
 
         navLinks.forEach((a) => a.classList.toggle('active', a.dataset.chapter === current));
         scenicMap.querySelectorAll('.thumb-node').forEach((btn) => btn.classList.toggle('active', btn.dataset.thumb === current));
