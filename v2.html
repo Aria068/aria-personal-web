@@ -63,14 +63,15 @@
       font-family: var(--font-sans);
       font-weight: 500;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      /* clip (not hidden): hidden turns html/body into scroll containers and breaks position: sticky */
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     button { cursor: pointer; font-family: inherit; }
