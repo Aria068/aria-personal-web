@@ -63,14 +63,13 @@
       font-family: var(--font-sans);
       font-weight: 500;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      overflow-x: hidden;
     }
 
     button { cursor: pointer; font-family: inherit; }
@@ -203,7 +202,7 @@
        ========================================================================= */
     #story {
       position: relative;
-      height: 1450vh;
+      height: 820vh;
       background: var(--bg);
     }
 
@@ -358,6 +357,7 @@
       height: 100svh;
       overflow: hidden;
       background: var(--bg);
+      z-index: 1;
     }
 
     /* PROCESS BLOCK (z: 4) */
@@ -486,7 +486,7 @@
       overflow: hidden;
       border: 0;
       padding: 0;
-      background-color: #d6d0d5;
+      background-color: #2b3446;
       background-repeat: no-repeat;
       box-shadow:
         0 calc(var(--cw) * 0.032px) calc(var(--cw) * 0.095px) rgba(31, 36, 48, .18),
@@ -690,7 +690,7 @@
        ========================================================================= */
     #manifesto {
       position: relative;
-      height: 750vh;
+      height: 460vh;
       background: #000;
       color: #fff;
     }
@@ -2024,7 +2024,8 @@ EdgeSP 2025 · ACL</span>
           e.preventDefault();
           const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - H);
-          targetScrollY = clamp(targetScrollY + dy * 0.78, 0, maxScroll);
+          if (performance.now() - lastWheelTime > 260) targetScrollY = window.scrollY;
+          targetScrollY = clamp(targetScrollY + dy * 1.0, 0, maxScroll);
           window.scrollTo(0, targetScrollY);
           lastWheelTime = performance.now();
         }, { passive: false });
