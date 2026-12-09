@@ -74,6 +74,22 @@
     }
 
     button { cursor: pointer; font-family: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ULTRA-THIN TOP SCROLL PROGRESS HAIRLINE */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 70;
+      background: linear-gradient(90deg, var(--harbour) 0%, var(--peach) 48%, var(--accent) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      will-change: transform;
+    }
 
     /* =========================================================================
        FIXED EDITORIAL NAVIGATION (Light -> Dark transition into Manifesto & Lab)
@@ -167,6 +183,7 @@
     .nav-cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
     .nav-cta svg { width: calc(15 * var(--n)); height: calc(15 * var(--n)); }
 
+    body.dark-nav .top-nav { background: linear-gradient(to bottom, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, .24) 68%, transparent 100%); }
     body.dark-nav .nav-logo { color: #fff; }
     body.dark-nav .nav-brand-sub { color: #9094a4; }
     body.dark-nav .nav-links a { color: #8c8f9e; }
@@ -481,7 +498,39 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      transition: box-shadow .28s ease, filter .28s ease;
     }
+    .story-card:hover {
+      box-shadow:
+        0 calc(var(--cw) * 0.048px) calc(var(--cw) * 0.13px) rgba(31, 36, 48, .32),
+        inset 0 0 0 1.6px rgba(255, 255, 255, .86);
+      filter: brightness(1.06);
+      z-index: 12;
+    }
+    .story-card::before {
+      content: '↗';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 20, 32, .56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, .4);
+      font-size: 12px;
+      color: #fff;
+      opacity: 0;
+      transform: translate(-2px, 2px) scale(.86);
+      transition: opacity .25s ease, transform .25s ease;
+      pointer-events: none;
+    }
+    .story-card:hover::before { opacity: 1; transform: translate(0, 0) scale(1); }
     .story-card::after {
       content: '';
       position: absolute;
@@ -808,7 +857,7 @@
 
     .axon-brand {
       position: absolute;
-      top: 96px;
+      top: 84px;
       left: 28px;
       display: flex;
       align-items: center;
@@ -821,7 +870,7 @@
 
     .axon-counter {
       position: absolute;
-      top: 96px;
+      top: 84px;
       right: 28px;
       width: 46px;
       height: 46px;
@@ -839,7 +888,7 @@
 
     .axon-tags {
       position: absolute;
-      top: 156px;
+      top: 138px;
       left: 28px;
       width: 340px;
       display: flex;
@@ -869,14 +918,16 @@
     /* Scrollable Video Card Column (opaque, does NOT blend) */
     .axon-list {
       position: absolute;
-      top: 248px;
+      top: 218px;
       left: 28px;
-      bottom: 20px;
+      bottom: 18px;
       width: 340px;
       overflow-y: auto;
       pointer-events: auto;
       scrollbar-width: none;
-      padding-right: 2px;
+      padding: 6px 2px 24px 0;
+      mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 28px), transparent);
     }
     .axon-list::-webkit-scrollbar { display: none; }
 
@@ -1159,6 +1210,7 @@
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <!-- FIXED EDITORIAL NAV -->
   <nav class="top-nav" aria-label="Primary navigation">
     <a class="nav-logo" id="nav-logo" href="#story" aria-label="Aria Shi home">
@@ -1573,8 +1625,26 @@ EdgeSP 2025 · ACL</span>
       // 2. DYNAMIC SCALING SYSTEM (Tidewell proportional variables)
       // =========================================================================
       let W = window.innerWidth, H = window.innerHeight, isMobile = false, cw = 218;
+      let navH = 82, hfsPx = 96;
+      const layoutCache = { storyTop: 0, storyRange: 1, manTop: 0, manRange: 1, trackW: 3000, labTop: 0, maxScroll: 1 };
       const rootStyle = document.documentElement.style;
       const cardsLayer = document.getElementById('cards-layer');
+      const scrollProgressEl = document.getElementById('scroll-progress');
+
+      function refreshLayoutMetrics() {
+        const sEl = document.getElementById('story');
+        const mEl = document.getElementById('manifesto');
+        const mTrack = document.getElementById('manifesto-track');
+        const lEl = document.getElementById('lab');
+        if (!sEl || !mEl || !mTrack || !lEl) return;
+        layoutCache.storyTop = sEl.offsetTop;
+        layoutCache.storyRange = Math.max(1, sEl.offsetHeight - H);
+        layoutCache.manTop = mEl.offsetTop;
+        layoutCache.manRange = Math.max(1, mEl.offsetHeight - H);
+        layoutCache.trackW = mTrack.scrollWidth || W * 4;
+        layoutCache.labTop = lEl.offsetTop;
+        layoutCache.maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
+      }
 
       function updateScale() {
         W = window.innerWidth;
@@ -1589,6 +1659,8 @@ EdgeSP 2025 · ACL</span>
         const mfs = isMobile ? Math.min(W * 0.105, H * 0.072) : Math.min(W * 0.052, H * 0.098);
         const camw = isMobile ? Math.min(W * 0.6, H * 0.34) : Math.min(W * 0.19, H * 0.36);
         cw = isMobile ? Math.min(W * 0.31, H * 0.21) : Math.min(W / 1440, H / 780) * 220;
+        navH = 82 * n;
+        hfsPx = hfs;
 
         rootStyle.setProperty('--u', `${u}px`);
         rootStyle.setProperty('--n', `${n}px`);
@@ -1599,8 +1671,12 @@ EdgeSP 2025 · ACL</span>
         rootStyle.setProperty('--mfs', `${mfs}px`);
         rootStyle.setProperty('--camw', `${camw}px`);
         cardsLayer.style.setProperty('--cw', cw.toFixed(1));
+        refreshLayoutMetrics();
       }
       updateScale();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(refreshLayoutMetrics);
+      }
 
       // =========================================================================
       // 3. HERO PIXEL-ICON-TO-LETTER MORPH ("Aria in Motion")
@@ -1874,6 +1950,7 @@ EdgeSP 2025 · ACL</span>
       const spacer = document.createElement('span');
       spacer.className = 'm-spacer';
       manifestoTrack.appendChild(spacer);
+      refreshLayoutMetrics();
 
       // =========================================================================
       // 6. LOAD SEQUENCE (Paper plane Catmull-Rom + Pixel icons -> Letters)
@@ -1958,22 +2035,29 @@ EdgeSP 2025 · ACL</span>
       let skyDisplayProgress = 0;
       let skyVideoPlaying = false;
 
-      // Anchor jumps
+      // Anchor jumps (single-layer smooth chase, zero double-easing lag)
       document.querySelectorAll('[data-jump]').forEach((el) => {
         el.addEventListener('click', (e) => {
           e.preventDefault();
+          refreshLayoutMetrics();
           const target = el.dataset.jump;
-          const storyTop = storyEl.offsetTop;
-          const storyRange = Math.max(1, storyEl.offsetHeight - H);
           let dest = 0;
           if (target === 'top') dest = 0;
-          else if (target === 'process') dest = storyTop + storyRange * 0.14;
-          else if (target === 'wheel') dest = storyTop + storyRange * 0.48;
-          else if (target === 'sky') dest = storyTop + storyRange * 0.76;
-          else if (target === 'manifesto') dest = manifestoEl.offsetTop + 8;
-          else if (target === 'lab') dest = labEl.offsetTop;
+          else if (target === 'process') dest = layoutCache.storyTop + layoutCache.storyRange * 0.14;
+          else if (target === 'wheel') dest = layoutCache.storyTop + layoutCache.storyRange * 0.48;
+          else if (target === 'sky') dest = layoutCache.storyTop + layoutCache.storyRange * 0.76;
+          else if (target === 'manifesto') dest = layoutCache.manTop + 8;
+          else if (target === 'lab') dest = layoutCache.labTop;
           targetScrollY = dest;
-          window.scrollTo({ top: dest, behavior: 'smooth' });
+          lastWheelTime = performance.now();
+          if (finePointer && !reducedMotion) {
+            window.scrollTo(0, dest);
+            if (Math.abs(dest - smoothScrollY) > H * 3) {
+              smoothScrollY = dest + (smoothScrollY < dest ? -H * 0.35 : H * 0.35);
+            }
+          } else {
+            window.scrollTo({ top: dest, behavior: 'smooth' });
+          }
         });
       });
 
@@ -2456,6 +2540,24 @@ EdgeSP 2025 · ACL</span>
           }
           resize();
 
+          // Pre-warm GPU particle cloud onto sculpted twisted-ring SDF so it's ready on arrival!
+          camera.updateMatrixWorld();
+          group.updateMatrixWorld();
+          const preViewProj = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+          const preCamRot = new THREE.Matrix3().setFromMatrix4(camera.matrixWorld);
+          simMat.uniforms.uFluidVel.value = velRT.read.texture;
+          simMat.uniforms.uFluidDye.value = dyeRT.read.texture;
+          simMat.uniforms.uHZ.value = 1.0;
+          simMat.uniforms.uModel.value.copy(group.matrixWorld);
+          simMat.uniforms.uViewProj.value.copy(preViewProj);
+          simMat.uniforms.uCamRot.value.copy(preCamRot);
+          for (let w = 0; w < 90; w++) {
+            simMat.uniforms.uPos.value = posRT.read.texture;
+            simMat.uniforms.uTime.value = w * 0.016;
+            runPass(simMat, posRT.write);
+            posRT.swap();
+          }
+
           const tmpTarget = new THREE.Vector3();
           const viewProj = new THREE.Matrix4();
           const camRot = new THREE.Matrix3();
@@ -2640,6 +2742,11 @@ EdgeSP 2025 · ACL</span>
       let lastFrame = performance.now();
 
       function tick(now) {
+        if (document.hidden) {
+          lastFrame = now;
+          requestAnimationFrame(tick);
+          return;
+        }
         const dt = Math.min(48, Math.max(4, now - lastFrame));
         lastFrame = now;
         const sec = (now - loadStart) / 1000;
@@ -2651,8 +2758,11 @@ EdgeSP 2025 · ACL</span>
         if (reducedMotion || !finePointer) {
           smoothScrollY = window.scrollY;
         } else {
-          smoothScrollY += (targetScrollY - smoothScrollY) * (1 - Math.pow(1 - 0.068, dt / 16.67));
+          smoothScrollY += (targetScrollY - smoothScrollY) * (1 - Math.pow(1 - 0.072, dt / 16.67));
         }
+
+        // Top hairline scroll progress
+        scrollProgressEl.style.transform = `scaleX(${clamp(smoothScrollY / layoutCache.maxScroll, 0, 1).toFixed(4)})`;
 
         // --- A. LOAD SEQUENCE (0 -> ~4.8s) ---
         if (!introDone) {
@@ -2760,14 +2870,11 @@ EdgeSP 2025 · ACL</span>
           }
         }
 
-        // --- B. ACT 1 STORY PROGRESS (p: 0..1) ---
-        const storyTop = storyEl.offsetTop;
-        const storyRange = Math.max(1, storyEl.offsetHeight - H);
+        // --- B. ACT 1 STORY PROGRESS (p: 0..1, zero forced reflows!) ---
+        const { storyTop, storyRange, manTop, manRange, trackW, labTop } = layoutCache;
         const p = clamp((smoothScrollY - storyTop) / storyRange, 0, 1);
 
         // Hero headline fade before touching fixed nav
-        const navH = 82 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--n') || '1');
-        const hfsPx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hfs') || '96');
         const heroTopOnScreen = H * 0.35 - smoothScrollY;
         const heroAlpha = clamp((heroTopOnScreen - (navH + 0.45 * hfsPx)) / (1.35 * hfsPx), 0, 1);
         heroHolder.style.opacity = String(heroAlpha);
@@ -2864,6 +2971,7 @@ EdgeSP 2025 · ACL</span>
         if (skyDisplayProgress < 0.004) {
           skyPanel.style.visibility = 'hidden';
           skyPanel.style.opacity = '0';
+          blackoutEl.style.opacity = '0';
           if (skyVideoPlaying) { try { skyVideo.pause(); } catch {} skyVideoPlaying = false; }
           skyWordsRevealedAt = -1;
           skyGlassCaption.classList.remove('is-shown');
@@ -2913,11 +3021,8 @@ EdgeSP 2025 · ACL</span>
           }
         }
 
-        // --- D. ACT 2 HORIZONTAL MANIFESTO ---
-        const manTop = manifestoEl.offsetTop;
-        const manRange = Math.max(1, manifestoEl.offsetHeight - H);
+        // --- D. ACT 2 HORIZONTAL MANIFESTO (uses cached layout metrics) ---
         const mp = clamp((smoothScrollY - manTop) / manRange, 0, 1);
-        const trackW = manifestoTrack.scrollWidth || W * 4;
         const startX = W * (isMobile ? 0.08 : 0.06);
         const endX = -(trackW - W * 0.88);
         const curX = lerp(startX, endX, mp);
@@ -2925,8 +3030,8 @@ EdgeSP 2025 · ACL</span>
           manifestoTrack.style.transform = `translate3d(${curX.toFixed(1)}px, -50%, 0)`;
         }
 
-        const manRect = manifestoEl.getBoundingClientRect();
-        if (manRect.top < H * 0.25 && manRect.bottom > 0) {
+        const manVisible = smoothScrollY + H * 0.85 > manTop && smoothScrollY < labTop;
+        if (manVisible) {
           const thresh = W * (isMobile ? 0.94 : 0.88);
           manifestoRevealItems.forEach((item) => {
             if (item.revealed) return;
@@ -2946,7 +3051,6 @@ EdgeSP 2025 · ACL</span>
         const isDark = p > 0.96 || smoothScrollY >= manTop - H * 0.2;
         document.body.classList.toggle('dark-nav', isDark);
 
-        const labTop = labEl.offsetTop;
         let activeKey = 'top';
         if (smoothScrollY >= labTop - H * 0.45) activeKey = 'lab';
         else if (smoothScrollY >= manTop - H * 0.25) activeKey = 'manifesto';
@@ -2956,8 +3060,7 @@ EdgeSP 2025 · ACL</span>
         navLinkEls.forEach((a) => a.classList.toggle('is-current', a.dataset.jump === activeKey));
 
         // --- F. ACT 3 AXON GPU FLUID-PARTICLE ENGINE (runs whenever near viewport) ---
-        const labRect = labEl.getBoundingClientRect();
-        labActive = labRect.top < H * 1.15 && labRect.bottom > -H * 0.15;
+        labActive = smoothScrollY + H * 1.15 >= labTop;
         if (axonEngine && labActive) {
           axonEngine.step(sec, dt);
         }
