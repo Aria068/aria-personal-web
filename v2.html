@@ -17,16 +17,22 @@
     }
 
     :root {
-      --bg: #040407;
-      --surface: rgba(12, 14, 22, 0.56);
-      --surface-hover: rgba(18, 22, 34, 0.72);
-      --text: #f5f5f8;
-      --text-2: rgba(242, 244, 250, 0.74);
-      --text-3: rgba(242, 244, 250, 0.50);
-      --line: rgba(255, 255, 255, 0.11);
-      --accent: #b89aff;
-      --accent-ice: #9ce6ff;
-      --accent-mint: #8df5da;
+      /* Warm Creamy-White Editorial Palette (Tidewell-inspired) */
+      --bg: #F1ECEA;
+      --bg-soft: #F8F5F3;
+      --ink: #1F2430;
+      --ink-2: #4A4E5A;
+      --muted: #847C82;
+      --line: rgba(31, 36, 48, 0.11);
+
+      /* Soft Mineral & Pastel Accents */
+      --harbour: #4E7A96;
+      --peach: #C47D5B;
+      --lavender: #725EA8;
+      --pill-ice: #DCEBF2;
+      --pill-peach: #F4E0D2;
+      --pill-lav: #E8E1F5;
+      --cta-hover: #2E3546;
 
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -37,7 +43,7 @@
 
     html {
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
@@ -47,14 +53,14 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
     }
 
     button { cursor: pointer; font-family: inherit; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-ice); outline-offset: 3px; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--harbour); outline-offset: 3px; }
 
     /* =========================================================================
-       FIXED FULL-VIEWPORT GPU FLUID-PARTICLE CANVAS (AXON ENGINE)
+       FIXED FULL-VIEWPORT INK-PARTICLE FLUID CANVAS ON CREAMY #F1ECEA PAPER
        ========================================================================= */
     #bg-canvas {
       position: fixed;
@@ -64,29 +70,30 @@
       display: block;
       z-index: 0;
       pointer-events: none;
-      opacity: .92;
+      opacity: .9;
       transition: opacity .6s ease;
     }
 
-    .bg-vignette {
+    .bg-wash {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(184, 154, 255, .07) 0%, transparent 56%),
-        radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(4, 4, 7, .74) 100%);
+        radial-gradient(ellipse at 78% 18%, rgba(221, 173, 149, .18) 0%, transparent 52%),
+        radial-gradient(ellipse at 18% 78%, rgba(186, 217, 230, .20) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(241, 236, 234, .62) 100%);
     }
 
-    /* TOP 2PX SCROLL PROGRESS HAIRLINE */
+    /* TOP 2.5PX SCROLL PROGRESS HAIRLINE */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2px;
+      height: 2.5px;
       z-index: 60;
-      background: linear-gradient(90deg, var(--accent-ice) 0%, var(--accent) 55%, var(--accent-mint) 100%);
+      background: linear-gradient(90deg, var(--harbour) 0%, var(--peach) 52%, var(--lavender) 100%);
       transform-origin: left center;
       transform: scaleX(0);
       pointer-events: none;
@@ -94,33 +101,33 @@
     }
 
     /* =========================================================================
-       REUSABLE APPLE LIQUID GLASS SURFACE
+       PEARL LIQUID GLASS SURFACE (Light Creamy Frosted Glass)
        ========================================================================= */
     .liquid-glass {
       position: relative;
-      background: linear-gradient(155deg, rgba(16, 19, 30, .58) 0%, rgba(8, 10, 16, .46) 100%);
-      background-blend-mode: luminosity;
+      background: linear-gradient(155deg, rgba(255, 255, 255, .78) 0%, rgba(249, 245, 243, .62) 100%);
       backdrop-filter: blur(18px) saturate(140%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       border: none;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14), 0 20px 52px rgba(0, 0, 0, .44);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, .95),
+        0 18px 46px rgba(31, 36, 48, .09),
+        0 2px 8px rgba(31, 36, 48, .04);
       overflow: hidden;
-      transition: transform .32s cubic-bezier(.22, 1, .36, 1), background .28s ease, box-shadow .32s ease;
+      transition: transform .32s cubic-bezier(.34, 1.4, .64, 1), background .28s ease, box-shadow .32s ease;
     }
     .liquid-glass::before {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.3px;
+      padding: 1.4px;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, .48) 0%,
-        rgba(255, 255, 255, .15) 22%,
-        rgba(255, 255, 255, .02) 45%,
-        rgba(255, 255, 255, .02) 58%,
-        rgba(255, 255, 255, .14) 80%,
-        rgba(255, 255, 255, .42) 100%
+        rgba(255, 255, 255, .96) 0%,
+        rgba(255, 255, 255, .42) 24%,
+        rgba(31, 36, 48, .06) 52%,
+        rgba(31, 36, 48, .12) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -133,7 +140,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(184, 154, 255, .16), transparent 62%);
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(221, 173, 149, .22), transparent 62%);
       opacity: 0;
       transition: opacity .3s ease;
       pointer-events: none;
@@ -142,8 +149,11 @@
     .liquid-glass:hover::after { opacity: 1; }
 
     button.liquid-glass:hover, a.liquid-glass:hover {
-      background: linear-gradient(155deg, rgba(22, 26, 40, .74) 0%, rgba(12, 15, 24, .62) 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 26px 64px rgba(0, 0, 0, .56), 0 0 36px rgba(184, 154, 255, .14);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .92) 0%, rgba(252, 248, 246, .78) 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 24px 58px rgba(31, 36, 48, .14),
+        0 4px 12px rgba(31, 36, 48, .06);
     }
 
     .glass-arrow {
@@ -155,30 +165,65 @@
       height: 32px;
       border-radius: 999px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, .06);
-      color: rgba(255, 255, 255, .82);
-      transition: transform .26s cubic-bezier(.22, 1, .36, 1), background .24s ease, color .24s ease;
-    }
-    .glass-arrow::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.2px;
-      background: linear-gradient(180deg, rgba(255,255,255,.46) 0%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.38) 100%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      background: rgba(31, 36, 48, .06);
+      border: 1px solid rgba(31, 36, 48, .12);
+      color: var(--ink);
+      transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), background .24s ease, color .24s ease;
     }
     button:hover .glass-arrow, a:hover .glass-arrow {
-      background: rgba(255, 255, 255, .16);
-      color: #fff;
-      transform: translate(2px, -2px);
+      background: var(--ink);
+      color: var(--bg);
+      transform: translate(2px, -2px) scale(1.06);
     }
 
     /* =========================================================================
-       SINGLE CLEAN LIQUID GLASS NAVBAR (4 Links + 1 Primary CTA)
+       BOUNCY KINETIC TYPOGRAPHY SYSTEM (Tidewell Spring Character & Word Pop!)
+       ========================================================================= */
+    .k-word {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+      margin-right: .24em;
+    }
+    .k-word:last-child { margin-right: 0; }
+
+    .k-ch {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(.62em) rotate(11deg) scale(.86);
+      transform-origin: bottom left;
+      filter: blur(5px);
+      will-change: transform, opacity, filter;
+    }
+    .is-bounced .k-ch {
+      animation: letter-bounce .66s cubic-bezier(.34, 1.56, .64, 1) var(--kd, 0ms) forwards;
+    }
+    @keyframes letter-bounce {
+      0%   { opacity: 0; transform: translateY(.62em) rotate(11deg) scale(.86); filter: blur(5px); }
+      68%  { opacity: 1; transform: translateY(-.09em) rotate(-2deg) scale(1.04); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); filter: blur(0); }
+    }
+
+    /* Gentle living micro-hop on italicized serif accent words once settled */
+    .living-bounce {
+      display: inline-block;
+      animation: soft-hop 4.2s ease-in-out var(--hd, 1.4s) infinite;
+    }
+    @keyframes soft-hop {
+      0%, 72%, 100% { transform: translateY(0) rotate(0deg); }
+      82%           { transform: translateY(-5px) rotate(-1.2deg); }
+      90%           { transform: translateY(1.5px) rotate(.4deg); }
+    }
+
+    /* Elastic number pop when a wheel card enters center focus */
+    @keyframes metric-pop {
+      0%   { transform: scale(.92) translateY(6px); }
+      55%  { transform: scale(1.06) translateY(-3px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* =========================================================================
+       SINGLE CLEAN PEARL LIQUID GLASS NAVBAR (4 Links + 1 Primary CTA)
        ========================================================================= */
     .nav-shell {
       position: fixed;
@@ -204,13 +249,13 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: #fff;
+      color: var(--ink);
       flex-shrink: 0;
     }
     .brand svg { width: 28px; height: 28px; }
-    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
 
     .nav-links {
       display: flex;
@@ -223,11 +268,11 @@
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, .68);
-      transition: color .22s ease, background .22s ease;
+      color: var(--muted);
+      transition: color .22s ease, background .22s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1);
     }
-    .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-    .nav-links a.is-active { color: #fff; background: rgba(255, 255, 255, .14); }
+    .nav-links a:hover { color: var(--ink); background: rgba(31, 36, 48, .06); transform: translateY(-1px); }
+    .nav-links a.is-active { color: var(--ink); background: rgba(31, 36, 48, .09); font-weight: 600; }
 
     .nav-right {
       display: flex;
@@ -241,22 +286,22 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      color: rgba(255, 255, 255, .68);
+      color: var(--muted);
       transition: color .2s ease;
     }
-    .nav-v1:hover { color: #fff; }
+    .nav-v1:hover { color: var(--ink); }
     .nav-cta {
       height: 36px;
       padding: 0 18px;
       border-radius: 999px;
       border: 0;
-      background: #fff;
-      color: #05060b;
+      background: var(--ink);
+      color: var(--bg);
       font-size: 13.5px;
-      font-weight: 700;
-      transition: transform .22s ease, box-shadow .22s ease;
+      font-weight: 600;
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background .22s ease, box-shadow .22s ease;
     }
-    .nav-cta:hover { transform: scale(1.03); box-shadow: 0 6px 24px rgba(255, 255, 255, .22); }
+    .nav-cta:hover { background: var(--cta-hover); transform: translateY(-1px) scale(1.03); box-shadow: 0 8px 22px rgba(31, 36, 48, .18); }
 
     /* =========================================================================
        SHARED SECTION TYPOGRAPHY & CONTAINER
@@ -274,37 +319,40 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .66);
+      border: 1px solid rgba(31, 36, 48, .10);
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .14em;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--ink-2);
       margin-bottom: 18px;
     }
     .eyebrow::before {
       content: '';
-      width: 6px;
-      height: 6px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
-      background: var(--accent-mint);
-      box-shadow: 0 0 10px var(--accent-mint);
+      background: var(--peach);
     }
 
     .section-h2 {
       margin: 0;
       font-size: clamp(38px, 4.8vw, 66px);
       font-weight: 500;
-      line-height: 1.08;
+      line-height: 1.1;
       letter-spacing: -.03em;
-      color: #fff;
+      color: var(--ink);
     }
     .section-h2 em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
-      font-size: 1.12em;
-      color: rgba(255, 255, 255, .66);
+      font-size: 1.14em;
+      color: var(--muted);
       padding-right: .08em;
     }
 
@@ -313,24 +361,24 @@
       max-width: 660px;
       font-size: clamp(15px, 1.2vw, 17.5px);
       line-height: 1.62;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
 
     .hairline {
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .05) 75%, transparent 100%);
+      background: linear-gradient(90deg, rgba(31, 36, 48, .15) 0%, rgba(31, 36, 48, .05) 75%, transparent 100%);
     }
 
     .reveal {
       opacity: 0;
       transform: translateY(28px);
-      transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1);
+      transition: opacity .78s cubic-bezier(.22, 1, .36, 1), transform .78s cubic-bezier(.34, 1.32, .64, 1);
     }
     .reveal.is-in { opacity: 1; transform: translateY(0); }
 
     /* =========================================================================
-       ACT 01 · OVERVIEW (HERO — CLEAN, BREATHABLE, ZERO CLUTTER)
+       ACT 01 · OVERVIEW (HERO — CREAMY PAPER + BOUNCY KINETIC TYPE)
        ========================================================================= */
     #overview {
       min-height: 100vh;
@@ -341,52 +389,51 @@
       position: relative;
     }
 
-    .hero-inner {
-      max-width: 820px;
-    }
+    .hero-inner { max-width: 840px; }
 
     .hero-h1 {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(64px, 8.8vw, 128px);
+      font-size: clamp(66px, 9.2vw, 134px);
       font-weight: 400;
-      line-height: 1.0;
+      line-height: 1.02;
       letter-spacing: -.02em;
-      color: #fff;
+      color: var(--ink);
     }
     .hero-h1 em {
       font-style: italic;
-      color: rgba(255, 255, 255, .66);
+      color: var(--muted);
       padding-right: .08em;
     }
 
     .hero-sub {
       margin: 18px 0 0;
       font-size: clamp(20px, 2.3vw, 31px);
-      font-weight: 400;
-      line-height: 1.32;
+      font-weight: 500;
+      line-height: 1.34;
       letter-spacing: -.02em;
-      color: rgba(255, 255, 255, .94);
-      max-width: 720px;
+      color: var(--ink);
+      max-width: 740px;
     }
     .hero-sub em {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.14em;
-      color: var(--accent);
+      font-weight: 400;
+      font-size: 1.18em;
+      color: var(--harbour);
       padding-right: .06em;
     }
 
     .hero-bio {
       margin: 20px 0 0;
-      max-width: 630px;
+      max-width: 640px;
       font-size: clamp(15px, 1.15vw, 17px);
       line-height: 1.66;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
-    .hero-bio strong { color: #fff; font-weight: 600; }
+    .hero-bio strong { color: var(--ink); font-weight: 600; }
 
-    /* 3 Clean Anchor Metrics separated by 1px hairlines (no noisy boxes) */
+    /* 3 Clean Anchor Metrics separated by 1px hairlines */
     .hero-metrics {
       margin-top: 34px;
       padding-top: 26px;
@@ -394,7 +441,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      max-width: 680px;
+      max-width: 700px;
     }
     .hero-metric {
       display: flex;
@@ -402,18 +449,24 @@
       gap: 4px;
       padding-left: 20px;
       border-left: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(20px) scale(.94);
+      animation: metric-rise .72s cubic-bezier(.34, 1.56, .64, 1) var(--md, .55s) forwards;
     }
     .hero-metric:first-child { padding-left: 0; border-left: 0; }
+    @keyframes metric-rise {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .hm-val {
       font-family: var(--font-serif);
-      font-size: clamp(36px, 3.6vw, 52px);
+      font-size: clamp(38px, 3.8vw, 54px);
       line-height: 1.04;
-      color: #fff;
+      color: var(--ink);
     }
     .hm-lbl {
       font-size: 13.5px;
-      color: var(--text-3);
-      line-height: 1.35;
+      color: var(--muted);
+      line-height: 1.36;
     }
 
     .hero-actions {
@@ -431,14 +484,15 @@
       padding: 0 24px;
       border-radius: 999px;
       border: 0;
-      background: #fff;
-      color: #05060b;
+      background: var(--ink);
+      color: var(--bg);
       text-decoration: none;
       font-size: 14.5px;
-      font-weight: 700;
-      transition: transform .24s ease, box-shadow .24s ease;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(31, 36, 48, .16);
+      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), background .22s ease, box-shadow .24s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255, 255, 255, .24); }
+    .btn-primary:hover { background: var(--cta-hover); transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(31, 36, 48, .22); }
 
     .btn-glass {
       display: inline-flex;
@@ -447,11 +501,12 @@
       height: 46px;
       padding: 0 20px;
       border-radius: 999px;
-      color: rgba(255, 255, 255, .92);
+      color: var(--ink);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
     }
+    .btn-glass:hover { transform: translateY(-2px); }
 
     .hero-scroll-cue {
       position: absolute;
@@ -461,11 +516,11 @@
       font-size: 11.5px;
       letter-spacing: .14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, .42);
+      color: var(--muted);
     }
 
     /* =========================================================================
-       ACT 02 · GTM IMPACT (PINNED LIQUID GLASS STAGGERED-INERTIA CARD WHEEL)
+       ACT 02 · GTM IMPACT (STAGGERED-INERTIA PEARL LIQUID GLASS CARD WHEEL)
        ========================================================================= */
     #impact {
       position: relative;
@@ -509,12 +564,12 @@
       left: 0;
       top: 0;
       width: var(--card-w, 300px);
-      height: var(--card-h, 330px);
+      height: var(--card-h, 336px);
       margin-left: calc(var(--card-w, 300px) * -0.5);
-      margin-top: calc(var(--card-h, 330px) * -0.5);
-      border-radius: 24px;
+      margin-top: calc(var(--card-h, 336px) * -0.5);
+      border-radius: 26px;
       padding: 24px 24px 22px;
-      color: #fff;
+      color: var(--ink);
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -523,20 +578,22 @@
       will-change: transform, opacity;
     }
     .wheel-card.is-focus {
-      background: linear-gradient(155deg, rgba(24, 28, 44, .78) 0%, rgba(12, 14, 24, .66) 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, .26), 0 30px 76px rgba(0, 0, 0, .62), 0 0 42px rgba(184, 154, 255, .18);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .95) 0%, rgba(252, 248, 246, .86) 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 1),
+        0 30px 72px rgba(31, 36, 48, .17),
+        0 4px 16px rgba(31, 36, 48, .06);
+    }
+    .wheel-card.is-focus .wc-metric {
+      animation: metric-pop .52s cubic-bezier(.34, 1.56, .64, 1) both;
     }
 
-    .wc-bg-vid {
+    .wc-tint {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .24;
-      z-index: 0;
+      opacity: .34;
       pointer-events: none;
-      filter: saturate(1.1);
+      z-index: 0;
     }
     .wc-fg {
       position: relative;
@@ -554,46 +611,48 @@
       gap: 10px;
     }
     .wc-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-ice);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .1em;
+      letter-spacing: .09em;
       text-transform: uppercase;
-      color: var(--accent-ice);
+      color: #2B536D;
     }
-    .wc-tag.is-warm { color: #ffd9b3; }
-    .wc-tag.is-lav { color: var(--accent); }
+    .wc-tag.is-warm { background: var(--pill-peach); color: #7C442B; }
+    .wc-tag.is-lav  { background: var(--pill-lav);   color: #4D3B7D; }
 
-    .wc-mid {
-      margin: auto 0;
-      padding: 8px 0;
-    }
+    .wc-mid { margin: auto 0; padding: 8px 0; }
     .wc-metric {
       display: block;
       font-family: var(--font-serif);
-      font-size: clamp(54px, 5.4vw, 76px);
+      font-size: clamp(54px, 5.4vw, 78px);
       font-weight: 400;
       line-height: 1.02;
-      color: #fff;
+      color: var(--ink);
       letter-spacing: -.02em;
     }
     .wc-title {
       display: block;
       margin-top: 8px;
-      font-size: 16.5px;
+      font-size: 17px;
       font-weight: 600;
-      color: rgba(255, 255, 255, .94);
+      color: var(--ink);
       line-height: 1.3;
     }
     .wc-desc {
       margin: 10px 0 0;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, .12);
+      border-top: 1px solid var(--line);
       font-size: 14px;
       line-height: 1.5;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
-    .wc-desc strong { color: #fff; font-weight: 600; }
+    .wc-desc strong { color: var(--ink); font-weight: 600; }
 
     .wheel-hud {
       position: absolute;
@@ -608,25 +667,26 @@
       border-radius: 999px;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 600;
       letter-spacing: .1em;
-      color: rgba(255, 255, 255, .74);
+      color: var(--ink);
     }
     .wheel-dots { display: inline-flex; gap: 6px; }
     .wheel-dot {
-      width: 6px;
-      height: 6px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, .24);
-      transition: background .25s ease, transform .25s ease;
+      background: rgba(31, 36, 48, .22);
+      transition: background .25s ease, transform .28s cubic-bezier(.34, 1.56, .64, 1);
     }
-    .wheel-dot.is-active { background: #fff; transform: scale(1.35); }
+    .wheel-dot.is-active { background: var(--ink); transform: scale(1.4); }
 
     /* =========================================================================
-       ACT 03 · RESEARCH, OPEN SOURCE & PAPERS (AXON FLUID-PARTICLE SPOTLIGHT)
+       ACT 03 · RESEARCH, OPEN SOURCE & PAPERS
        ========================================================================= */
     #research {
       position: relative;
-      padding: clamp(96px, 13vh, 148px) 0;
+      padding: clamp(92px, 12vh, 140px) 0;
     }
 
     .research-grid {
@@ -637,7 +697,7 @@
     }
 
     .lab-videos {
-      margin-top: 30px;
+      margin-top: 28px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -645,10 +705,10 @@
 
     .vid-card {
       width: 100%;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 0;
       text-align: left;
-      color: #fff;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
     }
@@ -657,7 +717,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #0a0b12;
+      background: #171b24;
     }
     .vid-frame video {
       width: 100%;
@@ -667,13 +727,6 @@
       transition: transform .7s cubic-bezier(.22, 1, .36, 1);
     }
     .vid-card:hover .vid-frame video { transform: scale(1.06); }
-    .vid-frame::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(8, 10, 16, .74) 0%, transparent 55%);
-      pointer-events: none;
-    }
     .vid-body {
       padding: 18px 22px 22px;
       display: flex;
@@ -687,28 +740,32 @@
       gap: 12px;
     }
     .vid-tag {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-ice);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: .1em;
+      letter-spacing: .09em;
       text-transform: uppercase;
-      color: var(--accent-mint);
+      color: #2B536D;
     }
     .vid-title {
       margin: 0;
       font-size: 21px;
       font-weight: 600;
       letter-spacing: -.015em;
-      color: #fff;
+      color: var(--ink);
     }
     .vid-desc {
       margin: 0;
       font-size: 14.5px;
       line-height: 1.54;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
 
-    /* Right Column: SCU Ph.D. + 3 Published Papers */
+    /* Right Column: SCU Ph.D. + 3 Full Published Papers */
     .papers-col {
       display: flex;
       flex-direction: column;
@@ -716,7 +773,7 @@
     }
 
     .phd-banner {
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px 26px;
     }
     .phd-title {
@@ -724,26 +781,27 @@
       font-size: 21px;
       font-weight: 600;
       letter-spacing: -.015em;
-      color: #fff;
+      color: var(--ink);
     }
     .phd-desc {
       margin: 0;
       font-size: 15px;
       line-height: 1.58;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
-    .phd-desc strong { color: #fff; font-weight: 600; }
+    .phd-desc strong { color: var(--ink); font-weight: 600; }
 
     .paper-card {
       width: 100%;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px 26px;
       text-align: left;
-      color: #fff;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+    .paper-card:hover { transform: translateY(-3px); }
     .paper-top {
       display: flex;
       align-items: center;
@@ -755,41 +813,43 @@
       align-items: center;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(184, 154, 255, .16);
-      border: 1px solid rgba(184, 154, 255, .36);
+      background: var(--pill-lav);
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
-      color: #e4d8ff;
+      color: #4D3B7D;
     }
+    .venue-pill.is-ice   { background: var(--pill-ice);   color: #2B536D; }
+    .venue-pill.is-peach { background: var(--pill-peach); color: #7C442B; }
+
     .paper-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(23px, 2vw, 29px);
+      font-size: clamp(24px, 2.1vw, 30px);
       font-weight: 400;
       line-height: 1.18;
-      color: #fff;
+      color: var(--ink);
     }
     .paper-desc {
       margin: 0;
       font-size: 14.5px;
       line-height: 1.56;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
 
     .fluid-hint {
-      margin-top: 8px;
+      margin-top: 10px;
       font-family: var(--font-mono);
       font-size: 11.5px;
-      letter-spacing: .12em;
+      letter-spacing: .11em;
       text-transform: uppercase;
-      color: rgba(184, 154, 255, .72);
+      color: var(--harbour);
     }
 
     /* =========================================================================
-       ACT 04 · CAREER & CONTACT (CLEAN ARCHITECTURAL FINALE)
+       ACT 04 · PRIOR CAREER, COMPETENCIES & CONTACT
        ========================================================================= */
     #career {
       position: relative;
@@ -805,29 +865,30 @@
     }
 
     .career-card {
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 26px 26px 24px;
       text-align: left;
-      color: #fff;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
+    .career-card:hover { transform: translateY(-4px); }
     .career-role {
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: var(--accent-ice);
+      color: var(--harbour);
     }
     .career-company {
       margin: 6px 0 0;
       font-size: 24px;
       font-weight: 600;
       letter-spacing: -.02em;
-      color: #fff;
+      color: var(--ink);
     }
     .career-stats {
       display: flex;
@@ -838,28 +899,28 @@
     .cs-val {
       display: block;
       font-family: var(--font-serif);
-      font-size: clamp(38px, 3.6vw, 50px);
+      font-size: clamp(38px, 3.6vw, 52px);
       line-height: 1.04;
-      color: #fff;
+      color: var(--ink);
     }
     .cs-lbl {
       display: block;
       font-size: 12.5px;
-      color: var(--text-3);
+      color: var(--muted);
       margin-top: 2px;
     }
     .career-desc {
       margin: 0;
       font-size: 14.5px;
       line-height: 1.56;
-      color: var(--text-2);
+      color: var(--ink-2);
     }
-    .career-desc strong { color: #fff; font-weight: 600; }
+    .career-desc strong { color: var(--ink); font-weight: 600; }
 
     /* 12 Core Competencies */
     .skills-band {
       margin-top: 34px;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 24px 28px;
       display: flex;
       align-items: center;
@@ -873,7 +934,7 @@
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--text-3);
+      color: var(--muted);
       flex-shrink: 0;
     }
     .skills-list {
@@ -884,13 +945,16 @@
     .skills-list span {
       padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .14);
-      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(31, 36, 48, .12);
+      background: rgba(255, 255, 255, .74);
       font-size: 13.5px;
-      color: rgba(255, 255, 255, .9);
+      font-weight: 500;
+      color: var(--ink);
+      transition: transform .24s cubic-bezier(.34, 1.56, .64, 1), background .2s ease;
     }
+    .skills-list span:hover { transform: translateY(-2px); background: #fff; }
 
-    /* Minimalist Contact Footer */
+    /* Warm Editorial Footer */
     .contact-footer {
       margin-top: 72px;
       padding-top: 52px;
@@ -904,16 +968,16 @@
     .footer-invite {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: clamp(42px, 5vw, 72px);
+      font-size: clamp(44px, 5.2vw, 76px);
       font-weight: 400;
-      line-height: 1.04;
-      color: #fff;
+      line-height: 1.06;
+      color: var(--ink);
     }
-    .footer-invite em { font-style: italic; color: rgba(255, 255, 255, .62); padding-right: .08em; }
+    .footer-invite em { font-style: italic; color: var(--muted); padding-right: .08em; }
     .footer-meta {
       margin: 10px 0 0;
       font-size: 15px;
-      color: var(--text-3);
+      color: var(--muted);
     }
     .footer-actions {
       display: flex;
@@ -923,15 +987,15 @@
     }
 
     /* =========================================================================
-       FULL RESUME & PAPERS DRAWER
+       CREAMY LIGHT FULL RESUME & PAPERS DRAWER
        ========================================================================= */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(4, 5, 10, .68);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(31, 36, 48, .36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -948,11 +1012,12 @@
       width: min(740px, 96vw);
       display: flex;
       flex-direction: column;
-      background: radial-gradient(ellipse at top, rgba(184, 154, 255, .08) 0%, transparent 55%), rgba(8, 10, 16, .96);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border-left: 1px solid rgba(255, 255, 255, .14);
-      color: #fff;
+      background: rgba(248, 244, 242, .97);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border-left: 1px solid rgba(31, 36, 48, .12);
+      color: var(--ink);
+      box-shadow: -20px 0 64px rgba(31, 36, 48, .16);
       transform: translateX(100%);
       visibility: hidden;
       transition: transform .42s cubic-bezier(.16, 1, .3, 1), visibility .42s ease;
@@ -965,7 +1030,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 20px 24px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      border-bottom: 1px solid var(--line);
     }
     .drawer-tabs {
       display: flex;
@@ -973,8 +1038,8 @@
       gap: 4px;
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .18);
-      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      background: rgba(31, 36, 48, .04);
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -982,7 +1047,7 @@
     .drawer-tab {
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, .72);
+      color: var(--ink-2);
       font-size: 13px;
       font-weight: 500;
       padding: 7px 14px;
@@ -990,40 +1055,41 @@
       white-space: nowrap;
       transition: background .2s ease, color .2s ease;
     }
-    .drawer-tab:hover { color: #fff; }
-    .drawer-tab.is-active { background: #fff; color: #05060b; font-weight: 700; }
+    .drawer-tab:hover { color: var(--ink); }
+    .drawer-tab.is-active { background: var(--ink); color: var(--bg); font-weight: 600; }
 
     .drawer-close {
       height: 36px;
       padding: 0 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .28);
-      background: transparent;
-      color: #fff;
+      border: 1px solid rgba(31, 36, 48, .2);
+      background: #fff;
+      color: var(--ink);
       font-size: 13.5px;
+      font-weight: 500;
       flex-shrink: 0;
       transition: background .2s ease, color .2s ease;
     }
-    .drawer-close:hover { background: #fff; color: #05060b; }
+    .drawer-close:hover { background: var(--ink); color: var(--bg); }
 
     .drawer-body { flex: 1; overflow-y: auto; padding: 26px 28px 42px; }
     .drawer-panel { display: none; }
     .drawer-panel.is-active { display: block; animation: pfade .3s ease both; }
     @keyframes pfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .d-eyebrow { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .d-title { font-family: var(--font-serif); font-size: clamp(40px, 5vw, 58px); font-weight: 400; line-height: 1.04; margin: 0 0 14px; }
-    .d-lead { font-size: 15.5px; line-height: 1.62; color: var(--text-2); margin: 0 0 22px; }
+    .d-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--harbour); margin: 0 0 8px; }
+    .d-title { font-family: var(--font-serif); font-size: clamp(40px, 5vw, 58px); font-weight: 400; line-height: 1.04; margin: 0 0 14px; color: var(--ink); }
+    .d-lead { font-size: 15.5px; line-height: 1.62; color: var(--ink-2); margin: 0 0 22px; }
     .d-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
-    .d-metric { padding: 15px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
-    .d-metric-v { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin-bottom: 5px; }
-    .d-metric-l { font-size: 13px; line-height: 1.38; color: var(--text-2); }
-    .d-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
-    .d-list strong { color: #fff; }
+    .d-metric { padding: 15px 16px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+    .d-metric-v { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin-bottom: 5px; color: var(--ink); }
+    .d-metric-l { font-size: 13px; line-height: 1.38; color: var(--ink-2); }
+    .d-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    .d-list strong { color: var(--ink); }
     .d-pub-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-    .d-pub { padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); }
-    .d-pub-t { margin: 8px 0 6px; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: #fff; }
-    .d-pub-d { margin: 0; font-size: 14px; line-height: 1.54; color: var(--text-2); }
+    .d-pub { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
+    .d-pub-t { margin: 8px 0 6px; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .d-pub-d { margin: 0; font-size: 14px; line-height: 1.54; color: var(--ink-2); }
 
     /* =========================================================================
        RESPONSIVE & REDUCED MOTION
@@ -1049,22 +1115,24 @@
       .wheel-viewport { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 32px 24px; pointer-events: auto; }
       .wheel-card { position: relative; left: auto; top: auto; margin: 0; width: 100%; height: auto; transform: none !important; opacity: 1 !important; }
       .wheel-hud { display: none; }
-      .reveal { opacity: 1; transform: none; }
+      .reveal, .k-ch, .hero-metric { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
+      .living-bounce { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bg-wash" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- SINGLE UNIFIED LIQUID GLASS NAVBAR -->
+  <!-- SINGLE UNIFIED PEARL LIQUID GLASS NAVBAR -->
   <header class="nav-shell">
     <nav class="nav-bar liquid-glass" aria-label="Primary navigation">
       <a class="brand" href="#overview">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" stroke="#fff" stroke-width="1.5"/>
-          <polygon points="20,7 22.6,15.4 30.5,11.5 25.4,18.4 33,20 25.4,21.6 30.5,28.5 22.6,24.6 20,33 17.4,24.6 9.5,28.5 14.6,21.6 7,20 14.6,18.4 9.5,11.5 17.4,15.4" fill="#fff"/>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="12.5" r="8" fill="currentColor"/>
+          <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
+          <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
         </svg>
         <span class="brand-name">Aria Shi</span>
       </a>
@@ -1085,28 +1153,28 @@
 
   <main>
     <!-- =======================================================================
-         ACT 01 · OVERVIEW — FIRST IMPRESSION & POSITIONING
+         ACT 01 · OVERVIEW — CREAMY PAPER + BOUNCY KINETIC HEADLINE
          ======================================================================= -->
     <section id="overview">
       <div class="wrap">
         <div class="hero-inner">
           <span class="eyebrow">San Francisco Bay Area · AI-Native GTM &amp; Growth Lead</span>
-          <h1 class="hero-h1">Aria <em>Shi</em></h1>
-          <p class="hero-sub">Scaling AI &amp; B2B SaaS products from 0→1 — where frontier <em>research</em> meets repeatable <em>GTM</em>.</p>
+          <h1 class="hero-h1" data-kinetic="immediate">Aria <em>Shi</em></h1>
+          <p class="hero-sub">Scaling AI &amp; B2B SaaS from 0→1 — where frontier <em class="living-bounce" style="--hd:1.2s">research</em> meets repeatable <em class="living-bounce" style="--hd:2.6s">GTM</em>.</p>
           <p class="hero-bio">
             Growth leader and <strong>Santa Clara University CS Ph.D.</strong> bridging <strong>ICP positioning</strong>, <strong>PLG &amp; community flywheels</strong>, <strong>experimentation</strong>, and <strong>multi-agent AI automation</strong> — from early-stage AI agents at <strong>AdaL</strong> to global scale at <strong>Meta</strong> and <strong>JD.COM AI Lab</strong>.
           </p>
 
           <div class="hero-metrics">
-            <div class="hero-metric">
+            <div class="hero-metric" style="--md:.48s">
               <span class="hm-val">9× ARR</span>
               <span class="hm-lbl">AdaL Head of Growth · 40× signups</span>
             </div>
-            <div class="hero-metric">
+            <div class="hero-metric" style="--md:.62s">
               <span class="hm-val">200K+</span>
               <span class="hm-lbl">Global AI builders · 60+ events</span>
             </div>
-            <div class="hero-metric">
+            <div class="hero-metric" style="--md:.76s">
               <span class="hm-val">Ph.D. CS</span>
               <span class="hm-lbl">3 LLM papers · AdalFlow 4.2K★</span>
             </div>
@@ -1120,17 +1188,17 @@
           </div>
         </div>
       </div>
-      <span class="hero-scroll-cue">Scroll to explore · Move cursor to stir fluid particles</span>
+      <span class="hero-scroll-cue">Scroll to spin the cards · Move cursor to stir the ink field</span>
     </section>
 
     <!-- =======================================================================
-         ACT 02 · GTM IMPACT — STAGGERED-INERTIA LIQUID GLASS CARD WHEEL
+         ACT 02 · GTM IMPACT — STAGGERED-INERTIA PEARL LIQUID GLASS CARD WHEEL
          ======================================================================= -->
     <section id="impact" aria-label="GTM and Growth Impact Highlights">
       <div class="impact-stage">
         <div class="impact-header">
           <span class="eyebrow" style="margin-bottom:10px">02 / GTM &amp; Growth Impact</span>
-          <h2 class="section-h2">From <em>0→1 positioning</em> to <em>category scale</em></h2>
+          <h2 class="section-h2" data-kinetic="scroll">From <em>0→1 positioning</em> to <em>category scale</em></h2>
           <p class="section-lead">Eight measurable milestones across AdaL, Meta, EZDealer &amp; JD.COM — scroll to glide through the arc or click any card for full detail.</p>
         </div>
 
@@ -1144,17 +1212,16 @@
     </section>
 
     <!-- =======================================================================
-         ACT 03 · RESEARCH, OPEN SOURCE & PAPERS — AXON PARTICLE LAB SPOTLIGHT
+         ACT 03 · RESEARCH, OPEN SOURCE & PAPERS
          ======================================================================= -->
     <section id="research" aria-label="AI Lab, Open Source and Published Papers">
       <div class="wrap">
         <div class="research-grid">
-          <!-- Left: AI Systems & Open Source Video Showcases -->
           <div class="reveal">
             <span class="eyebrow">03 / AI Lab &amp; Open Source</span>
-            <h2 class="section-h2">Frontier <em>LLM systems</em> built in the open.</h2>
+            <h2 class="section-h2" data-kinetic="scroll">Frontier <em>LLM systems</em> built in the open.</h2>
             <p class="section-lead">Combining doctoral research in self-evolving agents with production multi-agent GTM automation and open-source developer tools.</p>
-            <p class="fluid-hint">✦ Interactive GPU fluid field active — move cursor across background</p>
+            <p class="fluid-hint">✦ Interactive fluid-ink particle field active across background</p>
 
             <div class="lab-videos">
               <button class="vid-card liquid-glass" type="button" data-open-drawer="autoflow">
@@ -1177,7 +1244,7 @@
                 </div>
                 <div class="vid-body">
                   <div class="vid-head">
-                    <span class="vid-tag">Auto-GTM · 6× Production Velocity</span>
+                    <span class="vid-tag" style="background:var(--pill-peach);color:#7C442B">Auto-GTM · 6× Production Velocity</span>
                     <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
                   </div>
                   <h3 class="vid-title">Multi-Agent Auto-GTM Orchestration</h3>
@@ -1187,10 +1254,9 @@
             </div>
           </div>
 
-          <!-- Right: Santa Clara Univ. Ph.D. + 3 Full Published Papers -->
           <div class="papers-col reveal">
             <div class="phd-banner liquid-glass">
-              <span class="eyebrow" style="margin-bottom:6px">Santa Clara University · Ph.D. CS &amp; Engineering</span>
+              <span class="eyebrow" style="margin-bottom:8px">Santa Clara University · Ph.D. CS &amp; Engineering</span>
               <h3 class="phd-title">LLMs, Self-Evolving AI Agents &amp; Responsible AI</h3>
               <p class="phd-desc">Doctoral research in prompt/workflow optimization and privacy-preserving NLP — including applied synthetic data collaboration with <strong>eBay</strong> (ACL &amp; CAIS 2026).</p>
             </div>
@@ -1206,7 +1272,7 @@
 
             <button class="paper-card liquid-glass" type="button" data-open-drawer="papers">
               <div class="paper-top">
-                <span class="venue-pill">PrivateNLP 2026 · Privacy</span>
+                <span class="venue-pill is-ice">PrivateNLP 2026 · Privacy</span>
                 <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
               </div>
               <h3 class="paper-title">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</h3>
@@ -1215,7 +1281,7 @@
 
             <button class="paper-card liquid-glass" type="button" data-open-drawer="papers">
               <div class="paper-top">
-                <span class="venue-pill">EdgeSP 2025 · eBay Collab</span>
+                <span class="venue-pill is-peach">EdgeSP 2025 · eBay Collab</span>
                 <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
               </div>
               <h3 class="paper-title">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</h3>
@@ -1227,13 +1293,13 @@
     </section>
 
     <!-- =======================================================================
-         ACT 04 · PRIOR CAREER, CORE COMPETENCIES & CONTACT
+         ACT 04 · PRIOR CAREER, COMPETENCIES & CONTACT
          ======================================================================= -->
     <section id="career" aria-label="Prior Career and Contact">
       <div class="wrap">
         <div class="reveal">
           <span class="eyebrow">04 / Prior Track Record</span>
-          <h2 class="section-h2">Proven across <em>0→1 startups &amp; global scale.</em></h2>
+          <h2 class="section-h2" data-kinetic="scroll">Proven across <em>0→1 startups &amp; global scale.</em></h2>
         </div>
 
         <div class="career-grid reveal">
@@ -1247,7 +1313,7 @@
             </div>
             <div class="career-stats">
               <div><span class="cs-val">2M</span><span class="cs-lbl">Users Reached</span></div>
-              <div><span class="cs-val" style="color:var(--accent-ice)">+36%</span><span class="cs-lbl">Marginal Rev</span></div>
+              <div><span class="cs-val" style="color:var(--harbour)">+36%</span><span class="cs-lbl">Marginal Rev</span></div>
               <div><span class="cs-val">+16%</span><span class="cs-lbl">ROI</span></div>
             </div>
             <div class="hairline"></div>
@@ -1257,13 +1323,13 @@
           <button class="career-card liquid-glass" type="button" data-open-drawer="career">
             <div>
               <div class="wc-top">
-                <span class="career-role">Product &amp; GTM Lead</span>
+                <span class="career-role" style="color:var(--peach)">Product &amp; GTM Lead</span>
                 <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
               </div>
               <h3 class="career-company">EZDealer</h3>
             </div>
             <div class="career-stats">
-              <div><span class="cs-val" style="color:#ffd9b3">5×</span><span class="cs-lbl">ARR Growth</span></div>
+              <div><span class="cs-val" style="color:var(--peach)">5×</span><span class="cs-lbl">ARR Growth</span></div>
               <div><span class="cs-val">20+</span><span class="cs-lbl">Dealerships</span></div>
             </div>
             <div class="hairline"></div>
@@ -1273,14 +1339,14 @@
           <button class="career-card liquid-glass" type="button" data-open-drawer="career">
             <div>
               <div class="wc-top">
-                <span class="career-role">Product Manager</span>
+                <span class="career-role" style="color:var(--lavender)">Product Manager</span>
                 <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
               </div>
               <h3 class="career-company">JD.COM AI Lab</h3>
             </div>
             <div class="career-stats">
               <div><span class="cs-val">1M</span><span class="cs-lbl">UGC DAU</span></div>
-              <div><span class="cs-val" style="color:var(--accent-mint)">+43%</span><span class="cs-lbl">Retention</span></div>
+              <div><span class="cs-val" style="color:var(--lavender)">+43%</span><span class="cs-lbl">Retention</span></div>
               <div><span class="cs-val">¥10M</span><span class="cs-lbl">AI Sales</span></div>
             </div>
             <div class="hairline"></div>
@@ -1299,7 +1365,7 @@
 
         <footer class="contact-footer reveal">
           <div>
-            <h2 class="footer-invite">Let’s build what <em>scales</em> next.</h2>
+            <h2 class="footer-invite" data-kinetic="scroll">Let’s build what <em>scales</em> next.</h2>
             <p class="footer-meta">Aria Shi · San Francisco Bay Area, CA · zhansz6869@gmail.com</p>
           </div>
           <div class="footer-actions">
@@ -1313,7 +1379,7 @@
     </section>
   </main>
 
-  <!-- FULL RESUME & PAPERS DRAWER -->
+  <!-- CREAMY LIGHT FULL RESUME & PAPERS DRAWER -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
   <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-label="Aria Shi Full Resume">
     <div class="drawer-top">
@@ -1369,7 +1435,7 @@
         </div>
         <ul class="d-pub-list">
           <li class="d-pub">
-            <span class="venue-pill">Open Source · 4.2K+ GitHub Stars</span>
+            <span class="venue-pill is-ice">Open Source · 4.2K+ GitHub Stars</span>
             <p class="d-pub-t">AdalFlow: A Framework for Building and Auto-Optimizing LLM Workflows</p>
             <p class="d-pub-d">PyTorch-inspired developer library for building, evaluating, and automatically optimizing LLM agent pipelines.</p>
           </li>
@@ -1387,12 +1453,12 @@
             <p class="d-pub-d">Improves stability and sample efficiency of textual gradient optimization for LLM agent prompts and multi-step workflows via sampling-based momentum updates.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill">PrivateNLP 2026 · Responsible AI &amp; Privacy</span>
+            <span class="venue-pill is-ice">PrivateNLP 2026 · Responsible AI &amp; Privacy</span>
             <p class="d-pub-t">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</p>
             <p class="d-pub-d">Memory-guided policy rewriting framework protecting author stylometric privacy while preserving semantic utility for downstream NLP &amp; enterprise datasets.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill">EdgeSP 2025 · Synthetic Data · eBay Collaboration</span>
+            <span class="venue-pill is-peach">EdgeSP 2025 · Synthetic Data · eBay Collaboration</span>
             <p class="d-pub-t">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</p>
             <p class="d-pub-d">Reinforcement-learning fine-tuning for privacy-preserving synthetic text generation developed with applied industry collaboration.</p>
           </li>
@@ -1404,12 +1470,12 @@
         <h2 class="d-title">Career Track</h2>
         <ul class="d-pub-list">
           <li class="d-pub">
-            <span class="venue-pill">Meta · Product Growth</span>
+            <span class="venue-pill is-ice">Meta · Product Growth</span>
             <p class="d-pub-t">2M Users · +16% ROI · +36% Marginal Revenue</p>
             <p class="d-pub-d">Led segmented monetization initiatives, Director/VP A/B experimentation, and Spark SQL &amp; Python ETL pipelines over billion-row datasets across 10+ segments.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill">EZDealer · Product &amp; GTM Lead</span>
+            <span class="venue-pill is-peach">EZDealer · Product &amp; GTM Lead</span>
             <p class="d-pub-t">0→1 B2B Launch · 20+ Dealerships · 5× ARR</p>
             <p class="d-pub-d">Led zero-to-one B2B product prototyping, engineering collaboration, and on-site dealership acquisition driving 5× ARR growth.</p>
           </li>
@@ -1434,19 +1500,66 @@
       let W = window.innerWidth, H = window.innerHeight, isMobile = W < 760;
 
       // =========================================================================
-      // 1. ACT 02 — 8 LIQUID GLASS GTM CARDS WITH STAGGERED INERTIA ARC/WHEEL
+      // 1. BOUNCY KINETIC TYPOGRAPHY SPLITTER (Per-Character Spring Drop-In!)
+      // =========================================================================
+      function splitKineticHeadline(el, stepMs = 30) {
+        let charIndex = 0;
+        const nodes = [...el.childNodes];
+        el.innerHTML = '';
+
+        function appendTextWords(text, wrapTag = null) {
+          const tokens = text.split(/(\s+)/);
+          tokens.forEach((tok) => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) {
+              el.appendChild(document.createTextNode(' '));
+              return;
+            }
+            const wordWrap = document.createElement(wrapTag || 'span');
+            wordWrap.className = 'k-word' + (wrapTag === 'em' ? ' living-bounce' : '');
+            if (wrapTag === 'em') wordWrap.style.setProperty('--hd', `${(1.8 + charIndex * 0.04).toFixed(2)}s`);
+            for (const ch of [...tok]) {
+              const s = document.createElement('span');
+              s.className = 'k-ch';
+              s.style.setProperty('--kd', `${charIndex * stepMs}ms`);
+              s.textContent = ch;
+              wordWrap.appendChild(s);
+              charIndex++;
+            }
+            el.appendChild(wordWrap);
+          });
+        }
+
+        nodes.forEach((n) => {
+          if (n.nodeType === 3) appendTextWords(n.textContent, null);
+          else if (n.nodeType === 1 && n.tagName === 'EM') appendTextWords(n.textContent, 'em');
+          else el.appendChild(n.cloneNode(true));
+        });
+      }
+
+      const kineticEls = [...document.querySelectorAll('[data-kinetic]')];
+      kineticEls.forEach((el) => {
+        const isHero = el.dataset.kinetic === 'immediate';
+        splitKineticHeadline(el, isHero ? 46 : 24);
+        if (reducedMotion || isHero) {
+          requestAnimationFrame(() => el.classList.add('is-bounced'));
+        }
+      });
+
+      // =========================================================================
+      // 2. ACT 02 — 8 PEARL LIQUID GLASS GTM CARDS WITH STAGGERED INERTIA WHEEL
       // =========================================================================
       const ARROW_SVG = `<span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>`;
 
       const MILESTONES = [
-        { tag: 'AdaL · GTM', cls: '', metric: '9×', title: 'ARR Growth', desc: 'Owned end-to-end <strong>0→1 GTM strategy</strong>, ICP positioning, 50+ customer interviews &amp; 5+ launches.', tab: 'adal' },
-        { tag: 'Acquisition', cls: 'is-warm', metric: '40×', title: 'Monthly Signups', desc: 'Repeatable PLG + organic funnel achieving <strong>~40% first-request activation</strong>.', tab: 'adal' },
-        { tag: 'Community', cls: 'is-warm', metric: '200K', title: 'Global AI Builders', desc: 'Built a closed-loop flywheel across <strong>60+ in-person events</strong> &amp; <strong>~21% ambassador signups</strong>.', tab: 'events' },
-        { tag: 'Content', cls: 'is-lav', metric: '~1M', title: 'Organic Views', desc: 'Use-case demos &amp; launch films driving <strong>+1K★ GitHub stars</strong> in two months.', tab: 'events', video: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4' },
-        { tag: 'Education', cls: '', metric: '30K', title: 'Bootcamp Learners', desc: 'Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 connecting curriculum to adoption.', tab: 'events' },
-        { tag: 'Auto-GTM', cls: 'is-lav', metric: '6×', title: 'AI Agent Velocity', desc: 'Multi-agent workflows across <strong>20+ competitor intel</strong>, content, social &amp; outbound.', tab: 'autoflow', video: 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/thedropthroughArea.mp4' },
-        { tag: 'Meta · Growth', cls: '', metric: '+36%', title: 'Marginal Revenue', desc: '<strong>+16% ROI</strong> across <strong>2M users</strong> via Director/VP A/B tests &amp; Spark SQL / Python ETL.', tab: 'career' },
-        { tag: 'EZDealer & JD', cls: 'is-warm', metric: '5× · 1M', title: 'ARR & AI DAU', desc: '<strong>5× ARR</strong> across 20+ dealerships at EZDealer; <strong>1M DAU</strong> &amp; <strong>¥10M sales</strong> at JD.COM.', tab: 'career' }
+        { tag: 'AdaL · GTM',    cls: '',        tint: 'radial-gradient(circle at 85% 15%, #BAD9E6, transparent 62%)', metric: '9×',      title: 'ARR Growth',        desc: 'Owned end-to-end <strong>0→1 GTM strategy</strong>, ICP positioning, 50+ customer interviews &amp; 5+ launches.', tab: 'adal' },
+        { tag: 'Acquisition',   cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EFCEBE, transparent 62%)', metric: '40×',     title: 'Monthly Signups',   desc: 'Repeatable PLG + organic funnel achieving <strong>~40% first-request activation</strong>.', tab: 'adal' },
+        { tag: 'Community',     cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EBC9AE, transparent 62%)', metric: '200K',    title: 'Global AI Builders',desc: 'Built a closed-loop flywheel across <strong>60+ in-person events</strong> &amp; <strong>~21% ambassador signups</strong>.', tab: 'events' },
+        { tag: 'Content',       cls: 'is-lav',  tint: 'radial-gradient(circle at 85% 15%, #D7CEF0, transparent 62%)', metric: '~1M',     title: 'Organic Views',     desc: 'Use-case demos &amp; launch films driving <strong>+1K★ GitHub stars</strong> in two months.', tab: 'events' },
+        { tag: 'Education',     cls: '',        tint: 'radial-gradient(circle at 85% 15%, #C6DCE8, transparent 62%)', metric: '30K',     title: 'Bootcamp Learners', desc: 'Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 connecting curriculum to adoption.', tab: 'events' },
+        { tag: 'Auto-GTM',      cls: 'is-lav',  tint: 'radial-gradient(circle at 85% 15%, #CFC6EC, transparent 62%)', metric: '6×',      title: 'AI Agent Velocity', desc: 'Multi-agent workflows across <strong>20+ competitor intel</strong>, content, social &amp; outbound.', tab: 'autoflow' },
+        { tag: 'Meta · Growth', cls: '',        tint: 'radial-gradient(circle at 85% 15%, #BAD9E6, transparent 62%)', metric: '+36%',    title: 'Marginal Revenue',  desc: '<strong>+16% ROI</strong> across <strong>2M users</strong> via Director/VP A/B tests &amp; Spark SQL / Python ETL.', tab: 'career' },
+        { tag: 'EZDealer & JD', cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EFCEBE, transparent 62%)', metric: '5× · 1M', title: 'ARR & AI DAU',      desc: '<strong>5× ARR</strong> across 20+ dealerships at EZDealer; <strong>1M DAU</strong> &amp; <strong>¥10M sales</strong> at JD.COM.', tab: 'career' }
       ];
 
       const wheelViewport = document.getElementById('wheel-viewport');
@@ -1460,7 +1573,7 @@
         btn.className = 'wheel-card liquid-glass';
         btn.dataset.openDrawer = m.tab;
         btn.innerHTML = `
-          ${m.video ? `<video class="wc-bg-vid" src="${m.video}" autoplay muted loop playsinline preload="metadata"></video>` : ''}
+          <div class="wc-tint" style="background:${m.tint}"></div>
           <div class="wc-fg">
             <div class="wc-top">
               <span class="wc-tag ${m.cls}">${m.tag}</span>
@@ -1485,7 +1598,6 @@
       let cardW = 300, cardH = 336;
       const cardPoses = MILESTONES.map(() => [W * 0.5, H * 0.65, 0, 0.9, 0]);
 
-      // Cached layout positions (zero forced reflow inside rAF!)
       const impactEl = document.getElementById('impact');
       const researchEl = document.getElementById('research');
       const careerEl = document.getElementById('career');
@@ -1513,7 +1625,7 @@
       refreshLayout();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshLayout);
 
-      // Interactive cursor spotlight on Liquid Glass cards
+      // Interactive warm glow cursor spotlight on pearl Liquid Glass cards
       document.addEventListener('pointermove', (e) => {
         const card = e.target.closest && e.target.closest('.liquid-glass');
         if (!card) return;
@@ -1523,40 +1635,21 @@
       }, { passive: true });
 
       // =========================================================================
-      // 2. AXON THREE.JS GPU FLUID-PARTICLE ENGINE (90-Step Pre-Warmed + 2D Fallback)
+      // 3. THREE.JS GPU FLUID INK-PARTICLE CLOUD ON CREAMY #F1ECEA PAPER
       // =========================================================================
-      let mouseX = W * 0.62, mouseY = H * 0.48;
+      let mouseX = W * 0.64, mouseY = H * 0.48;
       let prevX = mouseX, prevY = mouseY, lastMoveMs = 0;
 
-      function feedPointer(x, y) {
-        mouseX = x; mouseY = y;
-        lastMoveMs = performance.now();
-      }
+      function feedPointer(x, y) { mouseX = x; mouseY = y; lastMoveMs = performance.now(); }
       window.addEventListener('pointermove', (e) => feedPointer(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches[0]) feedPointer(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (e.touches[0]) feedPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
-      function createMatcapDataURL() {
-        const c = document.createElement('canvas');
-        c.width = 64; c.height = 64;
-        const g = c.getContext('2d');
-        const gr = g.createRadialGradient(24, 22, 3, 32, 32, 30);
-        gr.addColorStop(0, '#ffffff');
-        gr.addColorStop(0.45, '#b8b8c8');
-        gr.addColorStop(0.85, '#46465a');
-        gr.addColorStop(1, '#05050a');
-        g.fillStyle = gr;
-        g.fillRect(0, 0, 64, 64);
-        return c.toDataURL('image/png');
-      }
-
-      function initGPUFluidParticles() {
+      function initGPUInkParticles() {
         if (typeof THREE === 'undefined') return null;
         try {
           const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setClearColor(0x040407, 1);
+          renderer.setClearColor(0xF1ECEA, 1);
 
           const gl = renderer.getContext();
           const canHalfFloat = renderer.capabilities.isWebGL2
@@ -1565,7 +1658,7 @@
           if (!canHalfFloat) { renderer.dispose(); return null; }
 
           const texType = THREE.HalfFloatType;
-          const simSize = isMobile ? 128 : 256;
+          const simSize = isMobile ? 96 : 192; // Delicate airy ink-mineral density on cream paper
           const fluidSize = 128;
           const dyeSize = 256;
 
@@ -1774,9 +1867,9 @@
           camera.lookAt(0, 0, 0);
 
           const group = new THREE.Group();
-          group.position.set(0.68, 0.12, -1.1);
+          group.position.set(0.88, 0.1, -1.1);
           group.rotation.set(THREE.MathUtils.degToRad(-26), THREE.MathUtils.degToRad(390), THREE.MathUtils.degToRad(5));
-          group.scale.set(4.8, 4.8, 5.6);
+          group.scale.set(4.6, 4.6, 5.4);
           scene.add(group);
 
           const ptGeo = new THREE.BufferGeometry();
@@ -1797,11 +1890,11 @@
           ptGeo.setAttribute('position', new THREE.BufferAttribute(uvPos, 3));
           ptGeo.setAttribute('aRandom', new THREE.BufferAttribute(randAttr, 4));
 
-          const matcapTex = new THREE.TextureLoader().load(createMatcapDataURL());
+          // Soft Mineral Ink Palette on Creamy #F1ECEA (NormalBlending for light paper!)
           const ptMat = new THREE.ShaderMaterial({
-            transparent: true, depthTest: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            transparent: true, depthTest: false, depthWrite: false, blending: THREE.NormalBlending,
             uniforms: {
-              uPosTex: { value: posRT.read.texture }, uMatcap: { value: matcapTex },
+              uPosTex: { value: posRT.read.texture },
               uTime: { value: 0 }, uDPR: { value: Math.min(window.devicePixelRatio || 1, 2) }
             },
             vertexShader: `
@@ -1810,28 +1903,31 @@
               void main() {
                 vRand = aRandom;
                 vec3 pos = texture2D(uPosTex, position.xy).xyz;
-                pos *= mix(1.0, 1.46, pow(aRandom.y, 140.0));
+                pos *= mix(1.0, 1.42, pow(aRandom.y, 120.0));
                 vec4 mv = modelViewMatrix * vec4(pos, 1.0);
                 float dist = length(mv.xyz);
                 vScale = smoothstep(2.5, 13.5, dist) * mix(0.5, 1.0, aRandom.z);
-                gl_PointSize = clamp(0.052 * uDPR * 2.0 * vScale * (940.0 / max(dist, 0.5)), 1.1, 20.0);
+                gl_PointSize = clamp(0.044 * uDPR * 2.0 * vScale * (900.0 / max(dist, 0.5)), 1.0, 14.0);
                 gl_Position = projectionMatrix * mv;
               }
             `,
             fragmentShader: `
-              precision highp float; uniform sampler2D uMatcap; uniform float uTime;
+              precision highp float; uniform float uTime;
               varying vec4 vRand; varying float vScale;
               void main() {
                 vec2 uv = gl_PointCoord - 0.5;
                 float r2 = dot(uv, uv);
                 if (r2 > 0.25 || vScale < 0.08) discard;
-                float ang = sin(uTime + vRand.z * 20.0) * 0.5 + 1.0;
-                float c = cos(ang), s = sin(ang);
-                vec3 mc = texture2D(uMatcap, vec2(c*uv.x - s*uv.y, s*uv.x + c*uv.y) + 0.5).rgb;
-                vec3 col = vec3(mix(0.035, 0.21, vRand.x));
-                col = mix(col, vec3(0.68, 0.54, 1.0), pow(vRand.z, 64.0));
-                float sp = 0.5 + (0.4 + sin(uTime * 4.0 + vRand.y * 20.0)) * pow(vRand.z, 10.0) * 2.0;
-                gl_FragColor = vec4(col * sp * mix(0.75, 1.25, mc.r) * smoothstep(0.25, 0.04, r2), 1.0);
+                vec3 inkCol   = vec3(0.14, 0.17, 0.24);
+                vec3 harbCol  = vec3(0.36, 0.55, 0.68);
+                vec3 peachCol = vec3(0.80, 0.55, 0.43);
+                vec3 lavCol   = vec3(0.52, 0.44, 0.72);
+                vec3 col = mix(inkCol, harbCol, smoothstep(0.25, 0.75, vRand.x));
+                col = mix(col, peachCol, pow(vRand.y, 12.0));
+                col = mix(col, lavCol, pow(vRand.z, 22.0));
+                float pulse = 0.72 + 0.28 * sin(uTime * 2.8 + vRand.y * 18.0);
+                float alpha = smoothstep(0.25, 0.04, r2) * (0.14 + 0.18 * vRand.z) * pulse;
+                gl_FragColor = vec4(col, alpha);
               }
             `
           });
@@ -1844,7 +1940,7 @@
           }
           resize();
 
-          // Pre-warm 90 steps so sculpted cloud is formed immediately on load
+          // Pre-warm 90 steps so ink-mineral sculpture is formed right on load
           camera.updateMatrixWorld(); group.updateMatrixWorld();
           const vp0 = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
           const cr0 = new THREE.Matrix3().setFromMatrix4(camera.matrixWorld);
@@ -1900,7 +1996,6 @@
               advectMat.uniforms.uVel.value = velRT.read.texture; advectMat.uniforms.uSrc.value = velRT.read.texture; advectMat.uniforms.uDissipation.value = 0.98; runPass(advectMat, velRT.write); velRT.swap();
               advectMat.uniforms.uVel.value = velRT.read.texture; advectMat.uniforms.uSrc.value = dyeRT.read.texture; advectMat.uniforms.uDissipation.value = 0.97; runPass(advectMat, dyeRT.write); dyeRT.swap();
 
-              // Subtle gaze + scroll-based orbital shift
               group.position.x += (focusShiftX - group.position.x) * 0.04;
               const nx = (mouseX / Math.max(W, 1)) * 2 - 1;
               const ny = (mouseY / Math.max(H, 1)) * 2 - 1;
@@ -1936,11 +2031,11 @@
       function initFallback2D() {
         const ctx = bgCanvas.getContext('2d');
         if (!ctx) return null;
-        const pts = Array.from({ length: isMobile ? 700 : 1800 }, () => ({
+        const pts = Array.from({ length: isMobile ? 600 : 1400 }, () => ({
           u: Math.random() * Math.PI * 2, v: Math.random() * Math.PI * 2,
-          R: 165 + Math.random() * 26, r: 58 + Math.random() * 18,
-          vx: 0, vy: 0, ox: 0, oy: 0, lav: Math.random() > 0.86,
-          size: 0.9 + Math.random() * 1.7, phase: Math.random() * Math.PI * 2
+          R: 160 + Math.random() * 26, r: 54 + Math.random() * 18,
+          vx: 0, vy: 0, ox: 0, oy: 0,
+          tone: Math.random(), size: 1.0 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2
         }));
         let dpr = 1;
         function resize() {
@@ -1952,8 +2047,8 @@
           resize,
           step(t) {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.fillStyle = '#040407'; ctx.fillRect(0, 0, W, H);
-            const cx = W * 0.62 + ((mouseX / W) - 0.5) * -32;
+            ctx.fillStyle = '#F1ECEA'; ctx.fillRect(0, 0, W, H);
+            const cx = W * 0.66 + ((mouseX / W) - 0.5) * -32;
             const cy = H * 0.5 + ((mouseY / H) - 0.5) * -22;
             const mdx = mouseX - prevX, mdy = mouseY - prevY;
             prevX = mouseX; prevY = mouseY;
@@ -1971,20 +2066,22 @@
               if (d < 110) { const f = (1 - d / 110) * 0.4; p.vx += mdx * f; p.vy += mdy * f; }
               p.ox = (p.ox + p.vx) * 0.94; p.oy = (p.oy + p.vy) * 0.94;
               p.vx *= 0.88; p.vy *= 0.88;
-              const a = 0.22 + 0.5 * (0.5 + 0.5 * Math.sin(t * 2.2 + p.phase));
-              ctx.fillStyle = p.lav ? `rgba(184,154,255,${a.toFixed(2)})` : `rgba(220,224,236,${(a * 0.66).toFixed(2)})`;
+              const a = 0.14 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.2 + p.phase));
+              ctx.fillStyle = p.tone > 0.82 ? `rgba(196,125,91,${a.toFixed(2)})` : p.tone > 0.5 ? `rgba(78,122,150,${a.toFixed(2)})` : `rgba(31,36,48,${a.toFixed(2)})`;
               ctx.fillRect(sx, sy, p.size, p.size);
             }
           }
         };
       }
 
-      const particleEngine = reducedMotion ? null : (initGPUFluidParticles() || initFallback2D());
+      const particleEngine = reducedMotion ? null : (initGPUInkParticles() || initFallback2D());
 
       // =========================================================================
-      // 3. INTERSECTION OBSERVER FOR EDITORIAL REVEALS
+      // 4. INTERSECTION OBSERVERS (Scroll Reveals + Bouncy Section Headlines)
       // =========================================================================
       const revealEls = [...document.querySelectorAll('.reveal')];
+      const scrollKineticEls = kineticEls.filter((el) => el.dataset.kinetic === 'scroll');
+
       if (!reducedMotion && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((en) => {
@@ -1992,47 +2089,49 @@
           });
         }, { threshold: 0.12 });
         revealEls.forEach((el) => io.observe(el));
+
+        const kio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('is-bounced'); kio.unobserve(en.target); }
+          });
+        }, { threshold: 0.2 });
+        scrollKineticEls.forEach((el) => kio.observe(el));
       } else {
         revealEls.forEach((el) => el.classList.add('is-in'));
+        scrollKineticEls.forEach((el) => el.classList.add('is-bounced'));
       }
 
       // =========================================================================
-      // 4. MASTER 60FPS ANIMATION LOOP (NATIVE SCROLL + PER-CARD STAGGERED INERTIA)
+      // 5. MASTER 60FPS ANIMATION LOOP (NATIVE SCROLL + PER-CARD STAGGERED INERTIA)
       // =========================================================================
       let lastNow = performance.now();
       const startNow = lastNow;
       let activeCardIdx = 0;
 
       function tick(now) {
-        if (document.hidden) {
-          lastNow = now;
-          requestAnimationFrame(tick);
-          return;
-        }
+        if (document.hidden) { lastNow = now; requestAnimationFrame(tick); return; }
         const dt = Math.min(48, Math.max(4, now - lastNow));
         lastNow = now;
         const sec = (now - startNow) / 1000;
         const sy = window.scrollY;
 
-        // Top progress hairline
         scrollProgressEl.style.transform = `scaleX(${clamp(sy / layout.maxScroll, 0, 1).toFixed(4)})`;
 
-        // Active nav state + subtle particle emphasis per act
         let curSec = 'overview';
-        let canvasOpacity = 0.9;
-        let particleShiftX = 0.72;
+        let canvasOpacity = 0.88;
+        let particleShiftX = 0.86;
 
         if (sy >= layout.careerTop - H * 0.45) {
-          curSec = 'career'; canvasOpacity = 0.48; particleShiftX = 0.35;
+          curSec = 'career'; canvasOpacity = 0.55; particleShiftX = 0.42;
         } else if (sy >= layout.researchTop - H * 0.45) {
-          curSec = 'research'; canvasOpacity = 0.96; particleShiftX = 0.05;
+          curSec = 'research'; canvasOpacity = 0.92; particleShiftX = 0.08;
         } else if (sy >= layout.impactTop - H * 0.35) {
-          curSec = 'impact'; canvasOpacity = 0.42; particleShiftX = 0.25;
+          curSec = 'impact'; canvasOpacity = 0.52; particleShiftX = 0.25;
         }
         bgCanvas.style.opacity = String(canvasOpacity);
         navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.sec === curSec));
 
-        // Act 02: Smooth Staggered-Inertia Liquid Glass Card Arc/Wheel
+        // Act 02: Smooth Staggered-Inertia Rotating Card Wheel
         if (!reducedMotion) {
           const p = clamp((sy - layout.impactTop) / layout.impactRange, 0, 1);
           const focusPos = eInOut(clamp((p - 0.04) / 0.90, 0, 1)) * (MILESTONES.length - 1);
@@ -2081,9 +2180,7 @@
           }
         }
 
-        // Step GPU fluid-particle field
         if (particleEngine) particleEngine.step(sec, dt, particleShiftX);
-
         requestAnimationFrame(tick);
       }
       cardEls[0].classList.add('is-focus');
@@ -2095,7 +2192,7 @@
       });
 
       // =========================================================================
-      // 5. FULL RESUME DRAWER & COPY EMAIL
+      // 6. FULL RESUME DRAWER & COPY EMAIL
       // =========================================================================
       const drawerBackdrop = document.getElementById('drawer-backdrop');
       const dossierDrawer = document.getElementById('dossier-drawer');
