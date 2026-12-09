@@ -17,22 +17,42 @@
     }
 
     :root {
-      /* Warm Creamy-White Editorial Palette (Tidewell-inspired) */
-      --bg: #F1ECEA;
-      --bg-soft: #F8F5F3;
-      --ink: #1F2430;
-      --ink-2: #4A4E5A;
-      --muted: #847C82;
-      --line: rgba(31, 36, 48, 0.11);
+      /* Creamy-White Dopamine Editorial Palette */
+      --bg: #FBF6F1;
+      --bg-soft: #FFFDFB;
+      --ink: #171A26;
+      --ink-2: #434758;
+      --muted: #767282;
+      --line: rgba(23, 26, 38, 0.10);
 
-      /* Soft Mineral & Pastel Accents */
-      --harbour: #4E7A96;
-      --peach: #C47D5B;
-      --lavender: #725EA8;
-      --pill-ice: #DCEBF2;
-      --pill-peach: #F4E0D2;
-      --pill-lav: #E8E1F5;
-      --cta-hover: #2E3546;
+      /* Joyful Dopamine Accents */
+      --coral: #FF5733;
+      --sky: #0084FF;
+      --mango: #E88200;
+      --berry: #F02E8A;
+      --mint: #00A876;
+      --violet: #7B4BFF;
+      --cyan: #0095D9;
+      --rose: #F23D62;
+
+      /* Crisp Dopamine Pastel Pills */
+      --pill-coral: #FFE2D9;
+      --pill-sky: #D5EFFF;
+      --pill-mango: #FFF0C2;
+      --pill-berry: #FFD9EC;
+      --pill-mint: #CCF7E9;
+      --pill-violet: #E7DEFF;
+      --pill-cyan: #CCF2FF;
+      --pill-rose: #FFDCE4;
+
+      /* Backwards-compatible aliases */
+      --harbour: var(--sky);
+      --peach: var(--coral);
+      --lavender: var(--violet);
+      --pill-ice: var(--pill-sky);
+      --pill-peach: var(--pill-coral);
+      --pill-lav: var(--pill-violet);
+      --cta-hover: #262B3D;
 
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -80,20 +100,23 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 78% 18%, rgba(221, 173, 149, .18) 0%, transparent 52%),
-        radial-gradient(ellipse at 18% 78%, rgba(186, 217, 230, .20) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(241, 236, 234, .62) 100%);
+        radial-gradient(ellipse at 84% 14%, rgba(255, 102, 68, .22) 0%, transparent 46%),
+        radial-gradient(ellipse at 14% 20%, rgba(255, 212, 64, .22) 0%, transparent 44%),
+        radial-gradient(ellipse at 16% 84%, rgba(0, 178, 255, .20) 0%, transparent 48%),
+        radial-gradient(ellipse at 86% 78%, rgba(240, 46, 138, .17) 0%, transparent 46%),
+        radial-gradient(ellipse at 52% 48%, rgba(123, 75, 255, .09) 0%, transparent 56%),
+        radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(251, 246, 241, .56) 100%);
     }
 
-    /* TOP 2.5PX SCROLL PROGRESS HAIRLINE */
+    /* TOP 3PX DOPAMINE RAINBOW SCROLL PROGRESS HAIRLINE */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
+      height: 3px;
       z-index: 60;
-      background: linear-gradient(90deg, var(--harbour) 0%, var(--peach) 52%, var(--lavender) 100%);
+      background: linear-gradient(90deg, #FF5733 0%, #FF9F1C 20%, #FFD43B 38%, #00C28B 58%, #00A3FF 78%, #7B4BFF 90%, #F02E8A 100%);
       transform-origin: left center;
       transform: scaleX(0);
       pointer-events: none;
@@ -140,7 +163,7 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(221, 173, 149, .22), transparent 62%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 102, 68, .20), rgba(123, 75, 255, .10) 42%, transparent 66%);
       opacity: 0;
       transition: opacity .3s ease;
       pointer-events: none;
@@ -149,11 +172,11 @@
     .liquid-glass:hover::after { opacity: 1; }
 
     button.liquid-glass:hover, a.liquid-glass:hover {
-      background: linear-gradient(155deg, rgba(255, 255, 255, .92) 0%, rgba(252, 248, 246, .78) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .94) 0%, rgba(255, 250, 246, .84) 100%);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 1),
-        0 24px 58px rgba(31, 36, 48, .14),
-        0 4px 12px rgba(31, 36, 48, .06);
+        0 24px 58px rgba(123, 75, 255, .12),
+        0 6px 18px rgba(255, 87, 51, .08);
     }
 
     .glass-arrow {
@@ -165,15 +188,16 @@
       height: 32px;
       border-radius: 999px;
       flex-shrink: 0;
-      background: rgba(31, 36, 48, .06);
-      border: 1px solid rgba(31, 36, 48, .12);
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid rgba(23, 26, 38, .12);
       color: var(--ink);
-      transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), background .24s ease, color .24s ease;
+      transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), background .24s ease, color .24s ease, border-color .24s ease;
     }
     button:hover .glass-arrow, a:hover .glass-arrow {
-      background: var(--ink);
-      color: var(--bg);
-      transform: translate(2px, -2px) scale(1.06);
+      background: linear-gradient(135deg, var(--coral), var(--berry));
+      border-color: transparent;
+      color: #fff;
+      transform: translate(2px, -2px) scale(1.08);
     }
 
     /* =========================================================================
@@ -271,8 +295,12 @@
       color: var(--muted);
       transition: color .22s ease, background .22s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1);
     }
-    .nav-links a:hover { color: var(--ink); background: rgba(31, 36, 48, .06); transform: translateY(-1px); }
-    .nav-links a.is-active { color: var(--ink); background: rgba(31, 36, 48, .09); font-weight: 600; }
+    .nav-links a:hover { color: var(--ink); background: rgba(255, 87, 51, .10); transform: translateY(-1px); }
+    .nav-links a.is-active {
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--pill-coral) 0%, var(--pill-violet) 100%);
+      font-weight: 600;
+    }
 
     .nav-right {
       display: flex;
@@ -289,19 +317,20 @@
       color: var(--muted);
       transition: color .2s ease;
     }
-    .nav-v1:hover { color: var(--ink); }
+    .nav-v1:hover { color: var(--berry); }
     .nav-cta {
       height: 36px;
       padding: 0 18px;
       border-radius: 999px;
       border: 0;
-      background: var(--ink);
-      color: var(--bg);
+      background: linear-gradient(135deg, var(--coral) 0%, var(--berry) 55%, var(--violet) 100%);
+      color: #fff;
       font-size: 13.5px;
       font-weight: 600;
-      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background .22s ease, box-shadow .22s ease;
+      box-shadow: 0 8px 20px rgba(240, 46, 138, .26);
+      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease, box-shadow .22s ease;
     }
-    .nav-cta:hover { background: var(--cta-hover); transform: translateY(-1px) scale(1.03); box-shadow: 0 8px 22px rgba(31, 36, 48, .18); }
+    .nav-cta:hover { filter: brightness(1.06); transform: translateY(-1px) scale(1.04); box-shadow: 0 12px 28px rgba(240, 46, 138, .36); }
 
     /* =========================================================================
        SHARED SECTION TYPOGRAPHY & CONTAINER
@@ -319,24 +348,26 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .66);
-      border: 1px solid rgba(31, 36, 48, .10);
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(255, 87, 51, .20);
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--ink-2);
+      color: var(--ink);
       margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(255, 87, 51, .08);
     }
     .eyebrow::before {
       content: '';
-      width: 6.5px;
-      height: 6.5px;
+      width: 7.5px;
+      height: 7.5px;
       border-radius: 50%;
-      background: var(--peach);
+      background: linear-gradient(135deg, var(--coral), var(--berry));
+      box-shadow: 0 0 0 3px rgba(255, 87, 51, .20);
     }
 
     .section-h2 {
@@ -352,9 +383,12 @@
       font-style: italic;
       font-weight: 400;
       font-size: 1.14em;
-      color: var(--muted);
+      color: var(--coral);
       padding-right: .08em;
     }
+    .section-h2 em:nth-of-type(2) { color: var(--violet); }
+    #research .section-h2 em { color: var(--sky); }
+    #career .section-h2 em { color: var(--mint); }
 
     .section-lead {
       margin: 16px 0 0;
@@ -402,7 +436,7 @@
     }
     .hero-h1 em {
       font-style: italic;
-      color: var(--muted);
+      color: var(--coral);
       padding-right: .08em;
     }
 
@@ -420,9 +454,10 @@
       font-style: italic;
       font-weight: 400;
       font-size: 1.18em;
-      color: var(--harbour);
+      color: var(--sky);
       padding-right: .06em;
     }
+    .hero-sub em:nth-of-type(2) { color: var(--berry); }
 
     .hero-bio {
       margin: 20px 0 0;
@@ -463,9 +498,12 @@
       line-height: 1.04;
       color: var(--ink);
     }
+    .hero-metric:nth-child(1) .hm-val { color: var(--coral); }
+    .hero-metric:nth-child(2) .hm-val { color: var(--sky); }
+    .hero-metric:nth-child(3) .hm-val { color: var(--violet); }
     .hm-lbl {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--ink-2);
       line-height: 1.36;
     }
 
@@ -484,15 +522,15 @@
       padding: 0 24px;
       border-radius: 999px;
       border: 0;
-      background: var(--ink);
-      color: var(--bg);
+      background: linear-gradient(135deg, var(--coral) 0%, var(--berry) 55%, var(--violet) 100%);
+      color: #fff;
       text-decoration: none;
       font-size: 14.5px;
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(31, 36, 48, .16);
-      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), background .22s ease, box-shadow .24s ease;
+      box-shadow: 0 12px 28px rgba(240, 46, 138, .28);
+      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease, box-shadow .24s ease;
     }
-    .btn-primary:hover { background: var(--cta-hover); transform: translateY(-2px) scale(1.02); box-shadow: 0 14px 34px rgba(31, 36, 48, .22); }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 36px rgba(240, 46, 138, .38); }
 
     .btn-glass {
       display: inline-flex;
@@ -578,11 +616,11 @@
       will-change: transform, opacity;
     }
     .wheel-card.is-focus {
-      background: linear-gradient(155deg, rgba(255, 255, 255, .95) 0%, rgba(252, 248, 246, .86) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, .96) 0%, rgba(255, 250, 246, .90) 100%);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 1),
-        0 30px 72px rgba(31, 36, 48, .17),
-        0 4px 16px rgba(31, 36, 48, .06);
+        0 30px 72px rgba(23, 26, 38, .15),
+        0 12px 34px color-mix(in srgb, var(--card-accent, #FF5733) 24%, transparent);
     }
     .wheel-card.is-focus .wc-metric {
       animation: metric-pop .52s cubic-bezier(.34, 1.56, .64, 1) both;
@@ -591,7 +629,7 @@
     .wc-tint {
       position: absolute;
       inset: 0;
-      opacity: .34;
+      opacity: .56;
       pointer-events: none;
       z-index: 0;
     }
@@ -613,18 +651,24 @@
     .wc-tag {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--pill-ice);
+      background: var(--pill-sky);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .09em;
       text-transform: uppercase;
-      color: #2B536D;
+      color: #005BB5;
     }
-    .wc-tag.is-warm { background: var(--pill-peach); color: #7C442B; }
-    .wc-tag.is-lav  { background: var(--pill-lav);   color: #4D3B7D; }
+    .wc-tag.is-coral  { background: var(--pill-coral);  color: #C83717; }
+    .wc-tag.is-sky    { background: var(--pill-sky);    color: #005BB5; }
+    .wc-tag.is-mango  { background: var(--pill-mango);  color: #A85B00; }
+    .wc-tag.is-berry  { background: var(--pill-berry);  color: #B81562; }
+    .wc-tag.is-mint   { background: var(--pill-mint);   color: #007A55; }
+    .wc-tag.is-violet { background: var(--pill-violet); color: #5428CC; }
+    .wc-tag.is-cyan   { background: var(--pill-cyan);   color: #006699; }
+    .wc-tag.is-rose   { background: var(--pill-rose);   color: #C01B40; }
 
     .wc-mid { margin: auto 0; padding: 8px 0; }
     .wc-metric {
@@ -633,7 +677,7 @@
       font-size: clamp(54px, 5.4vw, 78px);
       font-weight: 400;
       line-height: 1.02;
-      color: var(--ink);
+      color: var(--card-accent, var(--ink));
       letter-spacing: -.02em;
     }
     .wc-title {
@@ -673,13 +717,13 @@
     }
     .wheel-dots { display: inline-flex; gap: 6px; }
     .wheel-dot {
-      width: 6.5px;
-      height: 6.5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: rgba(31, 36, 48, .22);
+      background: rgba(23, 26, 38, .18);
       transition: background .25s ease, transform .28s cubic-bezier(.34, 1.56, .64, 1);
     }
-    .wheel-dot.is-active { background: var(--ink); transform: scale(1.4); }
+    .wheel-dot.is-active { background: var(--dot-accent, var(--coral)); transform: scale(1.48); }
 
     /* =========================================================================
        ACT 03 · RESEARCH, OPEN SOURCE & PAPERS
@@ -741,15 +785,15 @@
     }
     .vid-tag {
       display: inline-flex;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--pill-ice);
+      background: var(--pill-sky);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .09em;
       text-transform: uppercase;
-      color: #2B536D;
+      color: #005BB5;
     }
     .vid-title {
       margin: 0;
@@ -811,18 +855,20 @@
     .venue-pill {
       display: inline-flex;
       align-items: center;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--pill-lav);
+      background: var(--pill-violet);
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
-      color: #4D3B7D;
+      color: #5428CC;
     }
-    .venue-pill.is-ice   { background: var(--pill-ice);   color: #2B536D; }
-    .venue-pill.is-peach { background: var(--pill-peach); color: #7C442B; }
+    .venue-pill.is-ice   { background: var(--pill-sky);   color: #005BB5; }
+    .venue-pill.is-peach { background: var(--pill-coral); color: #C83717; }
+    .venue-pill.is-mint  { background: var(--pill-mint);  color: #007A55; }
+    .venue-pill.is-berry { background: var(--pill-berry); color: #B81562; }
 
     .paper-title {
       margin: 0;
@@ -843,9 +889,10 @@
       margin-top: 10px;
       font-family: var(--font-mono);
       font-size: 11.5px;
+      font-weight: 600;
       letter-spacing: .11em;
       text-transform: uppercase;
-      color: var(--harbour);
+      color: var(--berry);
     }
 
     /* =========================================================================
@@ -943,16 +990,22 @@
       gap: 8px;
     }
     .skills-list span {
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(31, 36, 48, .12);
-      background: rgba(255, 255, 255, .74);
+      border: 1px solid rgba(23, 26, 38, .08);
+      background: rgba(255, 255, 255, .86);
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--ink);
-      transition: transform .24s cubic-bezier(.34, 1.56, .64, 1), background .2s ease;
+      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), box-shadow .22s ease;
     }
-    .skills-list span:hover { transform: translateY(-2px); background: #fff; }
+    .skills-list span:nth-child(6n+1) { background: var(--pill-coral);  color: #B93012; border-color: rgba(255, 87, 51, .22); }
+    .skills-list span:nth-child(6n+2) { background: var(--pill-sky);    color: #0058B0; border-color: rgba(0, 132, 255, .22); }
+    .skills-list span:nth-child(6n+3) { background: var(--pill-mint);   color: #007450; border-color: rgba(0, 168, 118, .22); }
+    .skills-list span:nth-child(6n+4) { background: var(--pill-mango);  color: #9E5400; border-color: rgba(232, 130, 0, .24); }
+    .skills-list span:nth-child(6n+5) { background: var(--pill-violet); color: #5226CC; border-color: rgba(123, 75, 255, .22); }
+    .skills-list span:nth-child(6n+6) { background: var(--pill-berry);  color: #B41460; border-color: rgba(240, 46, 138, .22); }
+    .skills-list span:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 18px rgba(23, 26, 38, .10); }
 
     /* Warm Editorial Footer */
     .contact-footer {
@@ -973,7 +1026,7 @@
       line-height: 1.06;
       color: var(--ink);
     }
-    .footer-invite em { font-style: italic; color: var(--muted); padding-right: .08em; }
+    .footer-invite em { font-style: italic; color: var(--berry); padding-right: .08em; }
     .footer-meta {
       margin: 10px 0 0;
       font-size: 15px;
@@ -1012,10 +1065,10 @@
       width: min(740px, 96vw);
       display: flex;
       flex-direction: column;
-      background: rgba(248, 244, 242, .97);
+      background: rgba(251, 246, 241, .97);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
-      border-left: 1px solid rgba(31, 36, 48, .12);
+      border-left: 1px solid rgba(23, 26, 38, .10);
       color: var(--ink);
       box-shadow: -20px 0 64px rgba(31, 36, 48, .16);
       transform: translateX(100%);
@@ -1056,7 +1109,7 @@
       transition: background .2s ease, color .2s ease;
     }
     .drawer-tab:hover { color: var(--ink); }
-    .drawer-tab.is-active { background: var(--ink); color: var(--bg); font-weight: 600; }
+    .drawer-tab.is-active { background: linear-gradient(135deg, var(--coral), var(--berry)); color: #fff; font-weight: 600; }
 
     .drawer-close {
       height: 36px;
@@ -1082,7 +1135,9 @@
     .d-lead { font-size: 15.5px; line-height: 1.62; color: var(--ink-2); margin: 0 0 22px; }
     .d-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
     .d-metric { padding: 15px 16px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
-    .d-metric-v { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin-bottom: 5px; color: var(--ink); }
+    .d-metric-v { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin-bottom: 5px; color: var(--coral); }
+    .d-metric:nth-child(2) .d-metric-v { color: var(--sky); }
+    .d-metric:nth-child(3) .d-metric-v { color: var(--violet); }
     .d-metric-l { font-size: 13px; line-height: 1.38; color: var(--ink-2); }
     .d-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
     .d-list strong { color: var(--ink); }
@@ -1130,9 +1185,9 @@
     <nav class="nav-bar liquid-glass" aria-label="Primary navigation">
       <a class="brand" href="#overview">
         <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="12.5" r="8" fill="currentColor"/>
-          <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
-          <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+          <circle cx="24" cy="12.5" r="8" fill="#FF5733"/>
+          <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="#0084FF"/>
+          <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="#7B4BFF" stroke-width="4.2" stroke-linecap="round"/>
         </svg>
         <span class="brand-name">Aria Shi</span>
       </a>
@@ -1244,7 +1299,7 @@
                 </div>
                 <div class="vid-body">
                   <div class="vid-head">
-                    <span class="vid-tag" style="background:var(--pill-peach);color:#7C442B">Auto-GTM · 6× Production Velocity</span>
+                    <span class="vid-tag" style="background:var(--pill-coral);color:#C83717">Auto-GTM · 6× Production Velocity</span>
                     <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
                   </div>
                   <h3 class="vid-title">Multi-Agent Auto-GTM Orchestration</h3>
@@ -1313,8 +1368,8 @@
             </div>
             <div class="career-stats">
               <div><span class="cs-val">2M</span><span class="cs-lbl">Users Reached</span></div>
-              <div><span class="cs-val" style="color:var(--harbour)">+36%</span><span class="cs-lbl">Marginal Rev</span></div>
-              <div><span class="cs-val">+16%</span><span class="cs-lbl">ROI</span></div>
+              <div><span class="cs-val" style="color:var(--sky)">+36%</span><span class="cs-lbl">Marginal Rev</span></div>
+              <div><span class="cs-val" style="color:var(--mint)">+16%</span><span class="cs-lbl">ROI</span></div>
             </div>
             <div class="hairline"></div>
             <p class="career-desc">Designed Director/VP-level A/B experimentation and built <strong>Spark SQL &amp; Python ETL pipelines</strong> over billion-row datasets across 10+ user segments.</p>
@@ -1329,8 +1384,8 @@
               <h3 class="career-company">EZDealer</h3>
             </div>
             <div class="career-stats">
-              <div><span class="cs-val" style="color:var(--peach)">5×</span><span class="cs-lbl">ARR Growth</span></div>
-              <div><span class="cs-val">20+</span><span class="cs-lbl">Dealerships</span></div>
+              <div><span class="cs-val" style="color:var(--coral)">5×</span><span class="cs-lbl">ARR Growth</span></div>
+              <div><span class="cs-val" style="color:var(--mango)">20+</span><span class="cs-lbl">Dealerships</span></div>
             </div>
             <div class="hairline"></div>
             <p class="career-desc">Owned <strong>zero-to-one B2B product prototyping</strong>, specs, engineering collaboration, and on-site automotive dealership acquisition.</p>
@@ -1345,9 +1400,9 @@
               <h3 class="career-company">JD.COM AI Lab</h3>
             </div>
             <div class="career-stats">
-              <div><span class="cs-val">1M</span><span class="cs-lbl">UGC DAU</span></div>
-              <div><span class="cs-val" style="color:var(--lavender)">+43%</span><span class="cs-lbl">Retention</span></div>
-              <div><span class="cs-val">¥10M</span><span class="cs-lbl">AI Sales</span></div>
+              <div><span class="cs-val" style="color:var(--berry)">1M</span><span class="cs-lbl">UGC DAU</span></div>
+              <div><span class="cs-val" style="color:var(--violet)">+43%</span><span class="cs-lbl">Retention</span></div>
+              <div><span class="cs-val" style="color:var(--mint)">¥10M</span><span class="cs-lbl">AI Sales</span></div>
             </div>
             <div class="hairline"></div>
             <p class="career-desc">Scaled UGC recommendations to <strong>100K daily posts</strong> (<strong>+30% CTR</strong>) and shipped real-time Warehouse Detection at <strong>85% accuracy</strong>.</p>
@@ -1552,14 +1607,14 @@
       const ARROW_SVG = `<span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>`;
 
       const MILESTONES = [
-        { tag: 'AdaL · GTM',    cls: '',        tint: 'radial-gradient(circle at 85% 15%, #BAD9E6, transparent 62%)', metric: '9×',      title: 'ARR Growth',        desc: 'Owned end-to-end <strong>0→1 GTM strategy</strong>, ICP positioning, 50+ customer interviews &amp; 5+ launches.', tab: 'adal' },
-        { tag: 'Acquisition',   cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EFCEBE, transparent 62%)', metric: '40×',     title: 'Monthly Signups',   desc: 'Repeatable PLG + organic funnel achieving <strong>~40% first-request activation</strong>.', tab: 'adal' },
-        { tag: 'Community',     cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EBC9AE, transparent 62%)', metric: '200K',    title: 'Global AI Builders',desc: 'Built a closed-loop flywheel across <strong>60+ in-person events</strong> &amp; <strong>~21% ambassador signups</strong>.', tab: 'events' },
-        { tag: 'Content',       cls: 'is-lav',  tint: 'radial-gradient(circle at 85% 15%, #D7CEF0, transparent 62%)', metric: '~1M',     title: 'Organic Views',     desc: 'Use-case demos &amp; launch films driving <strong>+1K★ GitHub stars</strong> in two months.', tab: 'events' },
-        { tag: 'Education',     cls: '',        tint: 'radial-gradient(circle at 85% 15%, #C6DCE8, transparent 62%)', metric: '30K',     title: 'Bootcamp Learners', desc: 'Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 connecting curriculum to adoption.', tab: 'events' },
-        { tag: 'Auto-GTM',      cls: 'is-lav',  tint: 'radial-gradient(circle at 85% 15%, #CFC6EC, transparent 62%)', metric: '6×',      title: 'AI Agent Velocity', desc: 'Multi-agent workflows across <strong>20+ competitor intel</strong>, content, social &amp; outbound.', tab: 'autoflow' },
-        { tag: 'Meta · Growth', cls: '',        tint: 'radial-gradient(circle at 85% 15%, #BAD9E6, transparent 62%)', metric: '+36%',    title: 'Marginal Revenue',  desc: '<strong>+16% ROI</strong> across <strong>2M users</strong> via Director/VP A/B tests &amp; Spark SQL / Python ETL.', tab: 'career' },
-        { tag: 'EZDealer & JD', cls: 'is-warm', tint: 'radial-gradient(circle at 85% 15%, #EFCEBE, transparent 62%)', metric: '5× · 1M', title: 'ARR & AI DAU',      desc: '<strong>5× ARR</strong> across 20+ dealerships at EZDealer; <strong>1M DAU</strong> &amp; <strong>¥10M sales</strong> at JD.COM.', tab: 'career' }
+        { tag: 'AdaL · GTM',    cls: 'is-coral',  accent: '#FF5733', tint: 'radial-gradient(circle at 86% 14%, rgba(255,112,72,.52), rgba(255,204,102,.20) 48%, transparent 72%)', metric: '9×',      title: 'ARR Growth',        desc: 'Owned end-to-end <strong>0→1 GTM strategy</strong>, ICP positioning, 50+ customer interviews &amp; 5+ launches.', tab: 'adal' },
+        { tag: 'Acquisition',   cls: 'is-sky',    accent: '#0084FF', tint: 'radial-gradient(circle at 86% 14%, rgba(0,158,255,.46), rgba(80,224,255,.20) 48%, transparent 72%)', metric: '40×',     title: 'Monthly Signups',   desc: 'Repeatable PLG + organic funnel achieving <strong>~40% first-request activation</strong>.', tab: 'adal' },
+        { tag: 'Community',     cls: 'is-mango',  accent: '#E88200', tint: 'radial-gradient(circle at 86% 14%, rgba(255,196,46,.58), rgba(255,134,66,.20) 48%, transparent 72%)', metric: '200K',    title: 'Global AI Builders',desc: 'Built a closed-loop flywheel across <strong>60+ in-person events</strong> &amp; <strong>~21% ambassador signups</strong>.', tab: 'events' },
+        { tag: 'Content',       cls: 'is-berry',  accent: '#E82480', tint: 'radial-gradient(circle at 86% 14%, rgba(255,72,158,.46), rgba(255,148,114,.20) 48%, transparent 72%)', metric: '~1M',     title: 'Organic Views',     desc: 'Use-case demos &amp; launch films driving <strong>+1K★ GitHub stars</strong> in two months.', tab: 'events' },
+        { tag: 'Education',     cls: 'is-mint',   accent: '#00A876', tint: 'radial-gradient(circle at 86% 14%, rgba(16,216,158,.46), rgba(92,225,230,.20) 48%, transparent 72%)', metric: '30K',     title: 'Bootcamp Learners', desc: 'Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 connecting curriculum to adoption.', tab: 'events' },
+        { tag: 'Auto-GTM',      cls: 'is-violet', accent: '#7B4BFF', tint: 'radial-gradient(circle at 86% 14%, rgba(138,92,255,.48), rgba(240,80,170,.20) 48%, transparent 72%)', metric: '6×',      title: 'AI Agent Velocity', desc: 'Multi-agent workflows across <strong>20+ competitor intel</strong>, content, social &amp; outbound.', tab: 'autoflow' },
+        { tag: 'Meta · Growth', cls: 'is-cyan',   accent: '#0095D9', tint: 'radial-gradient(circle at 86% 14%, rgba(0,188,242,.48), rgba(46,222,174,.20) 48%, transparent 72%)', metric: '+36%',    title: 'Marginal Revenue',  desc: '<strong>+16% ROI</strong> across <strong>2M users</strong> via Director/VP A/B tests &amp; Spark SQL / Python ETL.', tab: 'career' },
+        { tag: 'EZDealer & JD', cls: 'is-rose',   accent: '#F23D62', tint: 'radial-gradient(circle at 86% 14%, rgba(255,82,118,.48), rgba(255,186,74,.22) 48%, transparent 72%)', metric: '5× · 1M', title: 'ARR & AI DAU',      desc: '<strong>5× ARR</strong> across 20+ dealerships at EZDealer; <strong>1M DAU</strong> &amp; <strong>¥10M sales</strong> at JD.COM.', tab: 'career' }
       ];
 
       const wheelViewport = document.getElementById('wheel-viewport');
@@ -1572,6 +1627,7 @@
         btn.type = 'button';
         btn.className = 'wheel-card liquid-glass';
         btn.dataset.openDrawer = m.tab;
+        btn.style.setProperty('--card-accent', m.accent);
         btn.innerHTML = `
           <div class="wc-tint" style="background:${m.tint}"></div>
           <div class="wc-fg">
@@ -1590,6 +1646,7 @@
 
         const dot = document.createElement('span');
         dot.className = 'wheel-dot' + (i === 0 ? ' is-active' : '');
+        dot.style.setProperty('--dot-accent', m.accent);
         wheelDotsEl.appendChild(dot);
         dotEls.push(dot);
         return btn;
@@ -1649,7 +1706,7 @@
         try {
           const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setClearColor(0xF1ECEA, 1);
+          renderer.setClearColor(0xFBF6F1, 1);
 
           const gl = renderer.getContext();
           const canHalfFloat = renderer.capabilities.isWebGL2
@@ -1890,7 +1947,7 @@
           ptGeo.setAttribute('position', new THREE.BufferAttribute(uvPos, 3));
           ptGeo.setAttribute('aRandom', new THREE.BufferAttribute(randAttr, 4));
 
-          // Soft Mineral Ink Palette on Creamy #F1ECEA (NormalBlending for light paper!)
+          // Joyful Dopamine Pigment Palette on Creamy #FBF6F1 (NormalBlending for light paper!)
           const ptMat = new THREE.ShaderMaterial({
             transparent: true, depthTest: false, depthWrite: false, blending: THREE.NormalBlending,
             uniforms: {
@@ -1907,7 +1964,7 @@
                 vec4 mv = modelViewMatrix * vec4(pos, 1.0);
                 float dist = length(mv.xyz);
                 vScale = smoothstep(2.5, 13.5, dist) * mix(0.5, 1.0, aRandom.z);
-                gl_PointSize = clamp(0.044 * uDPR * 2.0 * vScale * (900.0 / max(dist, 0.5)), 1.0, 14.0);
+                gl_PointSize = clamp(0.048 * uDPR * 2.0 * vScale * (900.0 / max(dist, 0.5)), 1.2, 15.0);
                 gl_Position = projectionMatrix * mv;
               }
             `,
@@ -1918,15 +1975,19 @@
                 vec2 uv = gl_PointCoord - 0.5;
                 float r2 = dot(uv, uv);
                 if (r2 > 0.25 || vScale < 0.08) discard;
-                vec3 inkCol   = vec3(0.14, 0.17, 0.24);
-                vec3 harbCol  = vec3(0.36, 0.55, 0.68);
-                vec3 peachCol = vec3(0.80, 0.55, 0.43);
-                vec3 lavCol   = vec3(0.52, 0.44, 0.72);
-                vec3 col = mix(inkCol, harbCol, smoothstep(0.25, 0.75, vRand.x));
-                col = mix(col, peachCol, pow(vRand.y, 12.0));
-                col = mix(col, lavCol, pow(vRand.z, 22.0));
-                float pulse = 0.72 + 0.28 * sin(uTime * 2.8 + vRand.y * 18.0);
-                float alpha = smoothstep(0.25, 0.04, r2) * (0.14 + 0.18 * vRand.z) * pulse;
+                vec3 skyCol    = vec3(0.04, 0.55, 1.00);
+                vec3 coralCol  = vec3(1.00, 0.36, 0.22);
+                vec3 berryCol  = vec3(0.95, 0.20, 0.56);
+                vec3 mintCol   = vec3(0.02, 0.76, 0.55);
+                vec3 mangoCol  = vec3(1.00, 0.72, 0.14);
+                vec3 violetCol = vec3(0.49, 0.31, 1.00);
+                vec3 col = mix(skyCol, coralCol, smoothstep(0.15, 0.85, vRand.x));
+                col = mix(col, mintCol, smoothstep(0.62, 0.96, vRand.w));
+                col = mix(col, berryCol, pow(vRand.y, 4.5));
+                col = mix(col, mangoCol, pow(vRand.z, 7.0));
+                col = mix(col, violetCol, pow(vRand.x * vRand.z, 4.0));
+                float pulse = 0.76 + 0.24 * sin(uTime * 3.0 + vRand.y * 18.0);
+                float alpha = smoothstep(0.25, 0.03, r2) * (0.20 + 0.24 * vRand.z) * pulse;
                 gl_FragColor = vec4(col, alpha);
               }
             `
@@ -2047,7 +2108,7 @@
           resize,
           step(t) {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.fillStyle = '#F1ECEA'; ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#FBF6F1'; ctx.fillRect(0, 0, W, H);
             const cx = W * 0.66 + ((mouseX / W) - 0.5) * -32;
             const cy = H * 0.5 + ((mouseY / H) - 0.5) * -22;
             const mdx = mouseX - prevX, mdy = mouseY - prevY;
@@ -2066,8 +2127,12 @@
               if (d < 110) { const f = (1 - d / 110) * 0.4; p.vx += mdx * f; p.vy += mdy * f; }
               p.ox = (p.ox + p.vx) * 0.94; p.oy = (p.oy + p.vy) * 0.94;
               p.vx *= 0.88; p.vy *= 0.88;
-              const a = 0.14 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.2 + p.phase));
-              ctx.fillStyle = p.tone > 0.82 ? `rgba(196,125,91,${a.toFixed(2)})` : p.tone > 0.5 ? `rgba(78,122,150,${a.toFixed(2)})` : `rgba(31,36,48,${a.toFixed(2)})`;
+              const a = 0.22 + 0.24 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
+              ctx.fillStyle = p.tone > 0.80 ? `rgba(255,87,51,${a.toFixed(2)})`
+                : p.tone > 0.60 ? `rgba(240,46,138,${a.toFixed(2)})`
+                : p.tone > 0.40 ? `rgba(0,132,255,${a.toFixed(2)})`
+                : p.tone > 0.20 ? `rgba(0,184,132,${a.toFixed(2)})`
+                : `rgba(123,75,255,${a.toFixed(2)})`;
               ctx.fillRect(sx, sy, p.size, p.size);
             }
           }
