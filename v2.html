@@ -6,8 +6,6 @@
   <title>Aria Shi — AI-Native GTM &amp; Growth Leader</title>
   <meta name="description" content="Aria Shi — AI-native GTM &amp; Growth Lead and Computer Science Ph.D. (Santa Clara University). AdaL 9× ARR, 40× signups, 200K builders, AdalFlow 4.2K★, CAIS 2026 / PrivateNLP 2026 / EdgeSP 2025 papers, Meta, EZDealer &amp; JD.COM AI Lab.">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-
     @font-face {
       font-family: 'Inter';
       font-style: normal;
@@ -17,1044 +15,845 @@
     }
 
     :root {
-      /* Creamy-White Dopamine Editorial Palette */
-      --bg: #FBF6F1;
-      --bg-soft: #FFFDFB;
-      --ink: #171A26;
-      --ink-2: #434758;
-      --muted: #767282;
-      --line: rgba(23, 26, 38, 0.10);
+      --bg: #F1ECEA;
+      --ink: #1F2430;
+      --muted: #938B90;
+      --dark: #12141B;
+      --sky1: #C0C9D9;
+      --sky2: #EFCEBE;
+      --peach: #DDAD95;
+      --lavender: #B0AEC6;
+      --harbour: #7DA3BB;
+      --sand: #EBC9AE;
+      --rose: #BF9FA5;
+      --slate: #4C6165;
+      --ice: #BAD9E6;
+      --sub: #5B5A62;
+      --sky-grey: #8D8893;
+      --manifesto-grey: #6E7180;
+      --cta-hover: #2E3546;
 
-      /* Joyful Dopamine Accents */
-      --coral: #FF5733;
-      --sky: #0084FF;
-      --mango: #E88200;
-      --berry: #F02E8A;
-      --mint: #00A876;
-      --violet: #7B4BFF;
-      --cyan: #0095D9;
-      --rose: #F23D62;
-
-      /* Crisp Dopamine Pastel Pills */
-      --pill-coral: #FFE2D9;
-      --pill-sky: #D5EFFF;
-      --pill-mango: #FFF0C2;
-      --pill-berry: #FFD9EC;
-      --pill-mint: #CCF7E9;
-      --pill-violet: #E7DEFF;
-      --pill-cyan: #CCF2FF;
-      --pill-rose: #FFDCE4;
-
-      /* Backwards-compatible aliases */
-      --harbour: var(--sky);
-      --peach: var(--coral);
-      --lavender: var(--violet);
-      --pill-ice: var(--pill-sky);
-      --pill-peach: var(--pill-coral);
-      --pill-lav: var(--pill-violet);
-      --cta-hover: #262B3D;
-
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-mono: 'SF Mono', 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+      --u: 1px;
+      --n: 1px;
+      --hfs: 106px;
+      --ic: 66px;
+      --pfs: 48px;
+      --sfs: 60px;
+      --mfs: 72px;
+      --camw: 274px;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
+      margin: 0;
+      padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-sans);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 500;
       -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
     }
 
     body {
       margin: 0;
+      padding: 0;
       background: var(--bg);
       color: var(--ink);
+      font-family: inherit;
+      font-weight: 500;
     }
 
-    button { cursor: pointer; font-family: inherit; }
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--harbour); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--harbour); outline-offset: 3px; }
 
     /* =========================================================================
-       FIXED FULL-VIEWPORT INK-PARTICLE FLUID CANVAS ON CREAMY #F1ECEA PAPER
+       1. FIXED NAV
        ========================================================================= */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-      pointer-events: none;
-      opacity: .9;
-      transition: opacity .6s ease;
-    }
-
-    .bg-wash {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 84% 14%, rgba(255, 102, 68, .22) 0%, transparent 46%),
-        radial-gradient(ellipse at 14% 20%, rgba(255, 212, 64, .22) 0%, transparent 44%),
-        radial-gradient(ellipse at 16% 84%, rgba(0, 178, 255, .20) 0%, transparent 48%),
-        radial-gradient(ellipse at 86% 78%, rgba(240, 46, 138, .17) 0%, transparent 46%),
-        radial-gradient(ellipse at 52% 48%, rgba(123, 75, 255, .09) 0%, transparent 56%),
-        radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(251, 246, 241, .56) 100%);
-    }
-
-    /* TOP 3PX DOPAMINE RAINBOW SCROLL PROGRESS HAIRLINE */
-    .scroll-progress {
+    .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      z-index: 60;
-      background: linear-gradient(90deg, #FF5733 0%, #FF9F1C 20%, #FFD43B 38%, #00C28B 58%, #00A3FF 78%, #7B4BFF 90%, #F02E8A 100%);
-      transform-origin: left center;
-      transform: scaleX(0);
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    /* =========================================================================
-       PEARL LIQUID GLASS SURFACE (Light Creamy Frosted Glass)
-       ========================================================================= */
-    .liquid-glass {
-      position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, .78) 0%, rgba(249, 245, 243, .62) 100%);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: none;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, .95),
-        0 18px 46px rgba(31, 36, 48, .09),
-        0 2px 8px rgba(31, 36, 48, .04);
-      overflow: hidden;
-      transition: transform .32s cubic-bezier(.34, 1.4, .64, 1), background .28s ease, box-shadow .32s ease;
-    }
-    .liquid-glass::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.4px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, .96) 0%,
-        rgba(255, 255, 255, .42) 24%,
-        rgba(31, 36, 48, .06) 52%,
-        rgba(31, 36, 48, .12) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .liquid-glass::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 102, 68, .20), rgba(123, 75, 255, .10) 42%, transparent 66%);
-      opacity: 0;
-      transition: opacity .3s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .liquid-glass:hover::after { opacity: 1; }
-
-    button.liquid-glass:hover, a.liquid-glass:hover {
-      background: linear-gradient(155deg, rgba(255, 255, 255, .94) 0%, rgba(255, 250, 246, .84) 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 1),
-        0 24px 58px rgba(123, 75, 255, .12),
-        0 6px 18px rgba(255, 87, 51, .08);
-    }
-
-    .glass-arrow {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, .75);
-      border: 1px solid rgba(23, 26, 38, .12);
-      color: var(--ink);
-      transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), background .24s ease, color .24s ease, border-color .24s ease;
-    }
-    button:hover .glass-arrow, a:hover .glass-arrow {
-      background: linear-gradient(135deg, var(--coral), var(--berry));
-      border-color: transparent;
-      color: #fff;
-      transform: translate(2px, -2px) scale(1.08);
-    }
-
-    /* =========================================================================
-       BOUNCY KINETIC TYPOGRAPHY SYSTEM (Tidewell Spring Character & Word Pop!)
-       ========================================================================= */
-    .k-word {
-      display: inline-flex;
-      align-items: baseline;
-      white-space: nowrap;
-      margin-right: .24em;
-    }
-    .k-word:last-child { margin-right: 0; }
-
-    .k-ch {
-      display: inline-block;
-      opacity: 0;
-      transform: translateY(.62em) rotate(11deg) scale(.86);
-      transform-origin: bottom left;
-      filter: blur(5px);
-      will-change: transform, opacity, filter;
-    }
-    .is-bounced .k-ch {
-      animation: letter-bounce .66s cubic-bezier(.34, 1.56, .64, 1) var(--kd, 0ms) forwards;
-    }
-    @keyframes letter-bounce {
-      0%   { opacity: 0; transform: translateY(.62em) rotate(11deg) scale(.86); filter: blur(5px); }
-      68%  { opacity: 1; transform: translateY(-.09em) rotate(-2deg) scale(1.04); filter: blur(0); }
-      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); filter: blur(0); }
-    }
-
-    /* Gentle living micro-hop on italicized serif accent words once settled */
-    .living-bounce {
-      display: inline-block;
-      animation: soft-hop 4.2s ease-in-out var(--hd, 1.4s) infinite;
-    }
-    @keyframes soft-hop {
-      0%, 72%, 100% { transform: translateY(0) rotate(0deg); }
-      82%           { transform: translateY(-5px) rotate(-1.2deg); }
-      90%           { transform: translateY(1.5px) rotate(.4deg); }
-    }
-
-    /* Elastic number pop when a wheel card enters center focus */
-    @keyframes metric-pop {
-      0%   { transform: scale(.92) translateY(6px); }
-      55%  { transform: scale(1.06) translateY(-3px); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    /* =========================================================================
-       SINGLE CLEAN PEARL LIQUID GLASS NAVBAR (4 Links + 1 Primary CTA)
-       ========================================================================= */
-    .nav-shell {
-      position: fixed;
-      top: 18px;
-      left: 0;
-      right: 0;
       z-index: 50;
-      padding: 0 clamp(16px, 3vw, 36px);
-      pointer-events: none;
-    }
-    .nav-bar {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 8px 10px 8px 18px;
-      border-radius: 999px;
+      height: calc(86 * var(--n));
+      padding: 0 calc(40 * var(--n));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      pointer-events: auto;
+      pointer-events: none;
     }
+    .nav > * { pointer-events: auto; }
 
-    .brand {
+    .nav-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
+      gap: calc(10 * var(--n));
+      height: calc(46 * var(--n));
       color: var(--ink);
+      opacity: 0;
+      transition: color 0.35s ease;
+    }
+    .nav-logo svg {
+      width: calc(42 * var(--n));
+      height: calc(42 * var(--n));
+      display: block;
       flex-shrink: 0;
     }
-    .brand svg { width: 28px; height: 28px; }
-    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+    .nav-brand-txt {
+      font-size: calc(16 * var(--n));
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: calc(26 * var(--n));
+      font-size: calc(15 * var(--n));
+      font-weight: 400;
+      letter-spacing: -0.005em;
     }
-    .nav-links a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
+    .nav-link {
       color: var(--muted);
-      transition: color .22s ease, background .22s ease, transform .22s cubic-bezier(.34, 1.56, .64, 1);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: color 0.28s ease;
+      white-space: nowrap;
     }
-    .nav-links a:hover { color: var(--ink); background: rgba(255, 87, 51, .10); transform: translateY(-1px); }
-    .nav-links a.is-active {
+    .nav-link:hover,
+    .nav-link.is-current {
       color: var(--ink);
-      background: linear-gradient(135deg, var(--pill-coral) 0%, var(--pill-violet) 100%);
-      font-weight: 600;
     }
 
-    .nav-right {
-      display: flex;
+    .nav-cta {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: calc(8 * var(--n));
+      height: calc(42 * var(--n));
+      padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
+      border-radius: calc(12 * var(--n));
+      background: var(--ink);
+      color: var(--bg);
+      font-size: calc(15 * var(--n));
+      font-weight: 500;
+      white-space: nowrap;
+      clip-path: inset(0 0 0 100% round calc(12 * var(--n)));
+      transition: background 0.25s ease, color 0.35s ease;
+    }
+    .nav-cta:hover { background: var(--cta-hover); }
+    .nav-cta svg {
+      width: calc(16 * var(--n));
+      height: calc(16 * var(--n));
+      display: block;
       flex-shrink: 0;
     }
-    .nav-v1 {
-      padding: 8px 13px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color .2s ease;
+
+    /* Dark nav mode (> 98.5% story or manifesto) */
+    body.dark-nav .nav-logo { color: #FFFFFF; }
+    body.dark-nav .nav-link { color: #8C8F9A; }
+    body.dark-nav .nav-link:hover,
+    body.dark-nav .nav-link.is-current { color: #FFFFFF; }
+    body.dark-nav .nav-cta { background: #FFFFFF; color: var(--ink); }
+    body.dark-nav .nav-cta:hover { background: #EAE6E4; }
+
+    @media (max-width: 819px) {
+      .nav-links { display: none; }
+      .nav-brand-txt { display: none; }
     }
-    .nav-v1:hover { color: var(--berry); }
-    .nav-cta {
-      height: 36px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 0;
-      background: linear-gradient(135deg, var(--coral) 0%, var(--berry) 55%, var(--violet) 100%);
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(240, 46, 138, .26);
-      transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease, box-shadow .22s ease;
-    }
-    .nav-cta:hover { filter: brightness(1.06); transform: translateY(-1px) scale(1.04); box-shadow: 0 12px 28px rgba(240, 46, 138, .36); }
 
     /* =========================================================================
-       SHARED SECTION TYPOGRAPHY & CONTAINER
+       2. STORY SECTION (1600vh)
        ========================================================================= */
-    main { position: relative; z-index: 2; }
-
-    .wrap {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 48px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .82);
-      border: 1px solid rgba(255, 87, 51, .20);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 18px;
-      box-shadow: 0 6px 18px rgba(255, 87, 51, .08);
-    }
-    .eyebrow::before {
-      content: '';
-      width: 7.5px;
-      height: 7.5px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--coral), var(--berry));
-      box-shadow: 0 0 0 3px rgba(255, 87, 51, .20);
-    }
-
-    .section-h2 {
-      margin: 0;
-      font-size: clamp(38px, 4.8vw, 66px);
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -.03em;
-      color: var(--ink);
-    }
-    .section-h2 em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.14em;
-      color: var(--coral);
-      padding-right: .08em;
-    }
-    .section-h2 em:nth-of-type(2) { color: var(--violet); }
-    #research .section-h2 em { color: var(--sky); }
-    #career .section-h2 em { color: var(--mint); }
-
-    .section-lead {
-      margin: 16px 0 0;
-      max-width: 660px;
-      font-size: clamp(15px, 1.2vw, 17.5px);
-      line-height: 1.62;
-      color: var(--ink-2);
-    }
-
-    .hairline {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(31, 36, 48, .15) 0%, rgba(31, 36, 48, .05) 75%, transparent 100%);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .78s cubic-bezier(.22, 1, .36, 1), transform .78s cubic-bezier(.34, 1.32, .64, 1);
-    }
-    .reveal.is-in { opacity: 1; transform: translateY(0); }
-
-    /* =========================================================================
-       ACT 01 · OVERVIEW (HERO — CREAMY PAPER + BOUNCY KINETIC TYPE)
-       ========================================================================= */
-    #overview {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      padding: 112px 0 72px;
+    #story {
       position: relative;
+      height: 1600vh;
+      background: var(--bg);
     }
 
-    .hero-inner { max-width: 840px; }
-
-    .hero-h1 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(66px, 9.2vw, 134px);
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -.02em;
-      color: var(--ink);
-    }
-    .hero-h1 em {
-      font-style: italic;
-      color: var(--coral);
-      padding-right: .08em;
-    }
-
-    .hero-sub {
-      margin: 18px 0 0;
-      font-size: clamp(20px, 2.3vw, 31px);
-      font-weight: 500;
-      line-height: 1.34;
-      letter-spacing: -.02em;
-      color: var(--ink);
-      max-width: 740px;
-    }
-    .hero-sub em {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.18em;
-      color: var(--sky);
-      padding-right: .06em;
-    }
-    .hero-sub em:nth-of-type(2) { color: var(--berry); }
-
-    .hero-bio {
-      margin: 20px 0 0;
-      max-width: 640px;
-      font-size: clamp(15px, 1.15vw, 17px);
-      line-height: 1.66;
-      color: var(--ink-2);
-    }
-    .hero-bio strong { color: var(--ink); font-weight: 600; }
-
-    /* 3 Clean Anchor Metrics separated by 1px hairlines */
-    .hero-metrics {
-      margin-top: 34px;
-      padding-top: 26px;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 700px;
-    }
-    .hero-metric {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding-left: 20px;
-      border-left: 1px solid var(--line);
-      opacity: 0;
-      transform: translateY(20px) scale(.94);
-      animation: metric-rise .72s cubic-bezier(.34, 1.56, .64, 1) var(--md, .55s) forwards;
-    }
-    .hero-metric:first-child { padding-left: 0; border-left: 0; }
-    @keyframes metric-rise {
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .hm-val {
-      font-family: var(--font-serif);
-      font-size: clamp(38px, 3.8vw, 54px);
-      line-height: 1.04;
-      color: var(--ink);
-    }
-    .hero-metric:nth-child(1) .hm-val { color: var(--coral); }
-    .hero-metric:nth-child(2) .hm-val { color: var(--sky); }
-    .hero-metric:nth-child(3) .hm-val { color: var(--violet); }
-    .hm-lbl {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.36;
-    }
-
-    .hero-actions {
-      margin-top: 34px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      height: 46px;
-      padding: 0 24px;
-      border-radius: 999px;
-      border: 0;
-      background: linear-gradient(135deg, var(--coral) 0%, var(--berry) 55%, var(--violet) 100%);
-      color: #fff;
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(240, 46, 138, .28);
-      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease, box-shadow .24s ease;
-    }
-    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 36px rgba(240, 46, 138, .38); }
-
-    .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 46px;
-      padding: 0 20px;
-      border-radius: 999px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .btn-glass:hover { transform: translateY(-2px); }
-
-    .hero-scroll-cue {
+    /* HERO HEADER — scrolls away 1:1 with the document */
+    #hero {
       position: absolute;
-      left: clamp(20px, 4vw, 48px);
-      bottom: 28px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      z-index: 9;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-headline-holder {
+      position: absolute;
+      top: 40%;
+      left: 0;
+      width: 100%;
+      height: 0;
+      font-size: var(--hfs);
+      font-weight: 560;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--ink);
+      will-change: opacity;
+    }
+
+    .hero-word-row {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-flex;
+      align-items: center;
+      white-space: pre;
+      transform: translate3d(0, -50%, 0);
+      will-change: transform;
+    }
+
+    .hero-ch {
+      display: inline-block;
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path, opacity;
+    }
+    .hero-ch.is-space {
+      width: 0.28em;
+    }
+    .hero-ch.is-accent {
       color: var(--muted);
     }
 
-    /* =========================================================================
-       ACT 02 · GTM IMPACT (STAGGERED-INERTIA PEARL LIQUID GLASS CARD WHEEL)
-       ========================================================================= */
-    #impact {
-      position: relative;
-      height: 460vh;
+    .hero-icons {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
     }
 
-    .impact-stage {
+    .px-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--ic);
+      height: var(--ic);
+      margin-left: calc(var(--ic) * -0.5);
+      margin-top: calc(var(--ic) * -0.5);
+      opacity: 0;
+      transform: scale(0);
+      will-change: transform, opacity, filter;
+    }
+    .px-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    /* Subtle credential subline under hero title (fades in softly once title forms) */
+    #hero-meta {
+      position: absolute;
+      top: calc(40% + var(--hfs) * 0.72);
+      left: 0;
+      right: 0;
+      padding: 0 20px;
+      text-align: center;
+      font-size: clamp(12.5px, calc(15.5 * var(--n)), 17px);
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      color: var(--sub);
+      opacity: 0;
+      transform: translateY(10px);
+      will-change: transform, opacity;
+    }
+    #hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    #plane {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
+      margin-left: calc(-31 * var(--u));
+      margin-top: calc(-31 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    #plane-sprite {
+      width: 100%;
+      aspect-ratio: 0.297 / 0.203;
+      background-repeat: no-repeat;
+    }
+
+    /* PINNED STAGE */
+    .story-stage {
       position: sticky;
       top: 0;
       width: 100%;
       height: 100vh;
       height: 100svh;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
+      background: var(--bg);
     }
 
-    .impact-header {
-      position: relative;
+    /* PROCESS BLOCK (z 4) */
+    #process {
+      position: absolute;
       z-index: 4;
-      padding: clamp(86px, 11vh, 116px) clamp(20px, 4vw, 48px) 0;
+      top: 20%;
+      left: 0;
+      right: 0;
+      padding: 0 16px;
       text-align: center;
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
-    .impact-header .section-lead {
-      margin-left: auto;
-      margin-right: auto;
-      font-size: clamp(14.5px, 1.1vw, 16.5px);
+    body.is-mobile #process {
+      top: 17%;
+    }
+    #process.is-visible {
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    .wheel-viewport {
+    .process-h2 {
+      margin: 0;
+      font-size: var(--pfs);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .process-line {
+      display: block;
+    }
+    .pw {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(6px);
+      will-change: transform, opacity, filter;
+    }
+    .pw.is-muted {
+      color: var(--muted);
+    }
+    .pw-chip {
+      width: 1.05em;
+      height: 0.92em;
+      border-radius: 0.16em;
+      vertical-align: -0.12em;
+      margin: 0 0.14em;
+      box-shadow: 0 0.06em 0.18em rgba(31, 36, 48, 0.18);
+      background-size: 200% 200%;
+      background-position: 100% 0%;
+      background-repeat: no-repeat;
+    }
+
+    .process-sub {
+      margin: calc(var(--pfs) * 0.42) auto 0;
+      max-width: 560px;
+      font-size: calc(var(--pfs) * 0.27);
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--sub);
+      opacity: 0;
+      transform: translateY(8px);
+      will-change: transform, opacity;
+    }
+
+    .process-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--pfs) * 0.16);
+      height: calc(var(--pfs) * 0.64);
+      padding: 0 calc(var(--pfs) * 0.28) 0 calc(var(--pfs) * 0.32);
+      margin-top: calc(var(--pfs) * 0.38);
+      border-radius: calc(var(--pfs) * 0.2);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: calc(var(--pfs) * 0.25);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: background 0.25s ease;
+      will-change: transform, opacity;
+    }
+    .process-btn:hover { background: var(--cta-hover); }
+    .process-btn svg {
+      width: calc(var(--pfs) * 0.28);
+      height: calc(var(--pfs) * 0.28);
+      display: block;
+    }
+
+    /* CARDS LAYER (z 2) — 12 Painterly Coastal Cards × Aria Shi Milestones */
+    #cards {
       position: absolute;
       inset: 0;
-      z-index: 3;
+      z-index: 2;
       pointer-events: none;
+      --cw: 218;
     }
-
-    .wheel-card {
+    .card {
       position: absolute;
       left: 0;
       top: 0;
-      width: var(--card-w, 300px);
-      height: var(--card-h, 336px);
-      margin-left: calc(var(--card-w, 300px) * -0.5);
-      margin-top: calc(var(--card-h, 336px) * -0.5);
-      border-radius: 26px;
-      padding: 24px 24px 22px;
-      color: var(--ink);
-      text-align: left;
+      width: calc(var(--cw) * 1px);
+      height: calc(var(--cw) * 1.32px);
+      margin-left: calc(var(--cw) * -0.5px);
+      margin-top: calc(var(--cw) * -0.66px);
+      border-radius: calc(var(--cw) * 0.075px);
+      box-shadow:
+        0 calc(var(--cw) * 0.03px) calc(var(--cw) * 0.09px) rgba(31, 36, 48, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      pointer-events: auto;
+      text-align: left;
+      padding: calc(var(--cw) * 0.068px);
+      color: #FFFFFF;
       will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+      transition: box-shadow 0.25s ease;
     }
-    .wheel-card.is-focus {
-      background: linear-gradient(155deg, rgba(255, 255, 255, .96) 0%, rgba(255, 250, 246, .90) 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 1),
-        0 30px 72px rgba(23, 26, 38, .15),
-        0 12px 34px color-mix(in srgb, var(--card-accent, #FF5733) 24%, transparent);
-    }
-    .wheel-card.is-focus .wc-metric {
-      animation: metric-pop .52s cubic-bezier(.34, 1.56, .64, 1) both;
-    }
-
-    .wc-tint {
+    .card::after {
+      content: '';
       position: absolute;
       inset: 0;
-      opacity: .56;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 20, 27, 0.18) 0%,
+        rgba(18, 20, 27, 0.06) 36%,
+        rgba(18, 20, 27, 0.42) 64%,
+        rgba(18, 20, 27, 0.84) 100%
+      );
       pointer-events: none;
       z-index: 0;
     }
-    .wc-fg {
+    .card:hover {
+      box-shadow:
+        0 calc(var(--cw) * 0.05px) calc(var(--cw) * 0.14px) rgba(31, 36, 48, 0.28),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.72);
+    }
+
+    .card-top,
+    .card-btm {
       position: relative;
       z-index: 1;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
-
-    .wc-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .wc-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
+    .card-tag {
+      display: inline-block;
+      padding: calc(var(--cw) * 0.018px) calc(var(--cw) * 0.042px);
       border-radius: 999px;
-      background: var(--pill-sky);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: #005BB5;
-    }
-    .wc-tag.is-coral  { background: var(--pill-coral);  color: #C83717; }
-    .wc-tag.is-sky    { background: var(--pill-sky);    color: #005BB5; }
-    .wc-tag.is-mango  { background: var(--pill-mango);  color: #A85B00; }
-    .wc-tag.is-berry  { background: var(--pill-berry);  color: #B81562; }
-    .wc-tag.is-mint   { background: var(--pill-mint);   color: #007A55; }
-    .wc-tag.is-violet { background: var(--pill-violet); color: #5428CC; }
-    .wc-tag.is-cyan   { background: var(--pill-cyan);   color: #006699; }
-    .wc-tag.is-rose   { background: var(--pill-rose);   color: #C01B40; }
-
-    .wc-mid { margin: auto 0; padding: 8px 0; }
-    .wc-metric {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: clamp(54px, 5.4vw, 78px);
-      font-weight: 400;
-      line-height: 1.02;
-      color: var(--card-accent, var(--ink));
-      letter-spacing: -.02em;
-    }
-    .wc-title {
-      display: block;
-      margin-top: 8px;
-      font-size: 17px;
-      font-weight: 600;
+      background: rgba(241, 236, 234, 0.88);
       color: var(--ink);
+      font-size: max(8px, calc(var(--cw) * 0.046px));
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .card-metric {
+      display: block;
+      font-size: calc(var(--cw) * 0.215px);
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      color: #FFFFFF;
+      text-shadow: 0 2px 12px rgba(18, 20, 27, 0.38);
+    }
+    .card-title {
+      display: block;
+      margin-top: calc(var(--cw) * 0.024px);
+      font-size: max(9.5px, calc(var(--cw) * 0.066px));
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: rgba(255, 255, 255, 0.96);
+    }
+    .card-sub {
+      display: block;
+      margin-top: calc(var(--cw) * 0.016px);
+      font-size: max(8.5px, calc(var(--cw) * 0.050px));
+      font-weight: 400;
       line-height: 1.3;
+      color: rgba(241, 236, 234, 0.84);
     }
-    .wc-desc {
-      margin: 10px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--ink-2);
-    }
-    .wc-desc strong { color: var(--ink); font-weight: 600; }
+    body.is-mobile .card-sub { display: none; }
 
-    .wheel-hud {
+    /* SKY PANEL (z 6) */
+    #sky-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      visibility: hidden;
+      pointer-events: none;
+      clip-path: inset(28% 41.5% 52% 41.5% round 14px);
+      background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 100%);
+      will-change: clip-path;
+    }
+    #sky-panel.is-open {
+      visibility: visible;
+    }
+
+    #sky-plate {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.18);
+      will-change: transform;
+    }
+
+    #sky-video {
+      position: absolute;
+      left: -4%;
+      top: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      transform: scale(1.18);
+      will-change: transform, opacity;
+    }
+    #sky-video.is-playing {
+      opacity: 0.78;
+    }
+
+    #camera-wrap {
       position: absolute;
       left: 50%;
-      bottom: 26px;
-      transform: translateX(-50%);
-      z-index: 5;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      color: var(--ink);
+      top: 51%;
+      width: var(--camw);
+      aspect-ratio: 1.094;
+      margin-left: calc(var(--camw) * -0.5);
+      margin-top: calc(var(--camw) * -0.457);
+      transform: scale(0.5);
+      transform-origin: 54% 31%;
+      will-change: transform;
     }
-    .wheel-dots { display: inline-flex; gap: 6px; }
-    .wheel-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(23, 26, 38, .18);
-      transition: background .25s ease, transform .28s cubic-bezier(.34, 1.56, .64, 1);
-    }
-    .wheel-dot.is-active { background: var(--dot-accent, var(--coral)); transform: scale(1.48); }
-
-    /* =========================================================================
-       ACT 03 · RESEARCH, OPEN SOURCE & PAPERS
-       ========================================================================= */
-    #research {
-      position: relative;
-      padding: clamp(92px, 12vh, 140px) 0;
-    }
-
-    .research-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-      gap: clamp(28px, 4vw, 56px);
-      align-items: start;
-    }
-
-    .lab-videos {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .vid-card {
-      width: 100%;
-      border-radius: 24px;
-      padding: 0;
-      text-align: left;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-    }
-    .vid-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #171b24;
-    }
-    .vid-frame video {
+    #camera-sprite {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 calc(var(--camw) * 0.12) calc(var(--camw) * 0.08) rgba(60, 52, 70, 0.22));
+      will-change: transform;
     }
-    .vid-card:hover .vid-frame video { transform: scale(1.06); }
-    .vid-body {
-      padding: 18px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .vid-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .vid-tag {
-      display: inline-flex;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--pill-sky);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: #005BB5;
-    }
-    .vid-title {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -.015em;
+
+    .sky-words {
+      position: absolute;
+      font-size: var(--sfs);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
       color: var(--ink);
+      z-index: 2;
     }
-    .vid-desc {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.54;
-      color: var(--ink-2);
+    .sky-words-tl {
+      left: calc(40 * var(--n));
+      top: calc(104 * var(--n));
     }
-
-    /* Right Column: SCU Ph.D. + 3 Full Published Papers */
-    .papers-col {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .sky-words-br {
+      right: calc(40 * var(--n));
+      bottom: calc(46 * var(--n));
+      text-align: right;
     }
-
-    .phd-banner {
-      border-radius: 24px;
-      padding: 22px 26px;
+    body.is-mobile .sky-words-tl {
+      left: 16px;
+      top: 84px;
     }
-    .phd-title {
-      margin: 6px 0 8px;
-      font-size: 21px;
-      font-weight: 600;
-      letter-spacing: -.015em;
-      color: var(--ink);
-    }
-    .phd-desc {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.58;
-      color: var(--ink-2);
-    }
-    .phd-desc strong { color: var(--ink); font-weight: 600; }
-
-    .paper-card {
-      width: 100%;
-      border-radius: 24px;
-      padding: 22px 26px;
-      text-align: left;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .paper-card:hover { transform: translateY(-3px); }
-    .paper-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .venue-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--pill-violet);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #5428CC;
-    }
-    .venue-pill.is-ice   { background: var(--pill-sky);   color: #005BB5; }
-    .venue-pill.is-peach { background: var(--pill-coral); color: #C83717; }
-    .venue-pill.is-mint  { background: var(--pill-mint);  color: #007A55; }
-    .venue-pill.is-berry { background: var(--pill-berry); color: #B81562; }
-
-    .paper-title {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(24px, 2.1vw, 30px);
-      font-weight: 400;
-      line-height: 1.18;
-      color: var(--ink);
-    }
-    .paper-desc {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.56;
-      color: var(--ink-2);
+    body.is-mobile .sky-words-br {
+      right: 16px;
+      bottom: 28px;
     }
 
-    .fluid-hint {
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      color: var(--berry);
+    .sw {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.3em);
+      filter: blur(6px);
+      will-change: transform, opacity, filter;
+    }
+    .sw.is-grey {
+      color: var(--sky-grey);
+    }
+
+    /* BLACKOUT LAYER (z 8) */
+    #blackout {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      background: var(--dark);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
     }
 
     /* =========================================================================
-       ACT 04 · PRIOR CAREER, COMPETENCIES & CONTACT
+       3. MANIFESTO SECTION (950vh)
        ========================================================================= */
-    #career {
+    #manifesto {
       position: relative;
-      padding: clamp(72px, 10vh, 118px) 0 110px;
-      border-top: 1px solid var(--line);
+      height: 950vh;
+      background: var(--dark);
+      color: #FFFFFF;
     }
 
-    .career-grid {
-      margin-top: 42px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+    .manifesto-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--dark);
     }
 
-    .career-card {
-      border-radius: 24px;
-      padding: 26px 26px 24px;
-      text-align: left;
-      color: var(--ink);
+    #m-track {
+      position: absolute;
+      left: 0;
+      top: 50%;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      flex-direction: row;
+      align-items: center;
+      gap: calc(var(--mfs) * 0.32);
+      white-space: nowrap;
+      font-size: var(--mfs);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #FFFFFF;
+      transform: translate3d(6vw, -50%, 0);
+      will-change: transform;
     }
-    .career-card:hover { transform: translateY(-4px); }
-    .career-role {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--harbour);
+
+    .m-item {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
     }
-    .career-company {
-      margin: 6px 0 0;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -.02em;
-      color: var(--ink);
-    }
-    .career-stats {
-      display: flex;
+
+    .m-word {
+      display: inline-flex;
       align-items: baseline;
-      gap: 22px;
-      flex-wrap: wrap;
     }
-    .cs-val {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: clamp(38px, 3.6vw, 52px);
-      line-height: 1.04;
-      color: var(--ink);
+    .m-word.is-grey {
+      color: var(--manifesto-grey);
     }
-    .cs-lbl {
-      display: block;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .career-desc {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.56;
-      color: var(--ink-2);
-    }
-    .career-desc strong { color: var(--ink); font-weight: 600; }
 
-    /* 12 Core Competencies */
-    .skills-band {
-      margin-top: 34px;
-      border-radius: 24px;
-      padding: 24px 28px;
-      display: flex;
+    .m-ch {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.55em) rotate(14deg);
+      transform-origin: bottom left;
+      will-change: transform, opacity;
+    }
+    .m-word.is-shown .m-ch {
+      animation: mCharDrop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--cd, 0ms) forwards;
+    }
+    @keyframes mCharDrop {
+      from {
+        opacity: 0;
+        transform: translateY(0.55em) rotate(14deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    /* Intro two-row block */
+    .m-intro {
+      position: relative;
+      font-size: 0.72em;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.26em;
+      margin-right: 0.35em;
+      padding: 0.25em 0;
+    }
+    .m-intro-row {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3em;
+    }
+
+    /* Stickers & 3D trinkets */
+    .m-pop {
+      opacity: 0;
+      transform: scale(0) rotate(-14deg);
+      will-change: transform, opacity;
+    }
+    .m-pop.is-shown {
+      animation: mPopIn 0.5s cubic-bezier(0.34, 1.48, 0.64, 1) 120ms forwards;
+    }
+    @keyframes mPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-14deg);
+      }
+      72% {
+        opacity: 1;
+        transform: scale(1.06) rotate(calc(var(--rot, 0deg) * 1.06));
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .m-label-sm {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      justify-content: center;
+      font-size: calc(var(--mfs) * 0.24);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      padding: 0.3em 0.6em;
+      border-radius: 0.16em;
+      color: var(--ink);
+      box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
-    .skills-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      flex-shrink: 0;
+    .m-label-sm.is-abs {
+      position: absolute;
+      z-index: 3;
     }
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+
+    .m-label-big {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(var(--mfs) * 0.42);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      padding: 0.28em 0.62em 0.3em;
+      border-radius: 0.16em;
+      color: var(--ink);
+      box-shadow: 0 0.14em 0.34em rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
     }
-    .skills-list span {
-      padding: 7px 14px;
+    .m-dot {
+      position: absolute;
+      top: 0.22em;
+      right: 0.24em;
+      width: 0.2em;
+      height: 0.2em;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .m-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.16em;
+      margin: 0 0.08em;
+    }
+
+    .m-obj {
+      display: inline-block;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0.12em 0.24em rgba(0, 0, 0, 0.4));
+    }
+
+    .m-sparkle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.34em;
+      height: 0.34em;
+    }
+    .m-sparkle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* End-of-manifesto clickable contact pills */
+    .m-cta-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24em;
+      margin-left: 0.4em;
+    }
+    .m-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32em;
+      font-size: calc(var(--mfs) * 0.25);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      padding: 0.65em 1.05em;
       border-radius: 999px;
-      border: 1px solid rgba(23, 26, 38, .08);
-      background: rgba(255, 255, 255, .86);
-      font-size: 13.5px;
-      font-weight: 600;
+      background: #FFFFFF;
       color: var(--ink);
-      transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), box-shadow .22s ease;
+      transition: background 0.22s ease, transform 0.22s ease;
     }
-    .skills-list span:nth-child(6n+1) { background: var(--pill-coral);  color: #B93012; border-color: rgba(255, 87, 51, .22); }
-    .skills-list span:nth-child(6n+2) { background: var(--pill-sky);    color: #0058B0; border-color: rgba(0, 132, 255, .22); }
-    .skills-list span:nth-child(6n+3) { background: var(--pill-mint);   color: #007450; border-color: rgba(0, 168, 118, .22); }
-    .skills-list span:nth-child(6n+4) { background: var(--pill-mango);  color: #9E5400; border-color: rgba(232, 130, 0, .24); }
-    .skills-list span:nth-child(6n+5) { background: var(--pill-violet); color: #5226CC; border-color: rgba(123, 75, 255, .22); }
-    .skills-list span:nth-child(6n+6) { background: var(--pill-berry);  color: #B41460; border-color: rgba(240, 46, 138, .22); }
-    .skills-list span:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 18px rgba(23, 26, 38, .10); }
+    .m-cta-pill:hover {
+      background: var(--sky2);
+      transform: translateY(-2px);
+    }
+    .m-cta-pill.is-ghost {
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .m-cta-pill.is-ghost:hover {
+      background: rgba(255, 255, 255, 0.20);
+    }
 
-    /* Warm Editorial Footer */
-    .contact-footer {
-      margin-top: 72px;
-      padding-top: 52px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .footer-invite {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(44px, 5.2vw, 76px);
-      font-weight: 400;
-      line-height: 1.06;
-      color: var(--ink);
-    }
-    .footer-invite em { font-style: italic; color: var(--berry); padding-right: .08em; }
-    .footer-meta {
-      margin: 10px 0 0;
-      font-size: 15px;
-      color: var(--muted);
-    }
-    .footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+    .m-spacer {
+      flex: 0 0 24vw;
+      width: 24vw;
+      height: 1px;
     }
 
     /* =========================================================================
-       CREAMY LIGHT FULL RESUME & PAPERS DRAWER
+       4. FULL RESUME & PAPERS SLIDE-OVER DRAWER (Tidewell Warm Paper Surface)
        ========================================================================= */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(31, 36, 48, .36);
+      background: rgba(18, 20, 27, 0.42);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity .32s ease, visibility .32s ease;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
-    .drawer-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .dossier-drawer {
       position: fixed;
@@ -1065,25 +864,26 @@
       width: min(740px, 96vw);
       display: flex;
       flex-direction: column;
-      background: rgba(251, 246, 241, .97);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      border-left: 1px solid rgba(23, 26, 38, .10);
+      background: #F6F2F0;
+      border-left: 1px solid rgba(31, 36, 48, 0.12);
       color: var(--ink);
-      box-shadow: -20px 0 64px rgba(31, 36, 48, .16);
+      box-shadow: -20px 0 64px rgba(18, 20, 27, 0.22);
       transform: translateX(100%);
       visibility: hidden;
-      transition: transform .42s cubic-bezier(.16, 1, .3, 1), visibility .42s ease;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.42s ease;
     }
-    .dossier-drawer.is-open { transform: translateX(0); visibility: visible; }
+    .dossier-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
 
     .drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 20px 24px 16px;
-      border-bottom: 1px solid var(--line);
+      padding: 18px 24px 16px;
+      border-bottom: 1px solid rgba(31, 36, 48, 0.10);
     }
     .drawer-tabs {
       display: flex;
@@ -1091,359 +891,409 @@
       gap: 4px;
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(31, 36, 48, .04);
+      border: 1px solid rgba(31, 36, 48, 0.10);
+      background: rgba(31, 36, 48, 0.04);
       overflow-x: auto;
       scrollbar-width: none;
     }
     .drawer-tabs::-webkit-scrollbar { display: none; }
     .drawer-tab {
-      border: 0;
-      background: transparent;
-      color: var(--ink-2);
+      color: var(--sub);
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: background .2s ease, color .2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .drawer-tab:hover { color: var(--ink); }
-    .drawer-tab.is-active { background: linear-gradient(135deg, var(--coral), var(--berry)); color: #fff; font-weight: 600; }
+    .drawer-tab.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
 
     .drawer-close {
       height: 36px;
       padding: 0 16px;
       border-radius: 999px;
-      border: 1px solid rgba(31, 36, 48, .2);
-      background: #fff;
+      border: 1px solid rgba(31, 36, 48, 0.20);
+      background: #FFFFFF;
       color: var(--ink);
       font-size: 13.5px;
       font-weight: 500;
       flex-shrink: 0;
-      transition: background .2s ease, color .2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .drawer-close:hover { background: var(--ink); color: var(--bg); }
+    .drawer-close:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
 
-    .drawer-body { flex: 1; overflow-y: auto; padding: 26px 28px 42px; }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 26px 28px 40px;
+    }
     .drawer-panel { display: none; }
-    .drawer-panel.is-active { display: block; animation: pfade .3s ease both; }
-    @keyframes pfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .drawer-panel.is-active { display: block; animation: pfade 0.28s ease both; }
+    @keyframes pfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .d-eyebrow { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--harbour); margin: 0 0 8px; }
-    .d-title { font-family: var(--font-serif); font-size: clamp(40px, 5vw, 58px); font-weight: 400; line-height: 1.04; margin: 0 0 14px; color: var(--ink); }
-    .d-lead { font-size: 15.5px; line-height: 1.62; color: var(--ink-2); margin: 0 0 22px; }
-    .d-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 24px; }
-    .d-metric { padding: 15px 16px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
-    .d-metric-v { font-family: var(--font-serif); font-size: 36px; line-height: 1.05; margin-bottom: 5px; color: var(--coral); }
-    .d-metric:nth-child(2) .d-metric-v { color: var(--sky); }
-    .d-metric:nth-child(3) .d-metric-v { color: var(--violet); }
-    .d-metric-l { font-size: 13px; line-height: 1.38; color: var(--ink-2); }
-    .d-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
-    .d-list strong { color: var(--ink); }
-    .d-pub-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-    .d-pub { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: #fff; }
-    .d-pub-t { margin: 8px 0 6px; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
-    .d-pub-d { margin: 0; font-size: 14px; line-height: 1.54; color: var(--ink-2); }
+    .d-eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .d-title {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4.2vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .d-lead {
+      margin: 0 0 22px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.62;
+      color: var(--sub);
+    }
+    .d-lead strong { color: var(--ink); font-weight: 600; }
+
+    .d-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 22px;
+    }
+    .d-metric {
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 36, 48, 0.10);
+      background: #FFFFFF;
+    }
+    .d-metric-v {
+      font-size: 32px;
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .d-metric-l {
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--sub);
+    }
+
+    .d-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--sub);
+    }
+    .d-list strong { color: var(--ink); font-weight: 600; }
+
+    .d-pub-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .d-pub {
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 36, 48, 0.10);
+      background: #FFFFFF;
+    }
+    .d-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ice);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .d-pill.is-peach { background: var(--sky2); }
+    .d-pill.is-lav { background: var(--lavender); }
+    .d-pub-t {
+      margin: 8px 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .d-pub-d {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.54;
+      color: var(--sub);
+    }
+
+    .d-skills {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(31, 36, 48, 0.10);
+    }
+    .d-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .d-skills-list span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(31, 36, 48, 0.11);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .drawer-foot {
+      padding: 14px 24px;
+      border-top: 1px solid rgba(31, 36, 48, 0.10);
+      background: #F1ECEA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .drawer-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .d-act {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(31, 36, 48, 0.16);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .d-act:hover { background: var(--ink); color: var(--bg); }
+    .d-act.is-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .d-act.is-primary:hover { background: var(--cta-hover); }
+
+    @media (max-width: 640px) {
+      .d-metrics { grid-template-columns: 1fr; }
+    }
 
     /* =========================================================================
-       RESPONSIVE & REDUCED MOTION
+       5. REDUCED MOTION
        ========================================================================= */
-    @media (max-width: 980px) {
-      .research-grid { grid-template-columns: 1fr; }
-      .career-grid { grid-template-columns: 1fr; }
-      .nav-links, .nav-v1 { display: none; }
-    }
-
-    @media (max-width: 680px) {
-      .hero-metrics { grid-template-columns: 1fr; gap: 14px; }
-      .hero-metric { padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid var(--line); }
-      .hero-metric:first-child { padding-top: 0; border-top: 0; }
-      .d-metrics { grid-template-columns: 1fr; }
-      .hero-scroll-cue { display: none; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      #impact { height: auto !important; padding: 72px 0; }
-      .impact-stage { position: relative !important; height: auto !important; overflow: visible; }
-      .wheel-viewport { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding: 32px 24px; pointer-events: auto; }
-      .wheel-card { position: relative; left: auto; top: auto; margin: 0; width: 100%; height: auto; transform: none !important; opacity: 1 !important; }
-      .wheel-hud { display: none; }
-      .reveal, .k-ch, .hero-metric { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
-      .living-bounce { animation: none !important; }
+      #story,
+      #manifesto {
+        height: auto !important;
+      }
+      #hero {
+        position: relative;
+        height: 82vh;
+      }
+      #hero-meta {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .story-stage {
+        position: relative !important;
+        height: auto !important;
+        min-height: 100vh;
+        overflow: visible;
+        padding-bottom: 64px;
+      }
+      #process {
+        position: relative;
+        top: auto;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto;
+        padding: 48px 16px 32px;
+      }
+      .pw, .process-sub, .process-btn, .sw {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      #cards {
+        position: relative;
+        height: 460px;
+      }
+      #sky-panel {
+        position: relative;
+        height: 78vh;
+        visibility: visible !important;
+        clip-path: none !important;
+      }
+      #sky-plate { transform: none !important; }
+      #camera-wrap { transform: scale(1) !important; }
+      #blackout { display: none; }
+      .manifesto-stage {
+        position: relative !important;
+        height: auto !important;
+        padding: 96px 24px;
+      }
+      #m-track {
+        position: relative;
+        top: auto;
+        transform: none !important;
+        flex-wrap: wrap;
+        white-space: normal;
+        row-gap: 0.45em;
+      }
+      .m-ch, .m-pop {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: rotate(var(--rot, 0deg)) !important;
+      }
+      .m-word .m-ch { transform: none !important; }
+      .m-spacer { display: none; }
     }
   </style>
 </head>
-<body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-wash" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+<body id="top">
+  <!-- 1. FIXED NAV -->
+  <nav class="nav" aria-label="Primary">
+    <a class="nav-logo" id="nav-logo" href="#top" data-jump="home" aria-label="Aria Shi home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="12.5" r="8.5" fill="currentColor"/>
+        <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="currentColor"/>
+        <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-brand-txt">Aria Shi</span>
+    </a>
 
-  <!-- SINGLE UNIFIED PEARL LIQUID GLASS NAVBAR -->
-  <header class="nav-shell">
-    <nav class="nav-bar liquid-glass" aria-label="Primary navigation">
-      <a class="brand" href="#overview">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <circle cx="24" cy="12.5" r="8" fill="#FF5733"/>
-          <path d="M6 27c6-5 13-5 18 0s12 5 18 0v6c-6 5-13 5-18 0S12 28 6 33z" fill="#0084FF"/>
-          <path d="M10 39c5-3.6 10-3.6 14 0s9 3.6 14 0" stroke="#7B4BFF" stroke-width="4.2" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-name">Aria Shi</span>
-      </a>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link is-current" href="#top" data-jump="home">Overview</a>
+      <a class="nav-link" href="#story" data-jump="process">AdaL GTM</a>
+      <a class="nav-link" href="#story" data-jump="wheel">12 Milestones</a>
+      <a class="nav-link" href="#story" data-jump="product">AI &amp; Papers</a>
+      <a class="nav-link" href="#manifesto" data-jump="manifesto">Manifesto</a>
+      <a class="nav-link" href="./index.html">Portal v1 ↗</a>
+    </div>
 
-      <div class="nav-links" id="nav-links">
-        <a href="#overview" data-sec="overview" class="is-active">Overview</a>
-        <a href="#impact" data-sec="impact">GTM Impact</a>
-        <a href="#research" data-sec="research">Research &amp; Papers</a>
-        <a href="#career" data-sec="career">Career</a>
+    <button class="nav-cta" id="nav-cta" type="button" data-open-drawer="adal">
+      <span>Full Resume</span>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- 2. STORY SECTION (1600vh) -->
+  <section id="story">
+    <!-- HERO (scrolls away 1:1 with the page) -->
+    <header id="hero">
+      <div class="hero-headline-holder" id="hero-headline" role="heading" aria-level="1" aria-label="Aria Shi in AI">
+        <div class="hero-word-row" id="hero-word-row" aria-hidden="true"></div>
+        <div class="hero-icons" id="hero-icons" aria-hidden="true"></div>
+      </div>
+      <p id="hero-meta">
+        <strong>AI-Native GTM &amp; Growth Lead</strong> · CS Ph.D. (Santa Clara University) · <strong>AdaL 9× ARR</strong> · Meta · EZDealer · JD.COM AI Lab
+      </p>
+      <div id="plane" aria-hidden="true">
+        <div id="plane-sprite"></div>
+      </div>
+    </header>
+
+    <!-- PINNED STAGE -->
+    <div class="story-stage">
+      <!-- PROCESS BLOCK (z 4) -->
+      <div id="process">
+        <h2 class="process-h2">
+          <span class="process-line">
+            <span class="pw is-muted">From</span>
+            <span class="pw">research</span>
+            <span class="pw pw-chip" id="process-chip" aria-hidden="true"></span>
+            <span class="pw is-muted">to</span>
+            <span class="pw">9× ARR</span>
+          </span>
+          <span class="process-line">
+            <span class="pw">scaling</span>
+            <span class="pw is-muted">AI</span>
+            <span class="pw">products</span>
+            <span class="pw">0→1</span>
+          </span>
+        </h2>
+        <p class="process-sub" id="process-sub">Head of Growth at AdaL &amp; CS Ph.D. bridging ICP positioning, PLG flywheels, 3 LLM papers &amp; multi-agent GTM. Click any card for full detail.</p>
+        <button class="process-btn" id="process-btn" type="button" data-open-drawer="adal">
+          <span>View Full Resume &amp; Papers</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </div>
 
-      <div class="nav-right">
-        <a class="nav-v1" href="./index.html">Portal v1 ↗</a>
-        <button class="nav-cta" id="open-resume-btn" type="button">Full Resume</button>
-      </div>
-    </nav>
-  </header>
+      <!-- 12 PAINTERLY COASTAL ART CARDS × ARIA SHI MILESTONES (z 2) -->
+      <div id="cards"></div>
 
-  <main>
-    <!-- =======================================================================
-         ACT 01 · OVERVIEW — CREAMY PAPER + BOUNCY KINETIC HEADLINE
-         ======================================================================= -->
-    <section id="overview">
-      <div class="wrap">
-        <div class="hero-inner">
-          <span class="eyebrow">San Francisco Bay Area · AI-Native GTM &amp; Growth Lead</span>
-          <h1 class="hero-h1" data-kinetic="immediate">Aria <em>Shi</em></h1>
-          <p class="hero-sub">Scaling AI &amp; B2B SaaS from 0→1 — where frontier <em class="living-bounce" style="--hd:1.2s">research</em> meets repeatable <em class="living-bounce" style="--hd:2.6s">GTM</em>.</p>
-          <p class="hero-bio">
-            Growth leader and <strong>Santa Clara University CS Ph.D.</strong> bridging <strong>ICP positioning</strong>, <strong>PLG &amp; community flywheels</strong>, <strong>experimentation</strong>, and <strong>multi-agent AI automation</strong> — from early-stage AI agents at <strong>AdaL</strong> to global scale at <strong>Meta</strong> and <strong>JD.COM AI Lab</strong>.
-          </p>
-
-          <div class="hero-metrics">
-            <div class="hero-metric" style="--md:.48s">
-              <span class="hm-val">9× ARR</span>
-              <span class="hm-lbl">AdaL Head of Growth · 40× signups</span>
-            </div>
-            <div class="hero-metric" style="--md:.62s">
-              <span class="hm-val">200K+</span>
-              <span class="hm-lbl">Global AI builders · 60+ events</span>
-            </div>
-            <div class="hero-metric" style="--md:.76s">
-              <span class="hm-val">Ph.D. CS</span>
-              <span class="hm-lbl">3 LLM papers · AdalFlow 4.2K★</span>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn-primary" href="#impact">Explore GTM Impact ↓</a>
-            <a class="btn-glass liquid-glass" href="#research">Research &amp; Papers (3)</a>
-            <a class="btn-glass liquid-glass" href="mailto:zhansz6869@gmail.com">Email</a>
-            <a class="btn-glass liquid-glass" href="https://www.linkedin.com/in/aria-ailearning/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          </div>
+      <!-- DAWN-SKY PANEL & INSTANT CAMERA (z 6) -->
+      <div id="sky-panel">
+        <div id="sky-plate"></div>
+        <video id="sky-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <div id="camera-wrap" aria-hidden="true">
+          <div id="camera-sprite"></div>
+        </div>
+        <div class="sky-words sky-words-tl" id="sky-words-tl">
+          <span class="sw is-grey">Not</span>
+          <span class="sw is-grey">just</span>
+          <span class="sw">theory</span>
+        </div>
+        <div class="sky-words sky-words-br" id="sky-words-br">
+          <span class="sw is-grey">Real</span>
+          <span class="sw">GTM</span>
+          <span class="sw is-grey">that</span>
+          <span class="sw">scales</span>
         </div>
       </div>
-      <span class="hero-scroll-cue">Scroll to spin the cards · Move cursor to stir the ink field</span>
-    </section>
 
-    <!-- =======================================================================
-         ACT 02 · GTM IMPACT — STAGGERED-INERTIA PEARL LIQUID GLASS CARD WHEEL
-         ======================================================================= -->
-    <section id="impact" aria-label="GTM and Growth Impact Highlights">
-      <div class="impact-stage">
-        <div class="impact-header">
-          <span class="eyebrow" style="margin-bottom:10px">02 / GTM &amp; Growth Impact</span>
-          <h2 class="section-h2" data-kinetic="scroll">From <em>0→1 positioning</em> to <em>category scale</em></h2>
-          <p class="section-lead">Eight measurable milestones across AdaL, Meta, EZDealer &amp; JD.COM — scroll to glide through the arc or click any card for full detail.</p>
-        </div>
+      <!-- BLACKOUT LAYER (z 8) -->
+      <div id="blackout" aria-hidden="true"></div>
+    </div>
+  </section>
 
-        <div class="wheel-viewport" id="wheel-viewport"></div>
+  <!-- 3. MANIFESTO SECTION (950vh) -->
+  <section id="manifesto" aria-label="Aria Shi Career Manifesto">
+    <div class="manifesto-stage">
+      <div id="m-track"></div>
+    </div>
+  </section>
 
-        <div class="wheel-hud liquid-glass" aria-hidden="true">
-          <span id="wheel-index">01 / 08</span>
-          <span class="wheel-dots" id="wheel-dots"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         ACT 03 · RESEARCH, OPEN SOURCE & PAPERS
-         ======================================================================= -->
-    <section id="research" aria-label="AI Lab, Open Source and Published Papers">
-      <div class="wrap">
-        <div class="research-grid">
-          <div class="reveal">
-            <span class="eyebrow">03 / AI Lab &amp; Open Source</span>
-            <h2 class="section-h2" data-kinetic="scroll">Frontier <em>LLM systems</em> built in the open.</h2>
-            <p class="section-lead">Combining doctoral research in self-evolving agents with production multi-agent GTM automation and open-source developer tools.</p>
-            <p class="fluid-hint">✦ Interactive fluid-ink particle field active across background</p>
-
-            <div class="lab-videos">
-              <button class="vid-card liquid-glass" type="button" data-open-drawer="autoflow">
-                <div class="vid-frame">
-                  <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                </div>
-                <div class="vid-body">
-                  <div class="vid-head">
-                    <span class="vid-tag">Open Source · 4.2K+ GitHub Stars</span>
-                    <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-                  </div>
-                  <h3 class="vid-title">AdalFlow — Auto-Optimizing LLM Workflows</h3>
-                  <p class="vid-desc">PyTorch-inspired modular developer library for building, evaluating, and auto-optimizing agentic LLM pipelines.</p>
-                </div>
-              </button>
-
-              <button class="vid-card liquid-glass" type="button" data-open-drawer="autoflow">
-                <div class="vid-frame">
-                  <video src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" autoplay muted loop playsinline preload="metadata"></video>
-                </div>
-                <div class="vid-body">
-                  <div class="vid-head">
-                    <span class="vid-tag" style="background:var(--pill-coral);color:#C83717">Auto-GTM · 6× Production Velocity</span>
-                    <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-                  </div>
-                  <h3 class="vid-title">Multi-Agent Auto-GTM Orchestration</h3>
-                  <p class="vid-desc">Automated competitor &amp; ICP intelligence (20+ AI teams), content production, social distribution, and outbound loops.</p>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <div class="papers-col reveal">
-            <div class="phd-banner liquid-glass">
-              <span class="eyebrow" style="margin-bottom:8px">Santa Clara University · Ph.D. CS &amp; Engineering</span>
-              <h3 class="phd-title">LLMs, Self-Evolving AI Agents &amp; Responsible AI</h3>
-              <p class="phd-desc">Doctoral research in prompt/workflow optimization and privacy-preserving NLP — including applied synthetic data collaboration with <strong>eBay</strong> (ACL &amp; CAIS 2026).</p>
-            </div>
-
-            <button class="paper-card liquid-glass" type="button" data-open-drawer="papers">
-              <div class="paper-top">
-                <span class="venue-pill">CAIS 2026 · Optimization</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="paper-title">Scaling Textual Gradients via Sampling-Based Momentum</h3>
-              <p class="paper-desc">Improves stability and sample efficiency of textual gradient optimization for multi-step LLM agent prompts and self-evolving workflows.</p>
-            </button>
-
-            <button class="paper-card liquid-glass" type="button" data-open-drawer="papers">
-              <div class="paper-top">
-                <span class="venue-pill is-ice">PrivateNLP 2026 · Privacy</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="paper-title">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</h3>
-              <p class="paper-desc">Memory-guided policy rewriting architecture that removes identifying stylometric signals while preserving downstream semantic utility.</p>
-            </button>
-
-            <button class="paper-card liquid-glass" type="button" data-open-drawer="papers">
-              <div class="paper-top">
-                <span class="venue-pill is-peach">EdgeSP 2025 · eBay Collab</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="paper-title">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</h3>
-              <p class="paper-desc">Reinforcement-learning fine-tuning of LLMs for enterprise-safe synthetic text rewriting and privacy-preserving dataset evaluation.</p>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         ACT 04 · PRIOR CAREER, COMPETENCIES & CONTACT
-         ======================================================================= -->
-    <section id="career" aria-label="Prior Career and Contact">
-      <div class="wrap">
-        <div class="reveal">
-          <span class="eyebrow">04 / Prior Track Record</span>
-          <h2 class="section-h2" data-kinetic="scroll">Proven across <em>0→1 startups &amp; global scale.</em></h2>
-        </div>
-
-        <div class="career-grid reveal">
-          <button class="career-card liquid-glass" type="button" data-open-drawer="career">
-            <div>
-              <div class="wc-top">
-                <span class="career-role">Product Growth</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="career-company">Meta</h3>
-            </div>
-            <div class="career-stats">
-              <div><span class="cs-val">2M</span><span class="cs-lbl">Users Reached</span></div>
-              <div><span class="cs-val" style="color:var(--sky)">+36%</span><span class="cs-lbl">Marginal Rev</span></div>
-              <div><span class="cs-val" style="color:var(--mint)">+16%</span><span class="cs-lbl">ROI</span></div>
-            </div>
-            <div class="hairline"></div>
-            <p class="career-desc">Designed Director/VP-level A/B experimentation and built <strong>Spark SQL &amp; Python ETL pipelines</strong> over billion-row datasets across 10+ user segments.</p>
-          </button>
-
-          <button class="career-card liquid-glass" type="button" data-open-drawer="career">
-            <div>
-              <div class="wc-top">
-                <span class="career-role" style="color:var(--peach)">Product &amp; GTM Lead</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="career-company">EZDealer</h3>
-            </div>
-            <div class="career-stats">
-              <div><span class="cs-val" style="color:var(--coral)">5×</span><span class="cs-lbl">ARR Growth</span></div>
-              <div><span class="cs-val" style="color:var(--mango)">20+</span><span class="cs-lbl">Dealerships</span></div>
-            </div>
-            <div class="hairline"></div>
-            <p class="career-desc">Owned <strong>zero-to-one B2B product prototyping</strong>, specs, engineering collaboration, and on-site automotive dealership acquisition.</p>
-          </button>
-
-          <button class="career-card liquid-glass" type="button" data-open-drawer="career">
-            <div>
-              <div class="wc-top">
-                <span class="career-role" style="color:var(--lavender)">Product Manager</span>
-                <span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
-              </div>
-              <h3 class="career-company">JD.COM AI Lab</h3>
-            </div>
-            <div class="career-stats">
-              <div><span class="cs-val" style="color:var(--berry)">1M</span><span class="cs-lbl">UGC DAU</span></div>
-              <div><span class="cs-val" style="color:var(--violet)">+43%</span><span class="cs-lbl">Retention</span></div>
-              <div><span class="cs-val" style="color:var(--mint)">¥10M</span><span class="cs-lbl">AI Sales</span></div>
-            </div>
-            <div class="hairline"></div>
-            <p class="career-desc">Scaled UGC recommendations to <strong>100K daily posts</strong> (<strong>+30% CTR</strong>) and shipped real-time Warehouse Detection at <strong>85% accuracy</strong>.</p>
-          </button>
-        </div>
-
-        <div class="skills-band liquid-glass reveal">
-          <span class="skills-label">12 Core Competencies</span>
-          <div class="skills-list">
-            <span>GTM Strategy</span><span>ICP Development</span><span>Product Positioning</span><span>Product Launches</span>
-            <span>B2B Acquisition</span><span>PLG</span><span>Community-Led Growth</span><span>Growth Analytics</span>
-            <span>A/B Testing</span><span>AI Automation</span><span>SQL</span><span>Python</span>
-          </div>
-        </div>
-
-        <footer class="contact-footer reveal">
-          <div>
-            <h2 class="footer-invite" data-kinetic="scroll">Let’s build what <em>scales</em> next.</h2>
-            <p class="footer-meta">Aria Shi · San Francisco Bay Area, CA · zhansz6869@gmail.com</p>
-          </div>
-          <div class="footer-actions">
-            <a class="btn-primary" href="mailto:zhansz6869@gmail.com">Email Aria</a>
-            <button class="btn-glass liquid-glass" id="copy-email-btn" type="button">Copy Email</button>
-            <a class="btn-glass liquid-glass" href="https://www.linkedin.com/in/aria-ailearning/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <button class="btn-glass liquid-glass" type="button" data-open-drawer="adal">Full Resume</button>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <!-- CREAMY LIGHT FULL RESUME & PAPERS DRAWER -->
+  <!-- 4. FULL RESUME & 3 PUBLISHED PAPERS DRAWER -->
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-  <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-label="Aria Shi Full Resume">
+  <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-label="Aria Shi Full Resume and Papers">
     <div class="drawer-top">
       <div class="drawer-tabs" role="tablist">
-        <button class="drawer-tab is-active" type="button" data-tab="adal">AdaL</button>
-        <button class="drawer-tab" type="button" data-tab="events">Content &amp; Events</button>
+        <button class="drawer-tab is-active" type="button" data-tab="adal">AdaL GTM</button>
+        <button class="drawer-tab" type="button" data-tab="events">Community</button>
         <button class="drawer-tab" type="button" data-tab="autoflow">AutoFlow</button>
-        <button class="drawer-tab" type="button" data-tab="papers">Papers</button>
-        <button class="drawer-tab" type="button" data-tab="career">Career</button>
+        <button class="drawer-tab" type="button" data-tab="papers">3 Papers</button>
+        <button class="drawer-tab" type="button" data-tab="career">Meta · EZ · JD</button>
       </div>
       <button class="drawer-close" id="drawer-close" type="button">Close</button>
     </div>
@@ -1451,820 +1301,577 @@
     <div class="drawer-body" id="drawer-body">
       <section class="drawer-panel is-active" data-tab-panel="adal">
         <p class="d-eyebrow">Head of Growth · San Francisco Bay Area</p>
-        <h2 class="d-title">AdaL Growth</h2>
-        <p class="d-lead">Owned end-to-end GTM strategy, ICP positioning, customer acquisition, developer education, and AI-native growth experimentation for an early-stage AI agent platform.</p>
+        <h2 class="d-title">AdaL Growth (0→1)</h2>
+        <p class="d-lead">Owned end-to-end GTM strategy, ICP positioning, PLG onboarding, developer education, and AI-native growth experimentation for an early-stage AI agent platform.</p>
         <div class="d-metrics">
           <div class="d-metric"><div class="d-metric-v">9×</div><div class="d-metric-l">ARR growth via full-funnel GTM &amp; positioning</div></div>
           <div class="d-metric"><div class="d-metric-v">40×</div><div class="d-metric-l">Monthly signup growth via PLG + organic</div></div>
           <div class="d-metric"><div class="d-metric-v">~40%</div><div class="d-metric-l">First-request activation via funnel tuning</div></div>
         </div>
         <ul class="d-list">
-          <li>Drove PMF validation through <strong>50+ customer interviews</strong> and competitive analysis of <strong>20+ AI teams</strong>; led <strong>5+ product launches</strong> (release videos, demos, storytelling).</li>
-          <li>Built a closed-loop flywheel combining online acquisition, global ambassador programs (<strong>~21% of tracked signups</strong>), and <strong>60+ in-person events</strong> reaching <strong>200K builders</strong>.</li>
-          <li>Engineered multi-agent <strong>Auto-GTM workflows</strong> delivering <strong>6× content production efficiency</strong> alongside <strong>~1M organic views</strong> and <strong>1K+ GitHub stars</strong> in two months.</li>
+          <li>Validated PMF through <strong>50+ customer interviews</strong> and competitive intelligence across <strong>20+ AI teams</strong>; led <strong>5+ product launches</strong> (launch films, demos, narratives).</li>
+          <li>Built a closed-loop flywheel combining organic acquisition, global ambassadors (<strong>~21% of tracked signups</strong>), and <strong>60+ in-person events</strong> reaching <strong>200K builders</strong>.</li>
+          <li>Engineered multi-agent <strong>Auto-GTM workflows</strong> delivering <strong>6× content production efficiency</strong> alongside <strong>~1M organic views</strong> and <strong>+1K★ GitHub stars</strong> in 2 months.</li>
         </ul>
+        <div class="d-skills">
+          <p class="d-eyebrow" style="margin-bottom:0">12 Core Competencies</p>
+          <div class="d-skills-list">
+            <span>GTM Strategy</span><span>ICP Development</span><span>Product Positioning</span><span>Product Launches</span>
+            <span>B2B Acquisition</span><span>PLG</span><span>Community-Led Growth</span><span>Growth Analytics</span>
+            <span>A/B Testing</span><span>AI Automation</span><span>SQL</span><span>Python</span>
+          </div>
+        </div>
       </section>
 
       <section class="drawer-panel" data-tab-panel="events">
-        <p class="d-eyebrow">Storytelling, Bootcamps &amp; Global Community</p>
-        <h2 class="d-title">Content &amp; Events</h2>
+        <p class="d-eyebrow">Content, Bootcamps &amp; Global Builder Community</p>
+        <h2 class="d-title">200K Builders &amp; Events</h2>
         <div class="d-metrics">
           <div class="d-metric"><div class="d-metric-v">~1M</div><div class="d-metric-l">Organic views &amp; +1K★ GitHub stars in 2 months</div></div>
           <div class="d-metric"><div class="d-metric-v">30K</div><div class="d-metric-l">Learners across 10+ agentic bootcamps</div></div>
           <div class="d-metric"><div class="d-metric-v">60+</div><div class="d-metric-l">In-person AI summits, panels &amp; workshops</div></div>
         </div>
         <ul class="d-list">
-          <li>Owned curriculum, live technical demonstrations, and hands-on agentic engineering projects across <strong>10+ bootcamp cohorts</strong> connecting audience education to product adoption.</li>
-          <li>Scaled global ambassador chapters and SF Bay Area builder events driving <strong>~21% of tracked signups</strong>.</li>
+          <li>Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 covering curriculum, live technical demos, and production projects connecting education directly to product adoption.</li>
+          <li>Scaled SF Bay Area &amp; global ambassador programs generating <strong>~21% of tracked signups</strong> across <strong>200K global builders</strong>.</li>
+          <li>Produced technical launch storytelling, demo reels, and developer case studies compounding organic awareness into recurring signups.</li>
         </ul>
       </section>
 
       <section class="drawer-panel" data-tab-panel="autoflow">
         <p class="d-eyebrow">Multi-Agent Auto-GTM &amp; Open Source</p>
-        <h2 class="d-title">AutoFlow &amp; AdalFlow</h2>
-        <p class="d-lead">Orchestrated multi-agent AI workflows across market intelligence, content creation, social distribution, email campaigns, and outbound prospecting — achieving <strong>6× efficiency</strong>.</p>
+        <h2 class="d-title">AdalFlow &amp; Auto-GTM</h2>
+        <p class="d-lead">Orchestrated multi-agent AI workflows spanning competitor tracking, ICP enrichment, content creation, social distribution, email campaigns, and outbound — achieving <strong>6× efficiency</strong>.</p>
         <div class="d-metrics">
-          <div class="d-metric"><div class="d-metric-v">6×</div><div class="d-metric-l">Content production &amp; GTM workflow efficiency</div></div>
           <div class="d-metric"><div class="d-metric-v">4.2K+★</div><div class="d-metric-l">AdalFlow open-source GitHub stars</div></div>
+          <div class="d-metric"><div class="d-metric-v">6×</div><div class="d-metric-l">Content &amp; GTM workflow efficiency</div></div>
           <div class="d-metric"><div class="d-metric-v">20+</div><div class="d-metric-l">AI competitor &amp; ICP signal feeds tracked</div></div>
         </div>
         <ul class="d-pub-list">
           <li class="d-pub">
-            <span class="venue-pill is-ice">Open Source · 4.2K+ GitHub Stars</span>
+            <span class="d-pill">Open Source · 4.2K+ GitHub Stars</span>
             <p class="d-pub-t">AdalFlow: A Framework for Building and Auto-Optimizing LLM Workflows</p>
-            <p class="d-pub-d">PyTorch-inspired developer library for building, evaluating, and automatically optimizing LLM agent pipelines.</p>
+            <p class="d-pub-d">PyTorch-inspired modular developer library for building, evaluating, and automatically optimizing LLM agent pipelines.</p>
           </li>
         </ul>
       </section>
 
       <section class="drawer-panel" data-tab-panel="papers">
-        <p class="d-eyebrow">Santa Clara University · Ph.D. CS &amp; Engineering</p>
-        <h2 class="d-title">Selected Papers</h2>
-        <p class="d-lead">Doctoral research spanning Large Language Models, self-evolving AI agents, and responsible AI &amp; evaluation — including applied synthetic data privacy collaboration with <strong>eBay</strong> (ACL &amp; CAIS 2026).</p>
+        <p class="d-eyebrow">Santa Clara University · Ph.D. Computer Science &amp; Engineering</p>
+        <h2 class="d-title">Published Research (3)</h2>
+        <p class="d-lead">Doctoral research in Large Language Models, self-evolving AI agents, and responsible AI &amp; evaluation — including applied synthetic data privacy collaboration with <strong>eBay</strong> (ACL &amp; CAIS 2026).</p>
         <ul class="d-pub-list">
           <li class="d-pub">
-            <span class="venue-pill">CAIS 2026 · Self-Evolving Agents</span>
+            <span class="d-pill is-lav">CAIS 2026 · Self-Evolving Agents</span>
             <p class="d-pub-t">Scaling Textual Gradients via Sampling-Based Momentum</p>
-            <p class="d-pub-d">Improves stability and sample efficiency of textual gradient optimization for LLM agent prompts and multi-step workflows via sampling-based momentum updates.</p>
+            <p class="d-pub-d">Improves stability and sample efficiency of textual gradient optimization for multi-step LLM agent prompts and self-evolving workflows.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill is-ice">PrivateNLP 2026 · Responsible AI &amp; Privacy</span>
+            <span class="d-pill">PrivateNLP 2026 (ACL) · Responsible AI</span>
             <p class="d-pub-t">STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting</p>
-            <p class="d-pub-d">Memory-guided policy rewriting framework protecting author stylometric privacy while preserving semantic utility for downstream NLP &amp; enterprise datasets.</p>
+            <p class="d-pub-d">Memory-guided policy rewriting framework protecting author stylometric privacy while preserving downstream semantic utility.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill is-peach">EdgeSP 2025 · Synthetic Data · eBay Collaboration</span>
+            <span class="d-pill is-peach">EdgeSP 2025 · eBay Collaboration</span>
             <p class="d-pub-t">RL-Finetuned LLMs for Privacy-Preserving Synthetic Rewriting</p>
-            <p class="d-pub-d">Reinforcement-learning fine-tuning for privacy-preserving synthetic text generation developed with applied industry collaboration.</p>
+            <p class="d-pub-d">Reinforcement-learning fine-tuning of LLMs for enterprise-safe synthetic text rewriting and privacy-preserving dataset evaluation.</p>
           </li>
         </ul>
       </section>
 
       <section class="drawer-panel" data-tab-panel="career">
-        <p class="d-eyebrow">Prior Experience</p>
-        <h2 class="d-title">Career Track</h2>
+        <p class="d-eyebrow">Prior Track Record</p>
+        <h2 class="d-title">Meta · EZDealer · JD.COM</h2>
         <ul class="d-pub-list">
           <li class="d-pub">
-            <span class="venue-pill is-ice">Meta · Product Growth</span>
+            <span class="d-pill">Meta · Product Growth</span>
             <p class="d-pub-t">2M Users · +16% ROI · +36% Marginal Revenue</p>
-            <p class="d-pub-d">Led segmented monetization initiatives, Director/VP A/B experimentation, and Spark SQL &amp; Python ETL pipelines over billion-row datasets across 10+ segments.</p>
+            <p class="d-pub-d">Led segmented monetization initiatives, Director/VP A/B experimentation, and Spark SQL &amp; Python ETL pipelines over billion-row datasets across 10+ user segments.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill is-peach">EZDealer · Product &amp; GTM Lead</span>
+            <span class="d-pill is-peach">EZDealer · Product &amp; GTM Lead</span>
             <p class="d-pub-t">0→1 B2B Launch · 20+ Dealerships · 5× ARR</p>
-            <p class="d-pub-d">Led zero-to-one B2B product prototyping, engineering collaboration, and on-site dealership acquisition driving 5× ARR growth.</p>
+            <p class="d-pub-d">Owned zero-to-one B2B product prototyping, engineering collaboration, and on-site automotive dealership acquisition driving 5× ARR growth.</p>
           </li>
           <li class="d-pub">
-            <span class="venue-pill">JD.COM AI Lab · Product Manager</span>
-            <p class="d-pub-t">1M DAU · +30% CTR · +43% Retention · RMB 10M Sales</p>
+            <span class="d-pill is-lav">JD.COM AI Lab · Product Manager</span>
+            <p class="d-pub-t">1M UGC DAU · +30% CTR · +43% Retention · RMB 10M Sales</p>
             <p class="d-pub-d">Scaled UGC content recommendation platform (100K daily posts, TB-scale logs) and shipped a real-time Warehouse Detection Solution at 85% accuracy.</p>
           </li>
         </ul>
       </section>
     </div>
+
+    <div class="drawer-foot">
+      <span>San Francisco Bay Area · zhansz6869@gmail.com</span>
+      <div class="drawer-foot-actions">
+        <a class="d-act is-primary" href="mailto:zhansz6869@gmail.com">Email Aria</a>
+        <button class="d-act" id="copy-email-btn" type="button">Copy Email</button>
+        <a class="d-act" href="https://www.linkedin.com/in/aria-ailearning/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
   </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
   <script>
     (() => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-      const lerp = (a, b, t) => a + (b - a) * t;
-      const eInOut = (t) => { const x = clamp(t, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      // =======================================================================
+      // 1. ASSETS & SPRITE CROPPING HELPERS
+      // =======================================================================
+      const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+      const proxy = (file, w) =>
+        `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CF + file)}&w=${w}&q=85`;
 
-      let W = window.innerWidth, H = window.innerHeight, isMobile = W < 760;
+      const ASSETS = {
+        gridA: proxy('hf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png', 900),
+        gridB: proxy('hf_20261118_061435_8a1828bc-a149-44ea-80fd-c4c33eef7407.png', 900),
+        gridC: proxy('hf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png', 900),
+        gridCChip: proxy('hf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png', 300),
+        skyPlate: proxy('hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png', 2400),
+        skyVideo: CF + 'hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4',
+        camera: proxy('hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png', 1400),
+        planeSheet: proxy('hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png', 1200),
+        stickerSheet: proxy('hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png', 700),
+      };
 
-      // =========================================================================
-      // 1. BOUNCY KINETIC TYPOGRAPHY SPLITTER (Per-Character Spring Drop-In!)
-      // =========================================================================
-      function splitKineticHeadline(el, stepMs = 30) {
-        let charIndex = 0;
-        const nodes = [...el.childNodes];
-        el.innerHTML = '';
-
-        function appendTextWords(text, wrapTag = null) {
-          const tokens = text.split(/(\s+)/);
-          tokens.forEach((tok) => {
-            if (!tok) return;
-            if (/^\s+$/.test(tok)) {
-              el.appendChild(document.createTextNode(' '));
-              return;
-            }
-            const wordWrap = document.createElement(wrapTag || 'span');
-            wordWrap.className = 'k-word' + (wrapTag === 'em' ? ' living-bounce' : '');
-            if (wrapTag === 'em') wordWrap.style.setProperty('--hd', `${(1.8 + charIndex * 0.04).toFixed(2)}s`);
-            for (const ch of [...tok]) {
-              const s = document.createElement('span');
-              s.className = 'k-ch';
-              s.style.setProperty('--kd', `${charIndex * stepMs}ms`);
-              s.textContent = ch;
-              wordWrap.appendChild(s);
-              charIndex++;
-            }
-            el.appendChild(wordWrap);
-          });
-        }
-
-        nodes.forEach((n) => {
-          if (n.nodeType === 3) appendTextWords(n.textContent, null);
-          else if (n.nodeType === 1 && n.tagName === 'EM') appendTextWords(n.textContent, 'em');
-          else el.appendChild(n.cloneNode(true));
-        });
-      }
-
-      const kineticEls = [...document.querySelectorAll('[data-kinetic]')];
-      kineticEls.forEach((el) => {
-        const isHero = el.dataset.kinetic === 'immediate';
-        splitKineticHeadline(el, isHero ? 46 : 24);
-        if (reducedMotion || isHero) {
-          requestAnimationFrame(() => el.classList.add('is-bounced'));
-        }
+      // Warm critical above-the-fold & stage sprites immediately
+      [ASSETS.planeSheet, ASSETS.gridA, ASSETS.gridB, ASSETS.gridC, ASSETS.camera, ASSETS.skyPlate].forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
       });
 
-      // =========================================================================
-      // 2. ACT 02 — 8 PEARL LIQUID GLASS GTM CARDS WITH STAGGERED INERTIA WHEEL
-      // =========================================================================
-      const ARROW_SVG = `<span class="glass-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>`;
+      const CROPS = {
+        plane:   [0.594, 0.613, 0.891, 0.816],
+        conch:   [0.109, 0.121, 0.430, 0.422],
+        pearl:   [0.625, 0.152, 0.863, 0.395],
+        capsule: [0.094, 0.656, 0.418, 0.793],
+        camera:  [0.148, 0.141, 0.879, 0.809],
+      };
 
-      const MILESTONES = [
-        { tag: 'AdaL · GTM',    cls: 'is-coral',  accent: '#FF5733', tint: 'radial-gradient(circle at 86% 14%, rgba(255,112,72,.52), rgba(255,204,102,.20) 48%, transparent 72%)', metric: '9×',      title: 'ARR Growth',        desc: 'Owned end-to-end <strong>0→1 GTM strategy</strong>, ICP positioning, 50+ customer interviews &amp; 5+ launches.', tab: 'adal' },
-        { tag: 'Acquisition',   cls: 'is-sky',    accent: '#0084FF', tint: 'radial-gradient(circle at 86% 14%, rgba(0,158,255,.46), rgba(80,224,255,.20) 48%, transparent 72%)', metric: '40×',     title: 'Monthly Signups',   desc: 'Repeatable PLG + organic funnel achieving <strong>~40% first-request activation</strong>.', tab: 'adal' },
-        { tag: 'Community',     cls: 'is-mango',  accent: '#E88200', tint: 'radial-gradient(circle at 86% 14%, rgba(255,196,46,.58), rgba(255,134,66,.20) 48%, transparent 72%)', metric: '200K',    title: 'Global AI Builders',desc: 'Built a closed-loop flywheel across <strong>60+ in-person events</strong> &amp; <strong>~21% ambassador signups</strong>.', tab: 'events' },
-        { tag: 'Content',       cls: 'is-berry',  accent: '#E82480', tint: 'radial-gradient(circle at 86% 14%, rgba(255,72,158,.46), rgba(255,148,114,.20) 48%, transparent 72%)', metric: '~1M',     title: 'Organic Views',     desc: 'Use-case demos &amp; launch films driving <strong>+1K★ GitHub stars</strong> in two months.', tab: 'events' },
-        { tag: 'Education',     cls: 'is-mint',   accent: '#00A876', tint: 'radial-gradient(circle at 86% 14%, rgba(16,216,158,.46), rgba(92,225,230,.20) 48%, transparent 72%)', metric: '30K',     title: 'Bootcamp Learners', desc: 'Built <strong>10+ agentic engineering bootcamps</strong> from 0→1 connecting curriculum to adoption.', tab: 'events' },
-        { tag: 'Auto-GTM',      cls: 'is-violet', accent: '#7B4BFF', tint: 'radial-gradient(circle at 86% 14%, rgba(138,92,255,.48), rgba(240,80,170,.20) 48%, transparent 72%)', metric: '6×',      title: 'AI Agent Velocity', desc: 'Multi-agent workflows across <strong>20+ competitor intel</strong>, content, social &amp; outbound.', tab: 'autoflow' },
-        { tag: 'Meta · Growth', cls: 'is-cyan',   accent: '#0095D9', tint: 'radial-gradient(circle at 86% 14%, rgba(0,188,242,.48), rgba(46,222,174,.20) 48%, transparent 72%)', metric: '+36%',    title: 'Marginal Revenue',  desc: '<strong>+16% ROI</strong> across <strong>2M users</strong> via Director/VP A/B tests &amp; Spark SQL / Python ETL.', tab: 'career' },
-        { tag: 'EZDealer & JD', cls: 'is-rose',   accent: '#F23D62', tint: 'radial-gradient(circle at 86% 14%, rgba(255,82,118,.48), rgba(255,186,74,.22) 48%, transparent 72%)', metric: '5× · 1M', title: 'ARR & AI DAU',      desc: '<strong>5× ARR</strong> across 20+ dealerships at EZDealer; <strong>1M DAU</strong> &amp; <strong>¥10M sales</strong> at JD.COM.', tab: 'career' }
+      function applySpriteCrop(el, url, box) {
+        const [x0, y0, x1, y1] = box;
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const posX = dx >= 1 ? 0 : (x0 / (1 - dx)) * 100;
+        const posY = dy >= 1 ? 0 : (y0 / (1 - dy)) * 100;
+        el.style.backgroundImage = `url("${url}")`;
+        el.style.backgroundSize = `${(100 / dx).toFixed(4)}% ${(100 / dy).toFixed(4)}%`;
+        el.style.backgroundPosition = `${posX.toFixed(4)}% ${posY.toFixed(4)}%`;
+      }
+
+      // =======================================================================
+      // 2. MATH & EASING
+      // =======================================================================
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const eOutCubic = (t) => { const x = clamp(t, 0, 1); return 1 - Math.pow(1 - x, 3); };
+      const eInOut = (t) => { const x = clamp(t, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+      const eBackOut = (t, s = 1.15) => {
+        const x = clamp(t, 0, 1) - 1;
+        return 1 + (s + 1) * x * x * x + s * x * x;
+      };
+
+      function makeCubicBezier(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+        const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+        const sampleDX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+        return (x) => {
+          const xc = clamp(x, 0, 1);
+          let t = xc;
+          for (let i = 0; i < 6; i++) {
+            const err = sampleX(t) - xc;
+            const d = sampleDX(t);
+            if (Math.abs(err) < 1e-5 || Math.abs(d) < 1e-6) break;
+            t = clamp(t - err / d, 0, 1);
+          }
+          return sampleY(t);
+        };
+      }
+      const eGlide = makeCubicBezier(0.25, 0.75, 0.2, 1);
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // =======================================================================
+      // 3. 7 PIXEL ICONS (9x9 crispEdges SVGs)
+      // =======================================================================
+      const PX_COLORS = { k: '#1F2430', b: '#7DA3BB', w: '#FFFFFF', p: '#DDAD95' };
+      const PX_ICONS = [
+        // 0: plane (launch / GTM)
+        ['........k','......kkb','....kkwkb','..kkwwkb.','kkwwwkbb.','..kkkbb..','....kb...','....k....','.........'],
+        // 1: shell (organic craft)
+        ['...kkk...','..kbwbk..','.kbwbwbk.','kbwbwbwbk','kwbwbwbwk','.kbwbwbk.','..kbbbk..','...kkk...','.........'],
+        // 2: boat (0->1 voyage)
+        ['....k....','....kb...','....kbb..','...wkbbb.','..wwkbbb.','....k....','kkkkkkkkk','.kpppppk.','..kkkkk..'],
+        // 3: lighthouse (positioning / signal)
+        ['...kkk...','..kbbbk..','...kwk...','...kbk...','...kwk...','...kbk...','..kwwwk..','..kbbbk..','.kkkkkkk.'],
+        // 4: fish (growth stream)
+        ['.........','...kkk..k','..kbbbkkk','.kbwbbbbk','kbbbbbkkk','.kbbbbk.k','..kkkk...','.........','.........'],
+        // 5: wave (momentum)
+        ['.........','...kkk...','..kbbbk..','.kbwwbbk.','kbw..kbbk','kb....kbk','bbbbbbbbb','kkkkkkkkk','.........'],
+        // 6: sun (clarity / AI spark)
+        ['....p....','.p..k..p.','...kpk...','..kpppk..','pkpppppkp','..kpppk..','...kpk...','.p..k..p.','....p....'],
       ];
 
-      const wheelViewport = document.getElementById('wheel-viewport');
-      const wheelIndexEl = document.getElementById('wheel-index');
-      const wheelDotsEl = document.getElementById('wheel-dots');
-      const dotEls = [];
+      function buildPixelSVG(rows) {
+        let rects = '';
+        for (let y = 0; y < 9; y++) {
+          const row = rows[y];
+          for (let x = 0; x < 9; x++) {
+            const c = PX_COLORS[row[x]];
+            if (c) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 9 9" shape-rendering="crispEdges">${rects}</svg>`;
+      }
 
-      const cardEls = MILESTONES.map((m, i) => {
+      // =======================================================================
+      // 4. DOM BUILD: HERO HEADLINE ("Aria Shi in AI"), 12 ARIA CARDS, MANIFESTO
+      // =======================================================================
+      const heroHeadlineEl = document.getElementById('hero-headline');
+      const heroWordRowEl = document.getElementById('hero-word-row');
+      const heroIconsEl = document.getElementById('hero-icons');
+      const heroMetaEl = document.getElementById('hero-meta');
+      const planeEl = document.getElementById('plane');
+      const planeSpriteEl = document.getElementById('plane-sprite');
+      applySpriteCrop(planeSpriteEl, ASSETS.planeSheet, CROPS.plane);
+
+      const TITLE_STR = 'Aria Shi in AI';
+      const titleChars = [...TITLE_STR];
+      const totalLetters = titleChars.filter((c) => c !== ' ').length; // 11 non-space chars
+      const charEls = titleChars.map((ch, idx) => {
+        const span = document.createElement('span');
+        const isMutedWord = idx >= 9 && idx <= 10; // "in" softly muted like editorial rhythm
+        span.className = 'hero-ch' + (ch === ' ' ? ' is-space' : '') + (isMutedWord ? ' is-accent' : '');
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        heroWordRowEl.appendChild(span);
+        return span;
+      });
+
+      const iconEls = PX_ICONS.map((rows) => {
+        const div = document.createElement('div');
+        div.className = 'px-icon';
+        div.innerHTML = buildPixelSVG(rows);
+        heroIconsEl.appendChild(div);
+        return div;
+      });
+
+      // Process chip & sky assets
+      document.getElementById('process-chip').style.backgroundImage = `url("${ASSETS.gridCChip}")`;
+      const skyPanelEl = document.getElementById('sky-panel');
+      const skyPlateEl = document.getElementById('sky-plate');
+      const skyVideoEl = document.getElementById('sky-video');
+      const cameraWrapEl = document.getElementById('camera-wrap');
+      const cameraSpriteEl = document.getElementById('camera-sprite');
+      const blackoutEl = document.getElementById('blackout');
+      skyPlateEl.style.backgroundImage = `url("${ASSETS.skyPlate}")`;
+      applySpriteCrop(cameraSpriteEl, ASSETS.camera, CROPS.camera);
+
+      let videoAttached = false;
+      let videoShouldPlay = false;
+      skyVideoEl.addEventListener('playing', () => {
+        skyVideoEl.classList.add('is-playing');
+      });
+
+      // 12 Painterly Coastal Cards mapped 1:1 to Aria Shi's Milestones & Papers
+      const ARIA_CARDS = [
+        { img: ASSETS.gridB, pos: '100% 100%', tag: 'AdaL · GTM',      metric: '9×',      title: 'ARR Growth',       sub: '0→1 positioning · 5+ launches',   tab: 'adal' },
+        { img: ASSETS.gridA, pos: '100% 0%',   tag: 'PLG Funnel',      metric: '40×',     title: 'Monthly Signups',  sub: '~40% first-request activation',   tab: 'adal' },
+        { img: ASSETS.gridA, pos: '0% 100%',   tag: 'Community',       metric: '200K',    title: 'Global Builders',  sub: '60+ events · ~21% ambassadors',   tab: 'events' },
+        { img: ASSETS.gridA, pos: '100% 100%', tag: 'Storytelling',    metric: '~1M',     title: 'Organic Views',    sub: '+1K★ GitHub stars in 2 mos',      tab: 'events' },
+        { img: ASSETS.gridB, pos: '0% 0%',     tag: 'Open Source',     metric: '4.2K★',   title: 'AdalFlow OSS',     sub: 'Auto-optimizing LLM library',     tab: 'autoflow' },
+        { img: ASSETS.gridB, pos: '100% 0%',   tag: 'Auto-GTM',        metric: '6×',      title: 'AI Agent Speed',   sub: 'Multi-agent content & outbound',  tab: 'autoflow' },
+        { img: ASSETS.gridC, pos: '100% 0%',   tag: 'Bootcamps',       metric: '30K',     title: 'AI Learners',      sub: '10+ agentic engineering cohorts', tab: 'events' },
+        { img: ASSETS.gridC, pos: '0% 0%',     tag: 'CAIS 2026',       metric: 'Paper 1', title: 'Textual Gradients',sub: 'Sampling-based momentum',         tab: 'papers' },
+        { img: ASSETS.gridB, pos: '0% 100%',   tag: 'PrivateNLP 26',   metric: 'STAMP-R', title: 'Privacy Rewrite',  sub: 'Memory-guided stylometry',        tab: 'papers' },
+        { img: ASSETS.gridA, pos: '0% 0%',     tag: 'EdgeSP · eBay',   metric: 'RL-LLM',  title: 'Synthetic Data',   sub: 'Privacy-preserving rewriting',    tab: 'papers' },
+        { img: ASSETS.gridC, pos: '0% 100%',   tag: 'Meta Growth',     metric: '+36%',    title: 'Marginal Rev',     sub: '2M users · +16% ROI · Spark ETL', tab: 'career' },
+        { img: ASSETS.gridC, pos: '100% 100%', tag: 'EZDealer & JD',   metric: '5× · 1M', title: 'ARR & AI DAU',     sub: '20+ dealers · ¥10M AI Lab sales', tab: 'career' },
+      ];
+
+      const cardsWrapEl = document.getElementById('cards');
+      const cardEls = ARIA_CARDS.map((c) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'wheel-card liquid-glass';
-        btn.dataset.openDrawer = m.tab;
-        btn.style.setProperty('--card-accent', m.accent);
+        btn.className = 'card';
+        btn.dataset.openDrawer = c.tab;
+        btn.style.backgroundImage = `url("${c.img}")`;
+        btn.style.backgroundPosition = c.pos;
+        btn.setAttribute('aria-label', `${c.tag}: ${c.metric} ${c.title} — click to open full resume detail`);
         btn.innerHTML = `
-          <div class="wc-tint" style="background:${m.tint}"></div>
-          <div class="wc-fg">
-            <div class="wc-top">
-              <span class="wc-tag ${m.cls}">${m.tag}</span>
-              ${ARROW_SVG}
-            </div>
-            <div class="wc-mid">
-              <span class="wc-metric">${m.metric}</span>
-              <span class="wc-title">${m.title}</span>
-            </div>
-            <p class="wc-desc">${m.desc}</p>
+          <div class="card-top"><span class="card-tag">${c.tag}</span></div>
+          <div class="card-btm">
+            <span class="card-metric">${c.metric}</span>
+            <span class="card-title">${c.title}</span>
+            <span class="card-sub">${c.sub}</span>
           </div>
         `;
-        wheelViewport.appendChild(btn);
-
-        const dot = document.createElement('span');
-        dot.className = 'wheel-dot' + (i === 0 ? ' is-active' : '');
-        dot.style.setProperty('--dot-accent', m.accent);
-        wheelDotsEl.appendChild(dot);
-        dotEls.push(dot);
+        cardsWrapEl.appendChild(btn);
         return btn;
       });
 
-      let cardW = 300, cardH = 336;
-      const cardPoses = MILESTONES.map(() => [W * 0.5, H * 0.65, 0, 0.9, 0]);
+      // Build Aria Shi's Horizontal Black Manifesto Track
+      const mTrackEl = document.getElementById('m-track');
+      const mRevealables = [];
 
-      const impactEl = document.getElementById('impact');
-      const researchEl = document.getElementById('research');
-      const careerEl = document.getElementById('career');
-      const bgCanvas = document.getElementById('bg-canvas');
-      const scrollProgressEl = document.getElementById('scroll-progress');
-      const navLinks = [...document.querySelectorAll('#nav-links a')];
+      function makeWordEl(text, isGrey = false) {
+        const span = document.createElement('span');
+        span.className = 'm-item m-word' + (isGrey ? ' is-grey' : '');
+        [...text].forEach((ch, idx) => {
+          const c = document.createElement('span');
+          c.className = 'm-ch';
+          c.style.setProperty('--cd', `${idx * 35}ms`);
+          c.textContent = ch;
+          span.appendChild(c);
+        });
+        mRevealables.push(span);
+        return span;
+      }
 
-      const layout = { impactTop: 0, impactRange: 1, researchTop: 0, careerTop: 0, maxScroll: 1 };
+      function makeLabelEl(text, bg, rot, isBig = false, hasDot = false) {
+        const el = document.createElement('span');
+        el.className = (isBig ? 'm-label-big' : 'm-label-sm') + ' m-pop';
+        el.style.background = bg;
+        el.style.setProperty('--rot', `${rot}deg`);
+        el.textContent = text;
+        if (hasDot) {
+          const dot = document.createElement('span');
+          dot.className = 'm-dot';
+          el.appendChild(dot);
+        }
+        mRevealables.push(el);
+        return el;
+      }
 
-      function refreshLayout() {
+      function makeObjEl(cropKey, widthEm, rot) {
+        const box = CROPS[cropKey];
+        const aspect = (box[2] - box[0]) / (box[3] - box[1]);
+        const el = document.createElement('span');
+        el.className = 'm-item m-obj m-pop';
+        el.style.width = `${widthEm}em`;
+        el.style.aspectRatio = `${aspect.toFixed(4)}`;
+        el.style.setProperty('--rot', `${rot}deg`);
+        applySpriteCrop(el, ASSETS.stickerSheet, box);
+        mRevealables.push(el);
+        return el;
+      }
+
+      function makeSparkleEl() {
+        const el = document.createElement('span');
+        el.className = 'm-item m-sparkle m-pop';
+        el.style.setProperty('--rot', '0deg');
+        el.innerHTML = `<svg viewBox="0 0 20 20" fill="none"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z" fill="#F4E3D3"/></svg>`;
+        mRevealables.push(el);
+        return el;
+      }
+
+      // 1. Intro block
+      const introBlock = document.createElement('div');
+      introBlock.className = 'm-item m-intro';
+      const row1 = document.createElement('div');
+      row1.className = 'm-intro-row';
+      row1.append(makeWordEl('Scaling', true), makeWordEl('AI', false));
+      const row2 = document.createElement('div');
+      row2.className = 'm-intro-row';
+      row2.append(makeWordEl('from', false), makeWordEl('0→1', false), makeWordEl('to category.', true));
+      introBlock.append(row1, row2);
+
+      const lbl1 = makeLabelEl('SF Bay Area', '#EFCEBE', -6, false);
+      lbl1.classList.add('is-abs');
+      lbl1.style.top = '-0.95em';
+      lbl1.style.left = '0';
+
+      const lbl2 = makeLabelEl('CS Ph.D. · SCU', '#EBC9AE', -4, false);
+      lbl2.classList.add('is-abs');
+      lbl2.style.top = '-1.1em';
+      lbl2.style.left = '3.1em';
+
+      const lbl3 = makeLabelEl('Head of Growth', '#BAD9E6', 4, false);
+      lbl3.classList.add('is-abs');
+      lbl3.style.bottom = '-1em';
+      lbl3.style.left = '0.6em';
+
+      introBlock.append(lbl1, lbl2, lbl3);
+      mTrackEl.appendChild(introBlock);
+
+      // 2. Conch shell
+      mTrackEl.appendChild(makeObjEl('conch', 1.25, -12));
+
+      // 3. "Driving"
+      mTrackEl.appendChild(makeWordEl('Driving', true));
+
+      // 4. Vertical stack: "9× ARR" (#DDAD95, -8°, dot) over "& 40× signups" (#B0AEC6, +6°)
+      const stack = document.createElement('div');
+      stack.className = 'm-item m-stack';
+      stack.append(
+        makeLabelEl('9× ARR', '#DDAD95', -8, true, true),
+        makeLabelEl('& 40× signups', '#B0AEC6', 6, false, false)
+      );
+      mTrackEl.appendChild(stack);
+
+      // 5. "repeatable" "growth."
+      mTrackEl.append(makeWordEl('repeatable', true), makeWordEl('growth.', false));
+
+      // 6. Sparkle, pearl
+      mTrackEl.append(makeSparkleEl(), makeObjEl('pearl', 0.8, 0));
+
+      // 7. "200K" "builders" "–" "60+" "events"
+      mTrackEl.append(
+        makeWordEl('200K', false),
+        makeWordEl('builders', false),
+        makeWordEl('–', true),
+        makeWordEl('60+', true),
+        makeWordEl('events', true)
+      );
+
+      // 8. Stickers + 3D trinkets: "AdalFlow 4.2K★", conch, pearl, sparkle, "3 LLM Papers"
+      const lOss = makeLabelEl('AdalFlow 4.2K★', '#EFCEBE', -8, true);
+      lOss.classList.add('m-item');
+      const lPapers = makeLabelEl('3 LLM Papers', '#B0AEC6', 3, true);
+      lPapers.classList.add('m-item');
+      mTrackEl.append(
+        lOss,
+        makeObjEl('conch', 1.05, 10),
+        makeObjEl('pearl', 0.5, 0),
+        makeSparkleEl(),
+        lPapers
+      );
+
+      // 9. "from" "Meta", label "Auto-GTM 6×", capsule
+      const lAuto = makeLabelEl('Auto-GTM 6×', '#BAD9E6', -10, true);
+      lAuto.classList.add('m-item');
+      mTrackEl.append(
+        makeWordEl('from', true),
+        makeWordEl('Meta', true),
+        lAuto,
+        makeObjEl('capsule', 1.05, -8)
+      );
+
+      // 10. Closing career & competencies line
+      const closing = [
+        ['to', false], ['AdaL,', false], ['EZDealer,', false], ['and', true],
+        ['JD.COM', false], ['–', true], ['uniting', false], ['ICP,', false],
+        ['PLG,', false], ['launches,', false], ['SQL/Python', true], ['experimentation,', false],
+        ['and', true], ['AI agents.', false]
+      ];
+      closing.forEach(([w, grey]) => mTrackEl.appendChild(makeWordEl(w, grey)));
+
+      // 11. Interactive contact pills at the end of the manifesto
+      const ctaGroup = document.createElement('div');
+      ctaGroup.className = 'm-item m-cta-group m-pop';
+      ctaGroup.style.setProperty('--rot', '0deg');
+      ctaGroup.innerHTML = `
+        <a class="m-cta-pill" href="mailto:zhansz6869@gmail.com">Email Aria</a>
+        <a class="m-cta-pill is-ghost" href="https://www.linkedin.com/in/aria-ailearning/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button class="m-cta-pill is-ghost" type="button" data-open-drawer="papers">Read 3 Papers</button>
+      `;
+      mRevealables.push(ctaGroup);
+      mTrackEl.appendChild(ctaGroup);
+
+      const spacer = document.createElement('div');
+      spacer.className = 'm-spacer';
+      mTrackEl.appendChild(spacer);
+
+      // =======================================================================
+      // 5. SCALING SYSTEM & LAYOUT METRICS
+      // =======================================================================
+      const rootStyle = document.documentElement.style;
+      const storyEl = document.getElementById('story');
+      const manifestoEl = document.getElementById('manifesto');
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let isMobile = false;
+      let uUnit = 1, nUnit = 1, hfs = 106, ic = 66, cw = 218, camw = 274;
+      let charWidths = [];
+      let prefixWidths = [];
+      let storyTop = 0, storyRange = 1;
+      let manifestoTop = 0, manifestoRange = 1;
+      let trackWidth = 2000;
+      let maxScroll = 1;
+      let mItemOffsets = [];
+      let introDone = false;
+
+      function getTrackOffsetLeft(el) {
+        let x = 0;
+        let node = el;
+        while (node && node !== mTrackEl) {
+          x += node.offsetLeft || 0;
+          node = node.offsetParent;
+        }
+        return x;
+      }
+
+      function measureHeroChars() {
+        charWidths = charEls.map((el) => el.getBoundingClientRect().width);
+        prefixWidths = [0];
+        let acc = 0;
+        for (let i = 0; i < charWidths.length; i++) {
+          acc += charWidths[i];
+          prefixWidths.push(acc);
+        }
+      }
+
+      function computeScale() {
         W = window.innerWidth;
         H = window.innerHeight;
-        isMobile = W < 760;
-        cardW = isMobile ? Math.min(W * 0.82, 310) : clamp(W * 0.23, 276, 344);
-        cardH = clamp(H * 0.43, 290, 368);
-        wheelViewport.style.setProperty('--card-w', `${cardW.toFixed(0)}px`);
-        wheelViewport.style.setProperty('--card-h', `${cardH.toFixed(0)}px`);
+        isMobile = W < 820 && W < H * 1.1;
+        document.body.classList.toggle('is-mobile', isMobile);
 
-        layout.impactTop = impactEl.offsetTop;
-        layout.impactRange = Math.max(1, impactEl.offsetHeight - H);
-        layout.researchTop = researchEl.offsetTop;
-        layout.careerTop = careerEl.offsetTop;
-        layout.maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
-      }
-      refreshLayout();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshLayout);
+        uUnit = Math.min(W / 1440, H / 800);
+        nUnit = isMobile ? Math.min(1, W / 560) : clamp(W / 1440, 0.62, 1.25);
+        hfs = isMobile ? Math.min(W * 0.12, H * 0.09) : Math.min(W * 0.074, H * 0.135);
+        ic = hfs * 0.62;
+        const pfs = isMobile ? Math.min(W * 0.085, 40) : Math.min(W * 0.0335, H * 0.062);
+        const sfs = isMobile ? Math.min(W * 0.09, 44) : Math.min(W * 0.042, H * 0.078);
+        const mfs = isMobile ? Math.min(W * 0.11, H * 0.075) : Math.min(W * 0.05, H * 0.1);
+        camw = isMobile ? Math.min(W * 0.62, H * 0.34) : Math.min(W * 0.19, H * 0.36);
+        cw = isMobile ? Math.min(W * 0.30, H * 0.2) : Math.min(W / 1440, H / 780) * 218;
 
-      // Interactive warm glow cursor spotlight on pearl Liquid Glass cards
-      document.addEventListener('pointermove', (e) => {
-        const card = e.target.closest && e.target.closest('.liquid-glass');
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
-        card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
-      }, { passive: true });
+        rootStyle.setProperty('--u', `${uUnit}px`);
+        rootStyle.setProperty('--n', `${nUnit}px`);
+        rootStyle.setProperty('--hfs', `${hfs}px`);
+        rootStyle.setProperty('--ic', `${ic}px`);
+        rootStyle.setProperty('--pfs', `${pfs}px`);
+        rootStyle.setProperty('--sfs', `${sfs}px`);
+        rootStyle.setProperty('--mfs', `${mfs}px`);
+        rootStyle.setProperty('--camw', `${camw}px`);
+        cardsWrapEl.style.setProperty('--cw', `${cw}`);
 
-      // =========================================================================
-      // 3. THREE.JS GPU FLUID INK-PARTICLE CLOUD ON CREAMY #F1ECEA PAPER
-      // =========================================================================
-      let mouseX = W * 0.64, mouseY = H * 0.48;
-      let prevX = mouseX, prevY = mouseY, lastMoveMs = 0;
+        measureHeroChars();
 
-      function feedPointer(x, y) { mouseX = x; mouseY = y; lastMoveMs = performance.now(); }
-      window.addEventListener('pointermove', (e) => feedPointer(e.clientX, e.clientY), { passive: true });
-      window.addEventListener('touchmove', (e) => { if (e.touches[0]) feedPointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        storyTop = storyEl.offsetTop;
+        storyRange = Math.max(1, storyEl.offsetHeight - H);
+        manifestoTop = manifestoEl.offsetTop;
+        manifestoRange = Math.max(1, manifestoEl.offsetHeight - H);
+        trackWidth = mTrackEl.scrollWidth;
+        mItemOffsets = mRevealables.map((el) => getTrackOffsetLeft(el));
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
 
-      function initGPUInkParticles() {
-        if (typeof THREE === 'undefined') return null;
-        try {
-          const renderer = new THREE.WebGLRenderer({ canvas: bgCanvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setClearColor(0xFBF6F1, 1);
-
-          const gl = renderer.getContext();
-          const canHalfFloat = renderer.capabilities.isWebGL2
-            ? !!gl.getExtension('EXT_color_buffer_float')
-            : !!(gl.getExtension('OES_texture_half_float') && gl.getExtension('EXT_color_buffer_half_float'));
-          if (!canHalfFloat) { renderer.dispose(); return null; }
-
-          const texType = THREE.HalfFloatType;
-          const simSize = isMobile ? 96 : 192; // Delicate airy ink-mineral density on cream paper
-          const fluidSize = 128;
-          const dyeSize = 256;
-
-          const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-          const quadGeo = new THREE.PlaneGeometry(2, 2);
-
-          const makeRT = (w, h, filter = THREE.LinearFilter) => new THREE.WebGLRenderTarget(w, h, {
-            type: texType, format: THREE.RGBAFormat, minFilter: filter, magFilter: filter,
-            depthBuffer: false, stencilBuffer: false, wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping
-          });
-          const makeDoubleRT = (w, h, filter = THREE.LinearFilter) => {
-            let a = makeRT(w, h, filter), b = makeRT(w, h, filter);
-            return { get read() { return a; }, get write() { return b; }, swap() { const t = a; a = b; b = t; } };
-          };
-
-          const baseVert = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-          const splatMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv;
-              uniform sampler2D uTarget; uniform float uAspect; uniform vec2 uPoint; uniform vec2 uPrev; uniform vec3 uColor; uniform float uRadius;
-              void main(){
-                vec2 p = vUv - uPrev, ba = uPoint - uPrev;
-                float h = clamp(dot(p, ba) / max(dot(ba, ba), 1e-5), 0.0, 1.0);
-                vec2 d = p - ba * h; d.x *= uAspect;
-                float s = exp(-dot(d, d) / max(uRadius * uRadius, 1e-6));
-                gl_FragColor = vec4(texture2D(uTarget, vUv).xyz + s * uColor, 1.0);
-              }
-            `,
-            uniforms: { uTarget: { value: null }, uAspect: { value: 1 }, uPoint: { value: new THREE.Vector2() }, uPrev: { value: new THREE.Vector2() }, uColor: { value: new THREE.Vector3() }, uRadius: { value: 0.03 } }
-          });
-
-          const curlMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uVel; uniform vec2 uTexel;
-              void main(){
-                float L = texture2D(uVel, vUv - vec2(uTexel.x,0)).y, R = texture2D(uVel, vUv + vec2(uTexel.x,0)).y;
-                float T = texture2D(uVel, vUv + vec2(0,uTexel.y)).x, B = texture2D(uVel, vUv - vec2(0,uTexel.y)).x;
-                gl_FragColor = vec4(0.5*(R-L-T+B), 0, 0, 1);
-              }
-            `,
-            uniforms: { uVel: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) } }
-          });
-
-          const vortMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uVel; uniform sampler2D uCurl; uniform vec2 uTexel;
-              void main(){
-                float L = texture2D(uCurl, vUv - vec2(uTexel.x,0)).x, R = texture2D(uCurl, vUv + vec2(uTexel.x,0)).x;
-                float T = texture2D(uCurl, vUv + vec2(0,uTexel.y)).x, B = texture2D(uCurl, vUv - vec2(0,uTexel.y)).x;
-                float C = texture2D(uCurl, vUv).x;
-                vec2 f = 0.5*vec2(abs(T)-abs(B), abs(L)-abs(R));
-                f = f / (length(f) + 1e-4) * 30.0 * C;
-                gl_FragColor = vec4(texture2D(uVel, vUv).xy + f * (1.0/60.0), 0, 1);
-              }
-            `,
-            uniforms: { uVel: { value: null }, uCurl: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) } }
-          });
-
-          const divMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uVel; uniform vec2 uTexel;
-              void main(){
-                float L = texture2D(uVel, vUv - vec2(uTexel.x,0)).x, R = texture2D(uVel, vUv + vec2(uTexel.x,0)).x;
-                float T = texture2D(uVel, vUv + vec2(0,uTexel.y)).y, B = texture2D(uVel, vUv - vec2(0,uTexel.y)).y;
-                gl_FragColor = vec4(0.5*(R-L+T-B), 0, 0, 1);
-              }
-            `,
-            uniforms: { uVel: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) } }
-          });
-
-          const pressMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uPress; uniform sampler2D uDiv; uniform vec2 uTexel;
-              void main(){
-                float L = texture2D(uPress, vUv - vec2(uTexel.x,0)).x, R = texture2D(uPress, vUv + vec2(uTexel.x,0)).x;
-                float T = texture2D(uPress, vUv + vec2(0,uTexel.y)).x, B = texture2D(uPress, vUv - vec2(0,uTexel.y)).x;
-                gl_FragColor = vec4((L+R+B+T - texture2D(uDiv, vUv).x)*0.25*0.95, 0, 0, 1);
-              }
-            `,
-            uniforms: { uPress: { value: null }, uDiv: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) } }
-          });
-
-          const gradSubMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uPress; uniform sampler2D uVel; uniform vec2 uTexel;
-              void main(){
-                float L = texture2D(uPress, vUv - vec2(uTexel.x,0)).x, R = texture2D(uPress, vUv + vec2(uTexel.x,0)).x;
-                float T = texture2D(uPress, vUv + vec2(0,uTexel.y)).x, B = texture2D(uPress, vUv - vec2(0,uTexel.y)).x;
-                gl_FragColor = vec4(texture2D(uVel, vUv).xy - 0.5*vec2(R-L, T-B), 0, 1);
-              }
-            `,
-            uniforms: { uPress: { value: null }, uVel: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) } }
-          });
-
-          const advectMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv; uniform sampler2D uVel; uniform sampler2D uSrc; uniform vec2 uTexel; uniform float uDissipation;
-              void main(){
-                vec2 coord = vUv - (1.0/60.0) * texture2D(uVel, vUv).xy * uTexel;
-                gl_FragColor = texture2D(uSrc, coord) * uDissipation;
-              }
-            `,
-            uniforms: { uVel: { value: null }, uSrc: { value: null }, uTexel: { value: new THREE.Vector2(1 / fluidSize, 1 / fluidSize) }, uDissipation: { value: 0.98 } }
-          });
-
-          const velRT = makeDoubleRT(fluidSize, fluidSize);
-          const dyeRT = makeDoubleRT(dyeSize, dyeSize);
-          const pressRT = makeDoubleRT(fluidSize, fluidSize);
-          const curlRT = makeRT(fluidSize, fluidSize);
-          const divRT = makeRT(fluidSize, fluidSize);
-
-          const count = simSize * simSize;
-          const initData = new Float32Array(count * 4);
-          for (let i = 0; i < count; i++) {
-            initData[i * 4 + 0] = (Math.random() * 2 - 1) * 0.7;
-            initData[i * 4 + 1] = (Math.random() * 2 - 1) * 0.7;
-            initData[i * 4 + 2] = (Math.random() * 2 - 1) * 0.7;
-            initData[i * 4 + 3] = 1;
-          }
-          const originTex = new THREE.DataTexture(initData, simSize, simSize, THREE.RGBAFormat, THREE.FloatType);
-          originTex.needsUpdate = true;
-
-          const posRT = makeDoubleRT(simSize, simSize, THREE.NearestFilter);
-          const passScene = new THREE.Scene();
-          const passQuad = new THREE.Mesh(quadGeo, splatMat);
-          passScene.add(passQuad);
-
-          const copyMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D uTex; void main(){ gl_FragColor = texture2D(uTex, vUv); }`,
-            uniforms: { uTex: { value: originTex } }
-          });
-          const runPass = (mat, target) => { passQuad.material = mat; renderer.setRenderTarget(target); renderer.render(passScene, orthoCam); };
-          runPass(copyMat, posRT.read);
-          runPass(copyMat, posRT.write);
-
-          const simMat = new THREE.ShaderMaterial({
-            vertexShader: baseVert,
-            fragmentShader: `
-              precision highp float; varying vec2 vUv;
-              uniform sampler2D uPos; uniform sampler2D uOrigin; uniform sampler2D uFluidVel; uniform sampler2D uFluidDye;
-              uniform float uTime; uniform float uHZ; uniform mat4 uModel; uniform mat4 uViewProj; uniform mat3 uCamRot;
-              float sdfShape(vec3 pIn) {
-                vec3 p = pIn;
-                if (length(p) > 0.8) return length(p) - 0.7;
-                p.z = sqrt(p.z * p.z + 0.0215) - sqrt(0.012);
-                p = vec3(p.z, p.x, p.y);
-                float a = atan(p.y, p.x);
-                float twist = sin(a * 2.0 + p.z * 3.5) * 0.065;
-                vec2 q = vec2(length(p.xy) - (0.38 + twist), p.z + cos(a * 3.0) * 0.045);
-                return length(q) - (0.14 + 0.034 * sin(a * 2.0 - 0.6));
-              }
-              vec3 sdfNormal(vec3 p) {
-                const float e = 0.0015;
-                return normalize(vec3(
-                  sdfShape(p + vec3(e,0,0)) - sdfShape(p - vec3(e,0,0)),
-                  sdfShape(p + vec3(0,e,0)) - sdfShape(p - vec3(0,e,0)),
-                  sdfShape(p + vec3(0,0,e)) - sdfShape(p - vec3(0,0,e))
-                ) + vec3(1e-6));
-              }
-              vec3 curlNoise(vec3 p) {
-                float s1 = sin(p.y * 3.1 + p.z * 2.7) - cos(p.z * 2.9 + p.x * 2.3);
-                float s2 = sin(p.z * 3.3 + p.x * 2.5) - cos(p.x * 2.7 + p.y * 3.1);
-                float s3 = sin(p.x * 2.9 + p.y * 3.3) - cos(p.y * 2.5 + p.z * 2.9);
-                return normalize(vec3(s1, s2, s3) + vec3(1e-5));
-              }
-              void main() {
-                vec3 pos = texture2D(uPos, vUv).xyz;
-                vec3 origin = texture2D(uOrigin, vUv).xyz;
-                if (length(pos) > 0.78) pos *= 0.52;
-                pos += curlNoise(pos * 0.12 + uTime * 0.05) * 0.00028 * uHZ;
-                vec3 grad = sdfNormal(pos);
-                float d = sdfShape(pos);
-                pos += cross(normalize(pos + vec3(1e-5)), grad) * 0.00055 * uHZ;
-                pos += -grad * d * 0.48;
-                pos += (origin - pos) * 0.00022 * uHZ;
-                vec4 clip = uViewProj * (uModel * vec4(pos, 1.0));
-                vec2 screenUV = clip.xy / max(clip.w, 0.001) * 0.5 + 0.5;
-                if (screenUV.x >= 0.0 && screenUV.x <= 1.0 && screenUV.y >= 0.0 && screenUV.y <= 1.0) {
-                  vec2 fv = texture2D(uFluidVel, screenUV).xy;
-                  float fd = clamp(length(texture2D(uFluidDye, screenUV).rgb), 0.0, 1.5);
-                  pos += (uCamRot * vec3(fv.x, fv.y, 0.0)) * 0.00046 * uHZ * fd;
-                }
-                gl_FragColor = vec4(pos, 1.0);
-              }
-            `,
-            uniforms: {
-              uPos: { value: null }, uOrigin: { value: originTex },
-              uFluidVel: { value: null }, uFluidDye: { value: null },
-              uTime: { value: 0 }, uHZ: { value: 1 },
-              uModel: { value: new THREE.Matrix4() }, uViewProj: { value: new THREE.Matrix4() }, uCamRot: { value: new THREE.Matrix3() }
-            }
-          });
-
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 1000);
-          const camBase = new THREE.Vector3(-1.35, 0.05, 6.2);
-          camera.position.copy(camBase);
-          camera.lookAt(0, 0, 0);
-
-          const group = new THREE.Group();
-          group.position.set(0.88, 0.1, -1.1);
-          group.rotation.set(THREE.MathUtils.degToRad(-26), THREE.MathUtils.degToRad(390), THREE.MathUtils.degToRad(5));
-          group.scale.set(4.6, 4.6, 5.4);
-          scene.add(group);
-
-          const ptGeo = new THREE.BufferGeometry();
-          const uvPos = new Float32Array(count * 3);
-          const randAttr = new Float32Array(count * 4);
-          for (let y = 0; y < simSize; y++) {
-            for (let x = 0; x < simSize; x++) {
-              const i = y * simSize + x;
-              uvPos[i * 3 + 0] = (x + 0.5) / simSize;
-              uvPos[i * 3 + 1] = (y + 0.5) / simSize;
-              uvPos[i * 3 + 2] = 0;
-              randAttr[i * 4 + 0] = Math.random();
-              randAttr[i * 4 + 1] = Math.random();
-              randAttr[i * 4 + 2] = Math.random();
-              randAttr[i * 4 + 3] = Math.random();
-            }
-          }
-          ptGeo.setAttribute('position', new THREE.BufferAttribute(uvPos, 3));
-          ptGeo.setAttribute('aRandom', new THREE.BufferAttribute(randAttr, 4));
-
-          // Joyful Dopamine Pigment Palette on Creamy #FBF6F1 (NormalBlending for light paper!)
-          const ptMat = new THREE.ShaderMaterial({
-            transparent: true, depthTest: false, depthWrite: false, blending: THREE.NormalBlending,
-            uniforms: {
-              uPosTex: { value: posRT.read.texture },
-              uTime: { value: 0 }, uDPR: { value: Math.min(window.devicePixelRatio || 1, 2) }
-            },
-            vertexShader: `
-              attribute vec4 aRandom; uniform sampler2D uPosTex; uniform float uDPR;
-              varying vec4 vRand; varying float vScale;
-              void main() {
-                vRand = aRandom;
-                vec3 pos = texture2D(uPosTex, position.xy).xyz;
-                pos *= mix(1.0, 1.42, pow(aRandom.y, 120.0));
-                vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-                float dist = length(mv.xyz);
-                vScale = smoothstep(2.5, 13.5, dist) * mix(0.5, 1.0, aRandom.z);
-                gl_PointSize = clamp(0.048 * uDPR * 2.0 * vScale * (900.0 / max(dist, 0.5)), 1.2, 15.0);
-                gl_Position = projectionMatrix * mv;
-              }
-            `,
-            fragmentShader: `
-              precision highp float; uniform float uTime;
-              varying vec4 vRand; varying float vScale;
-              void main() {
-                vec2 uv = gl_PointCoord - 0.5;
-                float r2 = dot(uv, uv);
-                if (r2 > 0.25 || vScale < 0.08) discard;
-                vec3 skyCol    = vec3(0.04, 0.55, 1.00);
-                vec3 coralCol  = vec3(1.00, 0.36, 0.22);
-                vec3 berryCol  = vec3(0.95, 0.20, 0.56);
-                vec3 mintCol   = vec3(0.02, 0.76, 0.55);
-                vec3 mangoCol  = vec3(1.00, 0.72, 0.14);
-                vec3 violetCol = vec3(0.49, 0.31, 1.00);
-                vec3 col = mix(skyCol, coralCol, smoothstep(0.15, 0.85, vRand.x));
-                col = mix(col, mintCol, smoothstep(0.62, 0.96, vRand.w));
-                col = mix(col, berryCol, pow(vRand.y, 4.5));
-                col = mix(col, mangoCol, pow(vRand.z, 7.0));
-                col = mix(col, violetCol, pow(vRand.x * vRand.z, 4.0));
-                float pulse = 0.76 + 0.24 * sin(uTime * 3.0 + vRand.y * 18.0);
-                float alpha = smoothstep(0.25, 0.03, r2) * (0.20 + 0.24 * vRand.z) * pulse;
-                gl_FragColor = vec4(col, alpha);
-              }
-            `
-          });
-          group.add(new THREE.Points(ptGeo, ptMat));
-
-          function resize() {
-            renderer.setSize(W, H, false);
-            camera.aspect = W / Math.max(H, 1);
-            camera.updateProjectionMatrix();
-          }
-          resize();
-
-          // Pre-warm 90 steps so ink-mineral sculpture is formed right on load
-          camera.updateMatrixWorld(); group.updateMatrixWorld();
-          const vp0 = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-          const cr0 = new THREE.Matrix3().setFromMatrix4(camera.matrixWorld);
-          simMat.uniforms.uFluidVel.value = velRT.read.texture;
-          simMat.uniforms.uFluidDye.value = dyeRT.read.texture;
-          simMat.uniforms.uHZ.value = 1.0;
-          simMat.uniforms.uModel.value.copy(group.matrixWorld);
-          simMat.uniforms.uViewProj.value.copy(vp0);
-          simMat.uniforms.uCamRot.value.copy(cr0);
-          for (let w = 0; w < 90; w++) {
-            simMat.uniforms.uPos.value = posRT.read.texture;
-            simMat.uniforms.uTime.value = w * 0.016;
-            runPass(simMat, posRT.write); posRT.swap();
-          }
-
-          const tmpTarget = new THREE.Vector3();
-          const viewProj = new THREE.Matrix4();
-          const camRot = new THREE.Matrix3();
-
-          return {
-            resize,
-            step(timeSec, dtMs, focusShiftX) {
-              const hz = clamp((dtMs / 1000) * 60, 0.35, 2.2);
-              const dx = mouseX - prevX, dy = mouseY - prevY;
-              const dist = Math.hypot(dx, dy);
-              if (dist > 0.01) {
-                const startX = (performance.now() - lastMoveMs > 50) ? mouseX : prevX;
-                const startY = (performance.now() - lastMoveMs > 50) ? mouseY : prevY;
-                const radPx = clamp(dist / 5, 0, 1) * 58 * (isMobile ? 0.8 : 0.6);
-                const mult = clamp(dist / 15, 0, 1) * 10;
-
-                splatMat.uniforms.uAspect.value = W / Math.max(H, 1);
-                splatMat.uniforms.uPoint.value.set(mouseX / W, 1 - mouseY / H);
-                splatMat.uniforms.uPrev.value.set(startX / W, 1 - startY / H);
-                splatMat.uniforms.uRadius.value = Math.max(0.012, radPx / 200);
-
-                splatMat.uniforms.uTarget.value = velRT.read.texture;
-                splatMat.uniforms.uColor.value.set(dx * mult * 1.35, -dy * mult * 1.35, 0);
-                runPass(splatMat, velRT.write); velRT.swap();
-
-                splatMat.uniforms.uTarget.value = dyeRT.read.texture;
-                splatMat.uniforms.uColor.value.set(1, 1, 1);
-                runPass(splatMat, dyeRT.write); dyeRT.swap();
-              }
-              prevX = mouseX; prevY = mouseY;
-
-              curlMat.uniforms.uVel.value = velRT.read.texture; runPass(curlMat, curlRT);
-              vortMat.uniforms.uVel.value = velRT.read.texture; vortMat.uniforms.uCurl.value = curlRT.texture; runPass(vortMat, velRT.write); velRT.swap();
-              divMat.uniforms.uVel.value = velRT.read.texture; runPass(divMat, divRT);
-              pressMat.uniforms.uDiv.value = divRT.texture;
-              for (let k = 0; k < 5; k++) { pressMat.uniforms.uPress.value = pressRT.read.texture; runPass(pressMat, pressRT.write); pressRT.swap(); }
-              gradSubMat.uniforms.uPress.value = pressRT.read.texture; gradSubMat.uniforms.uVel.value = velRT.read.texture; runPass(gradSubMat, velRT.write); velRT.swap();
-              advectMat.uniforms.uVel.value = velRT.read.texture; advectMat.uniforms.uSrc.value = velRT.read.texture; advectMat.uniforms.uDissipation.value = 0.98; runPass(advectMat, velRT.write); velRT.swap();
-              advectMat.uniforms.uVel.value = velRT.read.texture; advectMat.uniforms.uSrc.value = dyeRT.read.texture; advectMat.uniforms.uDissipation.value = 0.97; runPass(advectMat, dyeRT.write); dyeRT.swap();
-
-              group.position.x += (focusShiftX - group.position.x) * 0.04;
-              const nx = (mouseX / Math.max(W, 1)) * 2 - 1;
-              const ny = (mouseY / Math.max(H, 1)) * 2 - 1;
-              tmpTarget.set(camBase.x + nx * -0.9, camBase.y + ny * 1.6, camBase.z);
-              camera.position.lerp(tmpTarget, 0.05);
-              camera.lookAt(0, 0, 0);
-              camera.updateMatrixWorld(); group.updateMatrixWorld();
-
-              viewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-              camRot.setFromMatrix4(camera.matrixWorld);
-
-              simMat.uniforms.uPos.value = posRT.read.texture;
-              simMat.uniforms.uFluidVel.value = velRT.read.texture;
-              simMat.uniforms.uFluidDye.value = dyeRT.read.texture;
-              simMat.uniforms.uTime.value = timeSec;
-              simMat.uniforms.uHZ.value = hz;
-              simMat.uniforms.uModel.value.copy(group.matrixWorld);
-              simMat.uniforms.uViewProj.value.copy(viewProj);
-              simMat.uniforms.uCamRot.value.copy(camRot);
-              runPass(simMat, posRT.write); posRT.swap();
-
-              ptMat.uniforms.uPosTex.value = posRT.read.texture;
-              ptMat.uniforms.uTime.value = timeSec;
-              renderer.setRenderTarget(null);
-              renderer.render(scene, camera);
-            }
-          };
-        } catch {
-          return null;
+        if (introDone) {
+          const fullW = prefixWidths[titleChars.length] || 0;
+          heroWordRowEl.style.transform = `translate3d(${(W * 0.5 - fullW * 0.5).toFixed(2)}px, -50%, 0)`;
+          navCtaEl.style.clipPath = `inset(0 0 0 0% round ${(12 * nUnit).toFixed(1)}px)`;
         }
       }
 
-      function initFallback2D() {
-        const ctx = bgCanvas.getContext('2d');
-        if (!ctx) return null;
-        const pts = Array.from({ length: isMobile ? 600 : 1400 }, () => ({
-          u: Math.random() * Math.PI * 2, v: Math.random() * Math.PI * 2,
-          R: 160 + Math.random() * 26, r: 54 + Math.random() * 18,
-          vx: 0, vy: 0, ox: 0, oy: 0,
-          tone: Math.random(), size: 1.0 + Math.random() * 1.8, phase: Math.random() * Math.PI * 2
-        }));
-        let dpr = 1;
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          bgCanvas.width = Math.round(W * dpr); bgCanvas.height = Math.round(H * dpr);
-        }
-        resize();
-        return {
-          resize,
-          step(t) {
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.fillStyle = '#FBF6F1'; ctx.fillRect(0, 0, W, H);
-            const cx = W * 0.66 + ((mouseX / W) - 0.5) * -32;
-            const cy = H * 0.5 + ((mouseY / H) - 0.5) * -22;
-            const mdx = mouseX - prevX, mdy = mouseY - prevY;
-            prevX = mouseX; prevY = mouseY;
-            const cyR = Math.cos(t * 0.14), syR = Math.sin(t * 0.14);
-            const cxR = Math.cos(-0.42), sxR = Math.sin(-0.42);
-            for (let i = 0; i < pts.length; i++) {
-              const p = pts[i], u = p.u + t * 0.06;
-              const tx = (p.R + p.r * Math.cos(p.v)) * Math.cos(u);
-              const ty = (p.R + p.r * Math.cos(p.v)) * Math.sin(u);
-              const tz = p.r * Math.sin(p.v) + Math.sin(u * 2) * 24;
-              const x1 = tx * cyR + tz * syR, z1 = -tx * syR + tz * cyR;
-              const y2 = ty * cxR - z1 * sxR;
-              const sx = cx + x1 + p.ox, sy = cy + y2 + p.oy;
-              const d = Math.hypot(sx - mouseX, sy - mouseY);
-              if (d < 110) { const f = (1 - d / 110) * 0.4; p.vx += mdx * f; p.vy += mdy * f; }
-              p.ox = (p.ox + p.vx) * 0.94; p.oy = (p.oy + p.vy) * 0.94;
-              p.vx *= 0.88; p.vy *= 0.88;
-              const a = 0.22 + 0.24 * (0.5 + 0.5 * Math.sin(t * 2.4 + p.phase));
-              ctx.fillStyle = p.tone > 0.80 ? `rgba(255,87,51,${a.toFixed(2)})`
-                : p.tone > 0.60 ? `rgba(240,46,138,${a.toFixed(2)})`
-                : p.tone > 0.40 ? `rgba(0,132,255,${a.toFixed(2)})`
-                : p.tone > 0.20 ? `rgba(0,184,132,${a.toFixed(2)})`
-                : `rgba(123,75,255,${a.toFixed(2)})`;
-              ctx.fillRect(sx, sy, p.size, p.size);
-            }
-          }
-        };
+      computeScale();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(computeScale);
       }
 
-      const particleEngine = reducedMotion ? null : (initGPUInkParticles() || initFallback2D());
-
-      // =========================================================================
-      // 4. INTERSECTION OBSERVERS (Scroll Reveals + Bouncy Section Headlines)
-      // =========================================================================
-      const revealEls = [...document.querySelectorAll('.reveal')];
-      const scrollKineticEls = kineticEls.filter((el) => el.dataset.kinetic === 'scroll');
-
-      if (!reducedMotion && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach((el) => io.observe(el));
-
-        const kio = new IntersectionObserver((entries) => {
-          entries.forEach((en) => {
-            if (en.isIntersecting) { en.target.classList.add('is-bounced'); kio.unobserve(en.target); }
-          });
-        }, { threshold: 0.2 });
-        scrollKineticEls.forEach((el) => kio.observe(el));
-      } else {
-        revealEls.forEach((el) => el.classList.add('is-in'));
-        scrollKineticEls.forEach((el) => el.classList.add('is-bounced'));
-      }
-
-      // =========================================================================
-      // 5. MASTER 60FPS ANIMATION LOOP (NATIVE SCROLL + PER-CARD STAGGERED INERTIA)
-      // =========================================================================
-      let lastNow = performance.now();
-      const startNow = lastNow;
-      let activeCardIdx = 0;
-
-      function tick(now) {
-        if (document.hidden) { lastNow = now; requestAnimationFrame(tick); return; }
-        const dt = Math.min(48, Math.max(4, now - lastNow));
-        lastNow = now;
-        const sec = (now - startNow) / 1000;
-        const sy = window.scrollY;
-
-        scrollProgressEl.style.transform = `scaleX(${clamp(sy / layout.maxScroll, 0, 1).toFixed(4)})`;
-
-        let curSec = 'overview';
-        let canvasOpacity = 0.88;
-        let particleShiftX = 0.86;
-
-        if (sy >= layout.careerTop - H * 0.45) {
-          curSec = 'career'; canvasOpacity = 0.55; particleShiftX = 0.42;
-        } else if (sy >= layout.researchTop - H * 0.45) {
-          curSec = 'research'; canvasOpacity = 0.92; particleShiftX = 0.08;
-        } else if (sy >= layout.impactTop - H * 0.35) {
-          curSec = 'impact'; canvasOpacity = 0.52; particleShiftX = 0.25;
-        }
-        bgCanvas.style.opacity = String(canvasOpacity);
-        navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.sec === curSec));
-
-        // Act 02: Smooth Staggered-Inertia Rotating Card Wheel
-        if (!reducedMotion) {
-          const p = clamp((sy - layout.impactTop) / layout.impactRange, 0, 1);
-          const focusPos = eInOut(clamp((p - 0.04) / 0.90, 0, 1)) * (MILESTONES.length - 1);
-          const R = isMobile ? W * 1.9 : Math.max(1080, W * 0.95);
-          const stepRad = 2 * Math.asin(Math.min(0.92, (cardW * 1.12) / (2 * R)));
-          const cx = W * 0.5;
-          const cy = H * (isMobile ? 0.62 : 0.61) + R;
-
-          let bestDist = Infinity, bestIdx = 0;
-
-          for (let i = 0; i < MILESTONES.length; i++) {
-            const offset = i - focusPos;
-            const rad = offset * stepRad;
-            const deg = (rad * 180) / Math.PI;
-            const tx = cx + R * Math.sin(rad);
-            const ty = cy - R * Math.cos(rad);
-            const absOff = Math.abs(offset);
-            const sc = lerp(1.04, 0.88, clamp(absOff / 2.2, 0, 1));
-            const op = absOff < 2.6 ? clamp(1 - Math.max(0, absOff - 1.35) / 1.15, 0, 1) : 0;
-
-            if (absOff < bestDist) { bestDist = absOff; bestIdx = i; }
-
-            const cur = cardPoses[i];
-            const w = 0.072 + (i % 4) * 0.011;
-            const f = 1 - Math.pow(1 - w, dt / 16.67);
-            cur[0] += (tx - cur[0]) * f;
-            cur[1] += (ty - cur[1]) * f;
-            cur[2] += (deg * 0.72 - cur[2]) * f;
-            cur[3] += (sc - cur[3]) * f;
-            cur[4] += (op - cur[4]) * f;
-
-            const el = cardEls[i];
-            el.style.opacity = cur[4].toFixed(3);
-            el.style.pointerEvents = cur[4] > 0.35 ? 'auto' : 'none';
-            el.style.zIndex = String(10 - Math.round(absOff));
-            el.style.transform = `translate3d(${cur[0].toFixed(1)}px,${cur[1].toFixed(1)}px,0) rotate(${cur[2].toFixed(2)}deg) scale(${cur[3].toFixed(3)})`;
-          }
-
-          if (bestIdx !== activeCardIdx) {
-            cardEls[activeCardIdx].classList.remove('is-focus');
-            dotEls[activeCardIdx].classList.remove('is-active');
-            activeCardIdx = bestIdx;
-            cardEls[activeCardIdx].classList.add('is-focus');
-            dotEls[activeCardIdx].classList.add('is-active');
-            wheelIndexEl.textContent = `${String(activeCardIdx + 1).padStart(2, '0')} / ${String(MILESTONES.length).padStart(2, '0')}`;
-          }
-        }
-
-        if (particleEngine) particleEngine.step(sec, dt, particleShiftX);
-        requestAnimationFrame(tick);
-      }
-      cardEls[0].classList.add('is-focus');
-      requestAnimationFrame(tick);
-
-      window.addEventListener('resize', () => {
-        refreshLayout();
-        if (particleEngine) particleEngine.resize();
-      });
-
-      // =========================================================================
-      // 6. FULL RESUME DRAWER & COPY EMAIL
-      // =========================================================================
+      // =======================================================================
+      // 6. FULL RESUME DRAWER (Blocks background wheel while open)
+      // =======================================================================
       const drawerBackdrop = document.getElementById('drawer-backdrop');
       const dossierDrawer = document.getElementById('dossier-drawer');
       const drawerClose = document.getElementById('drawer-close');
       const drawerBody = document.getElementById('drawer-body');
       const drawerTabs = [...document.querySelectorAll('.drawer-tab')];
       const drawerPanels = [...document.querySelectorAll('.drawer-panel')];
+      let drawerOpen = false;
 
       function setTab(name) {
         drawerTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.tab === name));
@@ -2273,38 +1880,748 @@
       }
       function openDrawer(tab = 'adal') {
         setTab(tab);
+        drawerOpen = true;
         drawerBackdrop.classList.add('is-open');
         dossierDrawer.classList.add('is-open');
       }
       function closeDrawer() {
+        drawerOpen = false;
         drawerBackdrop.classList.remove('is-open');
         dossierDrawer.classList.remove('is-open');
       }
 
-      document.getElementById('open-resume-btn').addEventListener('click', () => openDrawer('adal'));
       drawerClose.addEventListener('click', closeDrawer);
       drawerBackdrop.addEventListener('click', closeDrawer);
       drawerTabs.forEach((t) => t.addEventListener('click', () => setTab(t.dataset.tab)));
       document.addEventListener('click', (e) => {
-        const btn = e.target.closest && e.target.closest('[data-open-drawer]');
-        if (btn) openDrawer(btn.dataset.openDrawer);
+        const trigger = e.target.closest && e.target.closest('[data-open-drawer]');
+        if (trigger) {
+          e.preventDefault();
+          openDrawer(trigger.dataset.openDrawer);
+        }
       });
-      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawerOpen) closeDrawer();
+      });
 
-      const copyBtn = document.getElementById('copy-email-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
           const email = 'zhansz6869@gmail.com';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(() => {
-              copyBtn.textContent = 'Copied!';
-              setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
-            }).catch(() => { copyBtn.textContent = email; });
+              copyEmailBtn.textContent = 'Copied!';
+              setTimeout(() => { copyEmailBtn.textContent = 'Copy Email'; }, 1800);
+            }).catch(() => { copyEmailBtn.textContent = email; });
           } else {
-            copyBtn.textContent = email;
+            copyEmailBtn.textContent = email;
           }
         });
       }
+
+      // =======================================================================
+      // 7. SMOOTH SCROLLING (desktop fine pointer only) & NAV JUMPS
+      // =======================================================================
+      let ty = window.scrollY;
+      let sy = window.scrollY;
+      let lastWheelMs = -1000;
+
+      if (finePointer && !reducedMotion) {
+        window.addEventListener('wheel', (e) => {
+          if (drawerOpen) return;
+          e.preventDefault();
+          const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+          const now = performance.now();
+          if (now - lastWheelMs > 250) ty = window.scrollY;
+          ty = clamp(ty + dy * 0.75, 0, maxScroll);
+          lastWheelMs = now;
+          window.scrollTo(0, ty);
+        }, { passive: false });
+      }
+
+      const navLogoEl = document.getElementById('nav-logo');
+      const navLinkEls = [...document.querySelectorAll('.nav-link')];
+      const navCtaEl = document.getElementById('nav-cta');
+
+      function jumpTo(target) {
+        let dest = 0;
+        if (target === 'process') dest = storyTop + storyRange * 0.20;
+        else if (target === 'wheel') dest = storyTop + storyRange * 0.48;
+        else if (target === 'product') dest = storyTop + storyRange * 0.74;
+        else if (target === 'manifesto') dest = manifestoTop;
+        ty = dest;
+        lastWheelMs = -1000;
+        window.scrollTo({ top: dest, behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
+
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          jumpTo(el.dataset.jump);
+        });
+      });
+
+      // =======================================================================
+      // 8. HERO LOAD SEQUENCE (Plane Catmull-Rom + 7 Pixel Icons + Morph)
+      // =======================================================================
+      const PLANE_KNOTS = [
+        [0.33, -3, 73],
+        [0.45, 4, 71],
+        [0.60, 13, 65],
+        [0.70, 22, 55],
+        [0.80, 31, 44],
+        [0.87, 32.5, 47.5],
+        [0.93, 26, 48],
+        [1.00, 21.5, 45],
+        [1.07, 22.5, 51.5],
+        [1.15, 27, 52],
+      ];
+
+      function catmullRom(p0, p1, p2, p3, t) {
+        const t2 = t * t, t3 = t2 * t;
+        return 0.5 * (
+          (2 * p1) +
+          (-p0 + p2) * t +
+          (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+          (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+        );
+      }
+
+      function catmullRomDeriv(p0, p1, p2, p3, t) {
+        const t2 = t * t;
+        return 0.5 * (
+          (-p0 + p2) +
+          2 * (2 * p0 - 5 * p1 + 4 * p2 - p3) * t +
+          3 * (-p0 + 3 * p1 - 3 * p2 + p3) * t2
+        );
+      }
+
+      function firstIconSlotPos() {
+        const iconGap = 0.2 * ic;
+        const totalW = 7 * ic + 6 * iconGap;
+        return { x: W * 0.5 - totalW * 0.5 + ic * 0.5, y: H * 0.40 };
+      }
+
+      function evalPlanePath(t) {
+        const land = firstIconSlotPos();
+        const pts = PLANE_KNOTS.map(([kt, xp, yp]) => [kt, (xp / 100) * W, (yp / 100) * H]);
+        pts.push([1.27, land.x, land.y]);
+
+        if (t <= pts[0][0]) {
+          const dx = catmullRomDeriv(pts[0][1], pts[0][1], pts[1][1], pts[2][1], 0);
+          const dy = catmullRomDeriv(pts[0][2], pts[0][2], pts[1][2], pts[2][2], 0);
+          return { x: pts[0][1], y: pts[0][2], dx, dy };
+        }
+        if (t >= pts[pts.length - 1][0]) {
+          const n = pts.length;
+          const dx = catmullRomDeriv(pts[n - 3][1], pts[n - 2][1], pts[n - 1][1], pts[n - 1][1], 1);
+          const dy = catmullRomDeriv(pts[n - 3][2], pts[n - 2][2], pts[n - 1][2], pts[n - 1][2], 1);
+          return { x: land.x, y: land.y, dx, dy };
+        }
+
+        let seg = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          if (t >= pts[i][0] && t <= pts[i + 1][0]) { seg = i; break; }
+        }
+        const t0 = pts[seg][0], t1 = pts[seg + 1][0];
+        const u = (t - t0) / Math.max(1e-5, t1 - t0);
+        const p0 = pts[Math.max(0, seg - 1)];
+        const p1 = pts[seg];
+        const p2 = pts[seg + 1];
+        const p3 = pts[Math.min(pts.length - 1, seg + 2)];
+
+        const x = catmullRom(p0[1], p1[1], p2[1], p3[1], u);
+        const y = catmullRom(p0[2], p1[2], p2[2], p3[2], u);
+        const dx = catmullRomDeriv(p0[1], p1[1], p2[1], p3[1], u);
+        const dy = catmullRomDeriv(p0[2], p1[2], p2[2], p3[2], u);
+        return { x, y, dx, dy };
+      }
+
+      // Precompute non-space letter count after step k
+      const morphSteps = [];
+      let lettersCounted = 0;
+      let prevIconsLeft = 7;
+      for (let k = 0; k < titleChars.length; k++) {
+        if (titleChars[k] !== ' ') lettersCounted++;
+        const lettersLeft = totalLetters - lettersCounted;
+        const iconsLeft = Math.ceil((7 * lettersLeft) / totalLetters);
+        const consumedIcon = iconsLeft < prevIconsLeft ? (7 - prevIconsLeft) : -1;
+        morphSteps.push({
+          k,
+          startT: 1.9 + k * 0.22,
+          prevIconsLeft,
+          iconsLeft,
+          consumedIcon,
+        });
+        prevIconsLeft = iconsLeft;
+      }
+
+      function layoutWidthForState(charCount, iconsLeft) {
+        const iconGap = 0.2 * ic;
+        const bridgeGap = 1.6 * iconGap;
+        const lw = prefixWidths[charCount] || 0;
+        const iw = iconsLeft > 0 ? iconsLeft * ic + (iconsLeft - 1) * iconGap : 0;
+        const gap = (charCount > 0 && iconsLeft > 0) ? bridgeGap : 0;
+        return { lw, iw, gap, total: lw + gap + iw, iconGap, bridgeGap };
+      }
+
+      function updateIntro(t) {
+        if (introDone) return;
+
+        // Nav logo: 0.15 -> 0.35
+        const logoP = reducedMotion ? 1 : eOutCubic((t - 0.15) / 0.20);
+        navLogoEl.style.opacity = logoP.toFixed(3);
+
+        // Nav links: 0.20 + i*0.03 -> 0.42 + i*0.03
+        navLinkEls.forEach((link, i) => {
+          const p = reducedMotion ? 1 : eOutCubic((t - (0.20 + i * 0.03)) / 0.22);
+          link.style.opacity = p.toFixed(3);
+          link.style.transform = `translate3d(0, ${((1 - p) * 6).toFixed(2)}px, 0)`;
+        });
+
+        // Full Resume button: 0.23 -> 0.42 wipe from right edge
+        const ctaP = reducedMotion ? 1 : eOutCubic((t - 0.23) / 0.19);
+        const leftInset = ((1 - ctaP) * 100).toFixed(2);
+        navCtaEl.style.clipPath = `inset(0 0 0 ${leftInset}% round ${(12 * nUnit).toFixed(1)}px)`;
+
+        if (reducedMotion) {
+          planeEl.style.opacity = '0';
+          iconEls.forEach((icEl) => { icEl.style.opacity = '0'; });
+          const fullW = prefixWidths[titleChars.length] || 0;
+          heroWordRowEl.style.transform = `translate3d(${(W * 0.5 - fullW * 0.5).toFixed(2)}px, -50%, 0)`;
+          charEls.forEach((c) => { c.style.opacity = '1'; c.style.clipPath = 'inset(0 0% 0 0)'; });
+          heroMetaEl.style.opacity = '1';
+          heroMetaEl.style.transform = 'none';
+          introDone = true;
+          return;
+        }
+
+        // Paper plane: 0.33 -> 1.27 flight, 1.27 -> 1.33 shrink & fade preserving landing angle
+        if (t < 0.33 || t > 1.34) {
+          planeEl.style.opacity = '0';
+        } else if (t <= 1.27) {
+          const pt = evalPlanePath(t);
+          const ang = (Math.atan2(pt.dy, pt.dx) * 180) / Math.PI + 18;
+          const fadeIn = clamp((t - 0.33) / 0.08, 0, 1);
+          planeEl.style.opacity = fadeIn.toFixed(3);
+          planeEl.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) rotate(${ang.toFixed(2)}deg) scale(1)`;
+        } else {
+          const endPt = evalPlanePath(1.27);
+          const landAng = (Math.atan2(endPt.dy, endPt.dx) * 180) / Math.PI + 18;
+          const u = clamp((t - 1.27) / 0.06, 0, 1);
+          const sc = lerp(1, 0.6, u);
+          planeEl.style.opacity = (1 - u).toFixed(3);
+          planeEl.style.transform = `translate3d(${endPt.x.toFixed(2)}px, ${endPt.y.toFixed(2)}px, 0) rotate(${landAng.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+
+        const STEP_DUR = 0.22;
+        const iconGap = 0.2 * ic;
+
+        // Subtle bio subline fades in once the name is formed (~4.2s -> 4.9s)
+        const metaP = eOutCubic((t - 4.1) / 0.7);
+        heroMetaEl.style.opacity = metaP.toFixed(3);
+        heroMetaEl.style.transform = `translate3d(0, ${((1 - metaP) * 10).toFixed(2)}px, 0)`;
+
+        if (t < 1.9) {
+          charEls.forEach((c) => { c.style.opacity = '0'; c.style.clipPath = 'inset(0 100% 0 0)'; });
+          const { total } = layoutWidthForState(0, 7);
+          const startX = W * 0.5 - total * 0.5 + ic * 0.5;
+          heroWordRowEl.style.transform = `translate3d(${(W * 0.5 - total * 0.5).toFixed(2)}px, -50%, 0)`;
+
+          iconEls.forEach((icEl, idx) => {
+            const x = startX + idx * (ic + iconGap);
+            let op = 0, sc = 0;
+            if (idx === 0) {
+              if (t >= 1.27) {
+                op = clamp((t - 1.27) / 0.06, 0, 1);
+                sc = eBackOut((t - 1.27) / 0.18, 1.15);
+              }
+            } else {
+              const j = idx - 1;
+              const appearT = 1.27 + (0.03 + j * 0.07);
+              if (t >= appearT) {
+                op = clamp((t - appearT) / 0.12, 0, 1);
+                sc = eBackOut((t - appearT) / 0.32, 1.15);
+              }
+            }
+            icEl.style.opacity = op.toFixed(3);
+            icEl.style.filter = 'none';
+            icEl.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0) scale(${sc.toFixed(3)})`;
+          });
+          return;
+        }
+
+        // Morphing phase: t >= 1.9
+        const rawStep = (t - 1.9) / STEP_DUR;
+        const stepIdx = Math.min(titleChars.length - 1, Math.floor(rawStep));
+        const stepFrac = clamp(rawStep - stepIdx, 0, 1);
+        const glide = eGlide(stepFrac);
+
+        const prevChars = stepIdx;
+        const nextChars = stepIdx + 1;
+        const prevIc = stepIdx === 0 ? 7 : morphSteps[stepIdx - 1].iconsLeft;
+        const nextIc = morphSteps[stepIdx].iconsLeft;
+
+        const prevLayout = layoutWidthForState(prevChars, prevIc);
+        const nextLayout = layoutWidthForState(nextChars, nextIc);
+        const curTotal = lerp(prevLayout.total, nextLayout.total, glide);
+        const groupLeft = W * 0.5 - curTotal * 0.5;
+
+        heroWordRowEl.style.transform = `translate3d(${groupLeft.toFixed(2)}px, -50%, 0)`;
+
+        for (let i = 0; i < titleChars.length; i++) {
+          const c = charEls[i];
+          if (i < stepIdx) {
+            c.style.opacity = '1';
+            c.style.clipPath = 'inset(0 0% 0 0)';
+          } else if (i === stepIdx) {
+            const wipe = clamp((stepFrac - 0.32) / 0.58, 0, 1);
+            c.style.opacity = wipe > 0 ? '1' : '0';
+            c.style.clipPath = `inset(0 ${((1 - wipe) * 100).toFixed(2)}% 0 0)`;
+          } else {
+            c.style.opacity = '0';
+            c.style.clipPath = 'inset(0 100% 0 0)';
+          }
+        }
+
+        const firstRemainingIdx = 7 - nextIc;
+        const consumedIdx = morphSteps[stepIdx].consumedIcon;
+        const prevIconsStart = (W * 0.5 - prevLayout.total * 0.5) + prevLayout.lw + prevLayout.gap + ic * 0.5;
+        const nextIconsStart = (W * 0.5 - nextLayout.total * 0.5) + nextLayout.lw + nextLayout.gap + ic * 0.5;
+
+        for (let idx = 0; idx < 7; idx++) {
+          const icEl = iconEls[idx];
+          if (idx < firstRemainingIdx && idx !== consumedIdx) {
+            icEl.style.opacity = '0';
+          } else if (idx === consumedIdx) {
+            const x = lerp(prevIconsStart, prevIconsStart - ic * 0.14, stepFrac);
+            if (stepFrac <= 0.45) {
+              const u = stepFrac / 0.45;
+              const syS = lerp(1, 0.16, u);
+              const sxS = lerp(1, 1.25, u);
+              const rot = lerp(0, -28, u);
+              const br = lerp(1, 0, u);
+              icEl.style.opacity = '1';
+              icEl.style.filter = `brightness(${br.toFixed(3)})`;
+              icEl.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0) rotate(${rot.toFixed(2)}deg) scale(${sxS.toFixed(3)}, ${syS.toFixed(3)})`;
+            } else {
+              const u = (stepFrac - 0.45) / 0.55;
+              const rot = lerp(-28, -90, u);
+              icEl.style.opacity = (1 - u).toFixed(3);
+              icEl.style.filter = 'brightness(0)';
+              icEl.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0) rotate(${rot.toFixed(2)}deg) scale(1.25, 0.16)`;
+            }
+          } else {
+            const prevSlot = idx - (7 - prevIc);
+            const nextSlot = idx - (7 - nextIc);
+            const px = prevIconsStart + prevSlot * (ic + iconGap);
+            const nx = nextIconsStart + nextSlot * (ic + iconGap);
+            const x = lerp(px, nx, glide);
+            icEl.style.opacity = '1';
+            icEl.style.filter = 'none';
+            icEl.style.transform = `translate3d(${x.toFixed(2)}px, 0px, 0) scale(1)`;
+          }
+        }
+
+        if (rawStep >= titleChars.length + 0.15 && t >= 4.95) {
+          introDone = true;
+        }
+      }
+
+      // =======================================================================
+      // 9. 12 CARDS CHOREOGRAPHY (Fan -> Scatter -> Pile -> Wheel)
+      // =======================================================================
+      const RISE_DELAYS = { 5: 0.53, 2: 0.60, 0: 0.63, 1: 0.70, 3: 0.80, 4: 0.86 };
+
+      const SCATTER_DESKTOP = [
+        [0.08, 0.46, -20],
+        [0.20, 0.86, -12],
+        [0.80, 0.84, 14],
+        [0.38, 1.04, -8],
+        [0.92, 0.42, 16],
+        [0.62, 1.04, 9],
+      ];
+      const SCATTER_MOBILE = [
+        [0.06, 0.60, -20],
+        [0.45, 0.66, 12],
+        [0.94, 0.60, 16],
+        [0.22, 0.93, -14],
+        [0.72, 0.96, 9],
+        [0.50, 1.30, 0],
+      ];
+
+      function angularStepRad(R) {
+        return 2 * Math.asin(Math.min(0.98, (1.05 * cw) / (2 * R)));
+      }
+
+      function fanPose(i) {
+        if (i >= 6) return [W * 0.5, H * 1.4, 0, 1, 0];
+        const R = isMobile ? W * 1.35 : (1250 * W) / 1440;
+        const rad = (i - 2.5) * angularStepRad(R);
+        const deg = (rad * 180) / Math.PI;
+        const cx = isMobile ? W * 0.5 : W * 0.55;
+        const cy = H * 0.86 + R;
+        const x = isMobile ? cx + R * Math.sin(rad) : cx + R * Math.sin(rad) - W * 0.02;
+        const y = cy - R * Math.cos(rad) + (isMobile ? cw * 0.2 : 0);
+        return [x, y, deg, 1, 1];
+      }
+
+      function scatterPose(i) {
+        if (i >= 6) return [W * 0.5, H * 1.4, 0, 1, 0];
+        const tbl = isMobile ? SCATTER_MOBILE : SCATTER_DESKTOP;
+        let [xf, yf, rot] = tbl[i];
+        if (H < 500 && yf < 0.1) yf += 0.08;
+        return [W * xf, H * yf, rot, 1, 1];
+      }
+
+      function pilePose(i) {
+        const x = W * 0.5 + ((i % 3) - 1) * cw * 0.08;
+        const y = H * 0.62 + (((i * 7) % 5) - 2) * cw * 0.04;
+        const sign = i % 2 === 0 ? 1 : -1;
+        const rot = sign * (4 + i * 1.3);
+        return [x, y, rot, 1, 1];
+      }
+
+      function wheelPose(i, rotSlots) {
+        const R = isMobile ? W * 1.2 : (900 * W) / 1440;
+        const step = angularStepRad(R);
+        const mod = (((i + rotSlots) % 12) + 12) % 12;
+        const slot = mod - 5.5;
+        const rad = slot * step;
+        const deg = (rad * 180) / Math.PI;
+        const cx = W * 0.5;
+        const cy = H * (isMobile ? 0.76 : 0.82) + R;
+        const x = cx + R * Math.sin(rad);
+        const y = cy - R * Math.cos(rad);
+        const op = Math.abs(deg) < 62 ? 1 : 0;
+        return [x, y, deg, 1, op];
+      }
+
+      function lerpPose(a, b, t) {
+        return [
+          lerp(a[0], b[0], t),
+          lerp(a[1], b[1], t),
+          lerp(a[2], b[2], t),
+          lerp(a[3], b[3], t),
+          lerp(a[4], b[4], t),
+        ];
+      }
+
+      const curCardPoses = Array.from({ length: 12 }, (_, i) => fanPose(i));
+
+      // =======================================================================
+      // 10. TIME-BASED REVEALS (Process words & Sky words)
+      // =======================================================================
+      const processEl = document.getElementById('process');
+      const processWords = [...processEl.querySelectorAll('.pw')];
+      const processSubEl = document.getElementById('process-sub');
+      const processBtnEl = document.getElementById('process-btn');
+      let processRevealStart = null;
+
+      const skyWordEls = [
+        ...document.querySelectorAll('#sky-words-tl .sw'),
+        ...document.querySelectorAll('#sky-words-br .sw'),
+      ];
+      const SKY_WORD_DELAYS = [0, 0.12, 0.24, 0.45, 0.57, 0.69, 0.81];
+      let skyRevealStart = null;
+
+      function resetProcessReveal() {
+        processRevealStart = null;
+        processWords.forEach((w) => {
+          w.style.opacity = '0';
+          w.style.transform = 'translateY(0.35em)';
+          w.style.filter = 'blur(6px)';
+        });
+        processSubEl.style.opacity = '0';
+        processSubEl.style.transform = 'translateY(8px)';
+        processBtnEl.style.opacity = '0';
+        processBtnEl.style.transform = 'translateY(8px)';
+      }
+
+      function updateProcessReveal(nowSec) {
+        if (processRevealStart === null) processRevealStart = nowSec;
+        const elapsed = nowSec - processRevealStart;
+        processWords.forEach((w, i) => {
+          const u = eOutCubic((elapsed - i * 0.11) / 0.55);
+          w.style.opacity = u.toFixed(3);
+          w.style.transform = `translateY(${((1 - u) * 0.35).toFixed(3)}em)`;
+          w.style.filter = `blur(${((1 - u) * 6).toFixed(2)}px)`;
+        });
+        const subU = eOutCubic((elapsed - 0.70) / 0.50);
+        processSubEl.style.opacity = subU.toFixed(3);
+        processSubEl.style.transform = `translateY(${((1 - subU) * 8).toFixed(2)}px)`;
+
+        const btnU = eOutCubic((elapsed - 0.85) / 0.50);
+        processBtnEl.style.opacity = btnU.toFixed(3);
+        processBtnEl.style.transform = `translateY(${((1 - btnU) * 8).toFixed(2)}px)`;
+      }
+
+      function resetSkyWords() {
+        skyRevealStart = null;
+        skyWordEls.forEach((w) => {
+          w.style.opacity = '0';
+          w.style.transform = 'translateY(0.3em)';
+          w.style.filter = 'blur(6px)';
+        });
+      }
+
+      function updateSkyWords(nowSec) {
+        if (skyRevealStart === null) skyRevealStart = nowSec;
+        const elapsed = nowSec - skyRevealStart;
+        skyWordEls.forEach((w, i) => {
+          const u = eOutCubic((elapsed - SKY_WORD_DELAYS[i]) / 0.60);
+          w.style.opacity = u.toFixed(3);
+          w.style.transform = `translateY(${((1 - u) * 0.3).toFixed(3)}em)`;
+          w.style.filter = `blur(${((1 - u) * 6).toFixed(2)}px)`;
+        });
+      }
+
+      // =======================================================================
+      // 11. MASTER ANIMATION LOOP
+      // =======================================================================
+      let elapsedSec = 0;
+      let lastNow = performance.now();
+      let skyProg = 0;
+
+      function tick(now) {
+        if (document.hidden) {
+          lastNow = now;
+          requestAnimationFrame(tick);
+          return;
+        }
+        const dt = Math.min(48, Math.max(4, now - lastNow));
+        lastNow = now;
+        elapsedSec += dt / 1000;
+        const t = elapsedSec;
+
+        if (finePointer && !reducedMotion) {
+          if (now - lastWheelMs > 250) ty = window.scrollY;
+          const kScroll = 1 - Math.pow(1 - 0.06, dt / 16.67);
+          sy += (ty - sy) * kScroll;
+        } else {
+          sy = window.scrollY;
+        }
+
+        updateIntro(t);
+
+        if (reducedMotion) {
+          for (let i = 0; i < 12; i++) {
+            const fp = fanPose(i);
+            const el = cardEls[i];
+            el.style.opacity = fp[4].toFixed(3);
+            el.style.pointerEvents = fp[4] > 0.5 ? 'auto' : 'none';
+            el.style.transform = `translate3d(${fp[0].toFixed(1)}px, ${fp[1].toFixed(1)}px, 0) rotate(${fp[2].toFixed(2)}deg) scale(${fp[3].toFixed(3)})`;
+          }
+          return;
+        }
+
+        const p = clamp((sy - storyTop) / storyRange, 0, 1);
+
+        // Hero headline & meta fade before reaching nav (1:1 with native scroll)
+        const navHeight = 86 * nUnit;
+        const headlineTop = H * 0.40 - hfs * 0.5 - window.scrollY;
+        const heroFade = clamp((headlineTop - (navHeight + 0.55 * hfs)) / (1.35 * hfs), 0, 1);
+        heroHeadlineEl.style.opacity = heroFade.toFixed(3);
+        if (introDone) {
+          heroMetaEl.style.opacity = heroFade.toFixed(3);
+        }
+
+        // Process block visibility & one-time reveal
+        if (p < 0.05) {
+          processEl.classList.remove('is-visible');
+          processEl.style.opacity = '0';
+          processEl.style.pointerEvents = 'none';
+          if (processRevealStart !== null) resetProcessReveal();
+        } else {
+          processEl.classList.add('is-visible');
+          const procOp = clamp((p - 0.05) / 0.025, 0, 1);
+          processEl.style.opacity = procOp.toFixed(3);
+          processEl.style.pointerEvents = skyProg > 0.25 ? 'none' : 'auto';
+          if (p > 0.078) updateProcessReveal(t);
+        }
+
+        // Compute target card poses
+        const wheelTurnP = eInOut(clamp((p - 0.41) / 0.16, 0, 1));
+        const rotSlots = -3 * wheelTurnP;
+        let allCardsSettled = true;
+        const cardsClickable = skyProg < 0.2;
+
+        for (let i = 0; i < 12; i++) {
+          let target;
+          if (p <= 0.004) {
+            target = fanPose(i);
+            if (i < 6) {
+              const d = RISE_DELAYS[i];
+              if (t < d) {
+                target = [target[0], H + cw * 1.2, target[2] + 8, 1, 0];
+              } else if (t < d + 0.7) {
+                const u = eBackOut((t - d) / 0.7, 1.15);
+                const yStart = H + cw * 1.2;
+                target = [
+                  target[0],
+                  lerp(yStart, target[1], u),
+                  lerp(target[2] + 8, target[2], u),
+                  1,
+                  clamp((t - d) / 0.14, 0, 1),
+                ];
+              }
+            }
+          } else if (p < 0.21) {
+            const u = eInOut(clamp((p - 0.004) / 0.081, 0, 1));
+            target = lerpPose(fanPose(i), scatterPose(i), u);
+          } else if (p < 0.31) {
+            const u = eInOut(clamp((p - 0.21) / 0.10, 0, 1));
+            const from = scatterPose(i);
+            const to = pilePose(i);
+            target = lerpPose(from, to, u);
+            if (i >= 6) target[4] = i >= 8 ? u : clamp(u * 1.25, 0, 1);
+          } else if (p < 0.41) {
+            const u = eGlide(clamp((p - 0.31) / 0.10, 0, 1));
+            target = lerpPose(pilePose(i), wheelPose(i, 0), u);
+          } else {
+            target = wheelPose(i, rotSlots);
+          }
+
+          const cur = curCardPoses[i];
+          const isWrapJump = Math.abs(target[2] - cur[2]) > 90 && (target[4] === 0 || cur[4] < 0.05);
+          if (p <= 0.004 || isWrapJump) {
+            cur[0] = target[0]; cur[1] = target[1]; cur[2] = target[2]; cur[3] = target[3]; cur[4] = target[4];
+          } else {
+            const w = 0.055 + (i % 4) * 0.008;
+            const k = 1 - Math.pow(1 - w, dt / 16.67);
+            cur[0] += (target[0] - cur[0]) * k;
+            cur[1] += (target[1] - cur[1]) * k;
+            cur[2] += (target[2] - cur[2]) * k;
+            cur[3] += (target[3] - cur[3]) * k;
+            cur[4] += (target[4] - cur[4]) * k;
+          }
+
+          if (Math.abs(cur[0] - target[0]) > 3 || Math.abs(cur[1] - target[1]) > 3 || Math.abs(cur[2] - target[2]) > 1) {
+            allCardsSettled = false;
+          }
+
+          const el = cardEls[i];
+          el.style.opacity = cur[4].toFixed(3);
+          el.style.pointerEvents = (cardsClickable && cur[4] > 0.55) ? 'auto' : 'none';
+          el.style.transform = `translate3d(${cur[0].toFixed(2)}px, ${cur[1].toFixed(2)}px, 0) rotate(${cur[2].toFixed(2)}deg) scale(${cur[3].toFixed(3)})`;
+        }
+
+        // Gated Sky Panel (p: 0.62 -> 0.74)
+        let skyTarget = 0;
+        if (p >= 0.62 && (wheelTurnP >= 0.999 && allCardsSettled || skyProg > 0.02)) {
+          skyTarget = clamp((p - 0.62) / 0.12, 0, 1);
+        }
+        const kSky = 1 - Math.pow(1 - 0.09, dt / 16.67);
+        skyProg += (skyTarget - skyProg) * kSky;
+        if (skyProg < 0.001 && skyTarget === 0) skyProg = 0;
+
+        if (skyProg > 0.001) {
+          skyPanelEl.classList.add('is-open');
+          const eSky = eInOut(skyProg);
+          const initTop = isMobile ? 36 : 28;
+          const initBottom = isMobile ? 48 : 52;
+          const initSide = isMobile ? 29 : 41.5;
+          const topI = lerp(initTop, 0, eSky);
+          const botI = lerp(initBottom, 0, eSky);
+          const sideI = lerp(initSide, 0, eSky);
+          const radI = lerp(14, 0, eSky);
+          skyPanelEl.style.clipPath = `inset(${topI.toFixed(2)}% ${sideI.toFixed(2)}% ${botI.toFixed(2)}% ${sideI.toFixed(2)}% round ${radI.toFixed(2)}px)`;
+
+          const bgScale = lerp(1.18, 1, eSky);
+          skyPlateEl.style.transform = `scale(${bgScale.toFixed(4)})`;
+          skyVideoEl.style.transform = `scale(${bgScale.toFixed(4)})`;
+
+          const inManifesto = sy > manifestoTop + H * 0.2;
+          if (!videoAttached) {
+            videoAttached = true;
+            skyVideoEl.src = ASSETS.skyVideo;
+            skyVideoEl.playbackRate = 0.6;
+          }
+          if (!inManifesto && !videoShouldPlay) {
+            videoShouldPlay = true;
+            skyVideoEl.playbackRate = 0.6;
+            const pr = skyVideoEl.play();
+            if (pr && pr.catch) pr.catch(() => {});
+          } else if (inManifesto && videoShouldPlay) {
+            videoShouldPlay = false;
+            skyVideoEl.pause();
+          }
+
+          if (skyProg > 0.97) updateSkyWords(t);
+          else if (skyRevealStart !== null && skyProg < 0.5) resetSkyWords();
+
+          const yawP = clamp((p - 0.74) / 0.14, 0, 1);
+          const yawDeg = lerp(-10, 10, yawP);
+          const zoomGate = clamp((skyProg - 0.90) / 0.10, 0, 1);
+          const q = Math.pow(clamp((p - 0.88) / 0.09, 0, 1), 1.6) * zoomGate;
+          const bobAmp = clamp((p - 0.72) / 0.04, 0, 1) * (1 - clamp(q * 3, 0, 1));
+          const bobY = Math.sin(t * 1.6) * 6 * nUnit * bobAmp;
+
+          const baseScale = lerp(0.5, 1, eSky);
+          const totalScale = baseScale * (1 + q * q * 28);
+
+          cameraWrapEl.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0) scale(${totalScale.toFixed(4)})`;
+          cameraSpriteEl.style.transform = `perspective(900px) rotateY(${yawDeg.toFixed(2)}deg)`;
+          cameraSpriteEl.style.filter = q > 0.25
+            ? 'none'
+            : `drop-shadow(0 ${(camw * 0.12).toFixed(1)}px ${(camw * 0.08).toFixed(1)}px rgba(60, 52, 70, ${(0.22 * (1 - q * 4)).toFixed(3)}))`;
+
+          const blackOp = clamp((q - 0.45) / 0.40, 0, 1);
+          blackoutEl.style.opacity = blackOp.toFixed(3);
+        } else {
+          skyPanelEl.classList.remove('is-open');
+          blackoutEl.style.opacity = '0';
+          if (videoShouldPlay) {
+            videoShouldPlay = false;
+            skyVideoEl.pause();
+          }
+          if (skyRevealStart !== null) resetSkyWords();
+        }
+
+        // Nav dark mode & active link
+        const isDark = p > 0.985 || sy >= manifestoTop - H * 0.1;
+        document.body.classList.toggle('dark-nav', isDark);
+
+        let currentNav = 'home';
+        if (sy >= manifestoTop - H * 0.25) currentNav = 'manifesto';
+        else if (p >= 0.62) currentNav = 'product';
+        else if (p >= 0.35) currentNav = 'wheel';
+        else if (p >= 0.08) currentNav = 'process';
+
+        navLinkEls.forEach((a) => {
+          if (!a.dataset.jump) return;
+          a.classList.toggle('is-current', a.dataset.jump === currentNav);
+        });
+
+        // Manifesto horizontal scroll & zero-thrash one-time reveals
+        const mp = clamp((sy - manifestoTop) / manifestoRange, 0, 1);
+        const startX = W * (isMobile ? 0.08 : 0.06);
+        const endX = -(trackWidth - W * 0.9);
+        const trackX = lerp(startX, endX, mp);
+        mTrackEl.style.transform = `translate3d(${trackX.toFixed(2)}px, -50%, 0)`;
+
+        const mRectTop = manifestoTop - sy;
+        if (mRectTop <= H * 0.2) {
+          const threshold = W * (isMobile ? 0.92 : 0.86);
+          for (let i = 0; i < mRevealables.length; i++) {
+            const el = mRevealables[i];
+            if (el.dataset.shown) continue;
+            const itemLeft = trackX + (mItemOffsets[i] || 0);
+            if (itemLeft <= threshold) {
+              el.dataset.shown = '1';
+              el.classList.add('is-shown');
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', () => {
+        computeScale();
+      });
+
+      requestAnimationFrame(tick);
     })();
   </script>
 </body>
