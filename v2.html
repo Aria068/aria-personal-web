@@ -1056,6 +1056,51 @@
       pointer-events: none;
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
+
+    /* ===== Aria mascot (live2d-style widget) ===== */
+    .mascot {
+      position: fixed; right: clamp(10px, 2vw, 28px); bottom: 0; z-index: 60;
+      width: 118px; height: 252px;
+      transition: transform .6s var(--ease-spring), opacity .4s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mascot.is-away, .mascot.is-peek { transform: translateY(78%); }
+    .mascot.is-hidden { opacity: 0; pointer-events: none; transform: translateY(30px); }
+    .mascot-canvas {
+      position: absolute; left: -12%; bottom: -4px; width: 124%; height: 104%;
+      cursor: pointer;
+    }
+    .mascot-canvas:focus-visible { outline: 2px solid var(--harbour-deep); outline-offset: 2px; border-radius: 16px; }
+    .mascot-shadow {
+      position: absolute; left: 50%; bottom: 2px; width: 70%; height: 10px; transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(43,40,60,.22), transparent); pointer-events: none;
+    }
+    .mascot-bubble {
+      position: absolute; right: 96%; bottom: 68%; width: max-content; max-width: 230px;
+      padding: 10px 14px; border-radius: 18px 18px 4px 18px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+      box-shadow: var(--shadow-md); color: var(--ink);
+      font-size: var(--fs-sm); line-height: 1.4; font-weight: 500;
+      opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 100% 100%;
+      transition: opacity .25s ease, transform .35s var(--ease-spring); pointer-events: none;
+    }
+    .mascot-bubble.is-on { opacity: 1; transform: none; }
+    .mascot-bubble b { font-weight: 650; }
+    .mascot-x {
+      position: absolute; right: 2px; top: 12%; width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--ink);
+      font-size: 13px; line-height: 1; display: grid; place-items: center;
+      opacity: 0; transition: opacity .2s ease; cursor: pointer;
+    }
+    .mascot:hover .mascot-x, .mascot-x:focus-visible { opacity: .85; }
+    .mascot.is-away .mascot-x, .mascot.is-peek .mascot-x { display: none; }
+    .mascot.is-peek .mascot-bubble { opacity: 0; }
+    @media (max-width: 760px) {
+      .mascot { width: 84px; height: 180px; right: 6px; }
+      .mascot-bubble { max-width: 190px; font-size: var(--fs-xs); }
+      .mascot-x { opacity: .7; right: auto; left: -8px; top: 34%; }
+    }
     .drawer-backdrop.is-open {
       opacity: 1;
       visibility: visible;
@@ -1531,6 +1576,13 @@
 
 
   <!-- 4. FULL RESUME & 3 PUBLISHED PAPERS DRAWER -->
+  <div class="mascot" id="mascot">
+    <div class="mascot-shadow"></div>
+    <canvas class="mascot-canvas" id="mascot-canvas" tabindex="0" role="button" aria-label="Aria mascot: say hi"></canvas>
+    <div class="mascot-bubble" id="mascot-bubble" role="status" aria-live="polite"></div>
+    <button class="mascot-x" id="mascot-x" type="button" aria-label="Tuck the mascot away">×</button>
+  </div>
+
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
   <aside class="dossier-drawer" id="dossier-drawer" role="dialog" aria-modal="true" aria-label="Aria Shi Full Resume and Papers">
     <div class="drawer-top">
@@ -3011,6 +3063,259 @@
       });
 
       requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <script>
+    /* Aria mascot: a live2d-style rig on a single cut-out sprite.
+       WebGL grid mesh: head turn/tilt with face parallax, hair sway, breathing,
+       blinking eyelids drawn in the fragment shader. */
+    (() => {
+      const root = document.getElementById('mascot');
+      const cv = document.getElementById('mascot-canvas');
+      const bubble = document.getElementById('mascot-bubble');
+      const btnX = document.getElementById('mascot-x');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: true });
+      if (!gl) { root.remove(); return; }
+
+      const PAD_X = 0.1, PAD_Y = 0.04; // canvas margin around the sprite (fractions of sprite size)
+      const VS = `
+        attribute vec2 a_uv;
+        uniform vec2 u_look; uniform float u_tilt, u_breath, u_sway, u_body, u_hop, u_aspect, u_squash;
+        varying vec2 v_uv;
+        void main() {
+          vec2 uv = a_uv; float v = uv.y;
+          vec2 p = vec2(uv.x, v * u_aspect);
+          float headW = 1.0 - smoothstep(0.30, 0.50, v);
+          // face parallax: inner features shift a little more than the hair outline -> fake 3D turn
+          float faceW = 1.0 - smoothstep(0.10, 0.20, length((uv - vec2(0.47, 0.25)) * vec2(1.0, 2.1)));
+          p.x += (u_look.x * 0.020 * headW + u_look.x * 0.012 * faceW);
+          p.y += (u_look.y * 0.010 * headW + u_look.y * 0.010 * faceW) * u_aspect;
+          vec2 piv = vec2(0.5, 0.37 * u_aspect);
+          float a = u_tilt * headW; float c = cos(a), s = sin(a);
+          p = piv + mat2(c, s, -s, c) * (p - piv);
+          float side = smoothstep(0.14, 0.30, abs(uv.x - 0.5));
+          float hairW = smoothstep(0.26, 0.56, v) * (1.0 - smoothstep(0.56, 0.64, v)) * side;
+          p.x += u_sway * 0.035 * hairW;
+          p.y -= u_breath * 0.006 * smoothstep(0.95, 0.40, v) * u_aspect;
+          p.x += u_body * 0.012 * pow(1.0 - v, 1.5);
+          // squash & stretch around the feet when hopping
+          p.y = u_aspect - (u_aspect - p.y) * (1.0 + u_squash);
+          p.x = 0.5 + (p.x - 0.5) * (1.0 - u_squash * 0.6);
+          p.y -= u_hop * u_aspect;
+          vec2 q = vec2((p.x + ${PAD_X}) / (1.0 + 2.0 * ${PAD_X}), (p.y / u_aspect + ${PAD_Y}) / (1.0 + 2.0 * ${PAD_Y}));
+          gl_Position = vec4(q.x * 2.0 - 1.0, 1.0 - q.y * 2.0, 0.0, 1.0);
+          v_uv = uv;
+        }`;
+      const FS = `
+        precision mediump float;
+        uniform sampler2D u_tex; uniform float u_blink;
+        varying vec2 v_uv;
+        const vec3 SKIN = vec3(254.0, 226.0, 212.0) / 255.0;
+        const vec3 LASH = vec3(58.0, 32.0, 30.0) / 255.0;
+        vec4 lid(vec4 col, vec2 c, vec2 r) {
+          vec2 d = (v_uv - c) / r;
+          float inside = 1.0 - smoothstep(0.88, 1.0, length(d));
+          float arc = 0.20 * u_blink * (1.0 - d.x * d.x);
+          float top = -1.0 + 1.24 * u_blink + arc;
+          float bot = 1.0 - 0.76 * u_blink + arc;
+          float aa = 0.06;
+          float cover = max(1.0 - smoothstep(top - aa, top + aa, d.y), smoothstep(bot - aa, bot + aa, d.y));
+          vec3 rgb = mix(col.rgb, SKIN, cover * inside);
+          float line = (1.0 - smoothstep(0.05, 0.11, abs(d.y - top))) * step(0.04, u_blink)
+                     * (1.0 - smoothstep(0.80, 0.98, abs(d.x)));
+          rgb = mix(rgb, LASH, line * inside);
+          return vec4(rgb * col.a, col.a);
+        }
+        void main() {
+          vec4 col = texture2D(u_tex, v_uv);
+          if (u_blink > 0.0) {
+            vec3 un = col.a > 0.0 ? col.rgb / col.a : col.rgb;
+            vec4 c = vec4(un, col.a);
+            vec2 R = vec2(0.095, 0.037);
+            if (v_uv.y > 0.2 && v_uv.y < 0.31) {
+              c = lid(vec4(c.rgb, c.a), vec2(0.3072, 0.2587), R);
+              c.rgb = c.a > 0.0 ? c.rgb / c.a : c.rgb;
+              c = lid(vec4(c.rgb, c.a), vec2(0.6335, 0.2587), R);
+              gl_FragColor = c; return;
+            }
+          }
+          gl_FragColor = col;
+        }`;
+      const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      const U = {}; ['u_look','u_tilt','u_breath','u_sway','u_body','u_hop','u_aspect','u_squash','u_blink','u_tex']
+        .forEach((k) => { U[k] = gl.getUniformLocation(prog, k); });
+
+      // grid mesh
+      const GX = 16, GY = 40, verts = [], idx = [];
+      for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++) verts.push(i / GX, j / GY);
+      for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
+        const a = j * (GX + 1) + i, b = a + 1, c = a + GX + 1, d = c + 1;
+        idx.push(a, b, c, b, d, c);
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+      const aUV = gl.getAttribLocation(prog, 'a_uv');
+      gl.enableVertexAttribArray(aUV); gl.vertexAttribPointer(aUV, 2, gl.FLOAT, false, 0, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+      let ready = false, aspect = 684 / 320;
+      const img = new Image();
+      img.onload = () => {
+        aspect = img.naturalHeight / img.naturalWidth;
+        const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }
+        catch (e) { root.remove(); return; } // e.g. opened from file:// (tainted image)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.uniform1i(U.u_tex, 0); ready = true;
+      };
+      img.onerror = () => root.remove();
+      img.src = './assets/aria-avatar.webp';
+
+      const resize = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const r = cv.getBoundingClientRect();
+        cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+        gl.viewport(0, 0, cv.width, cv.height);
+      };
+      resize(); addEventListener('resize', resize);
+
+      // ---- behaviour ----
+      const LINES = {
+        intro: ["Hi, I'm <b>Aria</b> 👋 Scroll down to see my story.", "I scale AI products from <b>0 → 1</b>."],
+        process: ["Psst, you can <b>drag the cards</b> ← →", "AdaL went <b>9× ARR</b> on my watch."],
+        wheel: ["12 milestones! <b>Click a card</b> for the details.", "I'm idle-spinning the wheel for you ✨"],
+        facts: ["CS <b>Ph.D.</b> at Santa Clara University 🎓", "<b>200K</b> builders in the AdaL community.",
+                "AdalFlow has <b>4K+ ★</b> on GitHub.", "Papers at <b>CAIS</b>, <b>PrivateNLP</b> &amp; <b>EdgeSP</b>.",
+                "Want the full story? Hit <b>Full Resume</b> ↗"],
+      };
+      let bubbleTimer = 0, factI = 0, lastZone = '', said = {};
+      const say = (html, ms = 4200) => {
+        bubble.innerHTML = html; bubble.classList.add('is-on');
+        clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('is-on'), ms);
+      };
+      const zone = () => {
+        const st = document.getElementById('story');
+        if (!st) return 'intro';
+        const r = st.getBoundingClientRect(), H = innerHeight;
+        if (r.top > H * 0.5) return 'intro';
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, st.offsetHeight - H)));
+        return p >= 0.47 ? 'wheel' : 'process';
+      };
+
+      let away = localStorage.getItem('aria-mascot-away') === '1';
+      root.classList.toggle('is-away', away);
+      btnX.addEventListener('click', (e) => {
+        e.stopPropagation(); away = true; root.classList.add('is-away'); bubble.classList.remove('is-on');
+        localStorage.setItem('aria-mascot-away', '1');
+      });
+
+      let hopT = -1, waveT = -1;
+      const poke = () => {
+        if (away) { away = false; root.classList.remove('is-away'); localStorage.removeItem('aria-mascot-away');
+          say("I'm back! 🙌"); hopT = performance.now(); return; }
+        hopT = performance.now(); waveT = hopT;
+        say(LINES.facts[factI++ % LINES.facts.length]);
+      };
+      cv.addEventListener('click', poke);
+      cv.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
+      cv.addEventListener('pointerenter', () => { if (fine && !away && !bubble.classList.contains('is-on')) say(LINES[zone()][0], 3000); });
+
+      let px = innerWidth * 0.5, py = innerHeight * 0.4, lastMove = 0;
+      addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; lastMove = performance.now(); }, { passive: true });
+      let lastSY = scrollY, scrollV = 0;
+
+      // state with spring physics
+      const S = { lx: 0, ly: 0, tilt: 0, sway: 0, swayV: 0, body: 0 };
+      let nextBlink = performance.now() + 1800, blinkStart = -1, dbl = false;
+      const drawer = document.getElementById('dossier-drawer') || document.querySelector('.dossier-drawer');
+
+      const frame = (now) => {
+        requestAnimationFrame(frame);
+        if (!ready) return;
+        const t = now / 1000;
+        const drawerOpen = drawer && drawer.classList.contains('is-open');
+        root.classList.toggle('is-hidden', !!drawerOpen);
+        // phones: duck down over the card story so she never blocks a swipe
+        root.classList.toggle('is-peek', !fine && innerWidth <= 760 && zone() !== 'intro');
+
+        // zone-based greetings, once per zone
+        const z = zone();
+        if (z !== lastZone) {
+          lastZone = z;
+          if (!said[z] && !away && t > 5) { said[z] = 1; setTimeout(() => { if (zone() === z) say(LINES[z][z === 'intro' ? 0 : 0]); }, 600); }
+        }
+        if (!said.intro && t > 5.5 && z === 'intro' && !away) { said.intro = 1; say(LINES.intro[0], 4800); }
+
+        if (drawerOpen) return;
+
+        // where to look
+        const r = cv.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height * 0.28;
+        let tx, ty;
+        if (fine && now - lastMove < 6000) {
+          tx = Math.max(-1, Math.min(1, (px - cx) / (innerWidth * 0.45)));
+          ty = Math.max(-1, Math.min(1, (py - cy) / (innerHeight * 0.5)));
+        } else {
+          tx = -0.6 + 0.35 * Math.sin(t * 0.4); ty = -0.15 + 0.25 * Math.sin(t * 0.31 + 1.3);
+        }
+        const k = 1 - Math.pow(0.9, (now - (frame.prev || now)) / 16.67);
+        frame.prev = now;
+        S.lx += (tx - S.lx) * k; S.ly += (ty - S.ly) * k;
+        let tiltT = -S.lx * 0.07 + Math.sin(t * 0.9) * 0.02;
+        if (waveT > 0) { const w = (now - waveT) / 1000; if (w < 1.2) tiltT += Math.sin(w * 11) * 0.09 * (1 - w / 1.2); }
+        S.tilt += (tiltT - S.tilt) * k;
+
+        // hair: spring driven by head motion + scroll velocity
+        scrollV = scrollV * 0.85 + (scrollY - lastSY) * 0.15; lastSY = scrollY;
+        const target = -S.lx * 0.6 - S.tilt * 4 + Math.max(-1, Math.min(1, scrollV * 0.04));
+        S.swayV += (target - S.sway) * 0.06; S.swayV *= 0.9; S.sway += S.swayV;
+        S.body = Math.sin(t * 0.75) * 0.6 + S.lx * 0.3;
+
+        // hop
+        let hop = 0, squash = 0;
+        if (hopT > 0) {
+          const h = (now - hopT) / 1000;
+          if (h < 0.12) squash = 0.06 * (h / 0.12);
+          else if (h < 0.52) { const u = (h - 0.12) / 0.4; hop = 0.07 * Math.sin(Math.PI * u); squash = -0.05 * Math.sin(Math.PI * u); }
+          else if (h < 0.7) squash = 0.05 * Math.sin(Math.PI * (h - 0.52) / 0.18);
+          else hopT = -1;
+        }
+
+        // blink: 0 -> 1 -> 0 over 180ms, sometimes double
+        let blink = 0;
+        if (now > nextBlink && blinkStart < 0) { blinkStart = now; }
+        if (blinkStart > 0) {
+          const b = (now - blinkStart) / 180;
+          blink = b < 0.4 ? b / 0.4 : Math.max(0, 1 - (b - 0.4) / 0.6);
+          if (b >= 1) { blinkStart = -1; blink = 0;
+            if (!dbl && Math.random() < 0.2) { dbl = true; nextBlink = now + 120; }
+            else { dbl = false; nextBlink = now + 2200 + Math.random() * 3200; } }
+        }
+        if (reduced) { S.lx = S.ly = S.tilt = S.sway = S.body = 0; hop = squash = 0; }
+
+        // physics runs every frame; the sprite repaints at ~30fps (plenty for a mascot, half the GPU cost)
+        frame.n = (frame.n || 0) + 1;
+        if (frame.n % 2 && blinkStart < 0 && hopT < 0) return;
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.u_look, S.lx, S.ly); gl.uniform1f(U.u_tilt, S.tilt);
+        gl.uniform1f(U.u_breath, reduced ? 0 : (Math.sin(t * 1.9) * 0.5 + 0.5));
+        gl.uniform1f(U.u_sway, S.sway); gl.uniform1f(U.u_body, S.body);
+        gl.uniform1f(U.u_hop, hop); gl.uniform1f(U.u_squash, squash);
+        gl.uniform1f(U.u_aspect, aspect); gl.uniform1f(U.u_blink, blink);
+        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      };
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
