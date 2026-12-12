@@ -123,8 +123,7 @@
       inset: 0;
       z-index: 45;
       pointer-events: none;
-      opacity: 0.038;
-      mix-blend-mode: multiply;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       transition: opacity 0.4s ease;
     }
@@ -277,9 +276,6 @@
       aspect-ratio: 16 / 9;
       transform: translate3d(-50%, -50%, 0);
       mix-blend-mode: multiply;
-      filter: brightness(1.025);
-      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-      mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
@@ -659,7 +655,7 @@
       gap: calc(var(--cw) * 0.022px);
       padding: calc(var(--cw) * 0.020px) calc(var(--cw) * 0.044px);
       border-radius: 999px;
-      background: rgba(252, 248, 246, 0.88);
+      background: rgba(252, 248, 246, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.82);
       color: var(--ink);
       font-size: max(8px, calc(var(--cw) * 0.044px));
@@ -667,8 +663,6 @@
       letter-spacing: 0.015em;
       line-height: 1.2;
       box-shadow: 0 4px 12px rgba(31, 36, 48, 0.10);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       max-width: 82%;
       white-space: nowrap;
       overflow: hidden;
@@ -709,11 +703,10 @@
       z-index: 1;
       padding: calc(var(--cw) * 0.052px) calc(var(--cw) * 0.056px) calc(var(--cw) * 0.050px);
       border-radius: calc(var(--cw) * 0.048px);
-      background: linear-gradient(160deg, rgba(18, 22, 32, 0.56) 0%, rgba(18, 22, 32, 0.38) 100%);
+      /* Solid tinted glass (no live blur: 12 moving cards made backdrop-filter the scroll bottleneck) */
+      background: linear-gradient(160deg, rgba(24, 28, 40, 0.66) 0%, rgba(24, 28, 40, 0.48) 100%);
       border: 1px solid rgba(255, 255, 255, 0.26);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 20px rgba(18, 20, 27, 0.16);
-      backdrop-filter: blur(12px) saturate(155%);
-      -webkit-backdrop-filter: blur(12px) saturate(155%);
     }
     .card-metric {
       display: block;

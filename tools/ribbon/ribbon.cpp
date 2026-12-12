@@ -118,9 +118,11 @@ void renderFrame(int W, int H, double time, std::vector<uint8_t>& out) {
     for (int x = 0; x < RW; ++x) {
       const double nx = (x / double(RW) - 0.5) / 0.38;
       const double ny = (y / double(RH) - 0.86) / 0.06;
-      const double d = nx * nx + ny * ny;
-      const double shade = 1.0 - 0.10 * std::exp(-d * 1.4);
-      cbuf[static_cast<size_t>(y) * RW + x] = V3{shade, shade * 0.985, shade * 0.975};
+      const double d = std::sqrt(nx * nx + ny * ny);
+      // Compact support: exactly white well inside the frame, so multiply-blending leaves no box.
+      const double shade = 1.0 - 0.10 * std::pow(1.0 - smooth(d), 2.0);
+      const double k = 1.0 - shade;  // warm tint lives only inside the shadow
+      cbuf[static_cast<size_t>(y) * RW + x] = V3{1.0 - k, 1.0 - k * 1.12, 1.0 - k * 1.22};
     }
   }
 
