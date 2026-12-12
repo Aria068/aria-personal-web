@@ -1171,6 +1171,44 @@
       .rs-filters { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; }
       .rs-chip { flex: none; }
     }
+
+    .rs-map {
+      position: relative; margin-top: clamp(36px, 5vh, 56px); height: clamp(260px, 34vh, 340px);
+      border-radius: 28px; overflow: hidden;
+      background:
+        radial-gradient(60% 90% at 15% 20%, rgba(91,146,180,.10), transparent 70%),
+        radial-gradient(50% 80% at 85% 80%, rgba(224,122,95,.10), transparent 70%),
+        rgba(255,255,255,.5);
+      border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);
+    }
+    .rs-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+    .rs-map-cap {
+      position: absolute; left: 20px; top: 16px; z-index: 1; pointer-events: none;
+      font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--sub); font-weight: 600;
+    }
+    .rs-map-key { position: absolute; right: 18px; top: 14px; z-index: 1; display: flex; gap: 14px; pointer-events: none; font-size: var(--fs-micro); color: var(--sub); }
+    .rs-map-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .rs-map-key i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+    .rs-map-key i.is-ring { background: transparent; border: 1.6px solid var(--ink); }
+    .rs-tip {
+      position: absolute; z-index: 2; pointer-events: none; max-width: 260px; padding: 9px 12px; border-radius: 12px;
+      background: var(--ink); color: var(--bg); font-size: var(--fs-xs); line-height: 1.4;
+      opacity: 0; transform: translate(-50%, calc(-100% - 14px)) scale(.96); transition: opacity .18s ease, transform .25s var(--ease-spring);
+    }
+    .rs-tip.is-on { opacity: 1; transform: translate(-50%, calc(-100% - 14px)); }
+    .rs-tip small { display: block; opacity: .65; margin-top: 2px; }
+    .rs-card.is-flash { animation: rsflash 1.4s var(--ease-out); }
+    @keyframes rsflash { 0%, 30% { box-shadow: 0 0 0 3px var(--c), var(--shadow-md); } 100% { box-shadow: var(--shadow-sm); } }
+    .rs-card.is-linked { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+    @media (hover: hover) and (pointer: fine) {
+      .rs-card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ly, 0px)); }
+      .rs-card:hover { --ly: -4px; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ly)); }
+      .rs-card.is-tilting { transition: box-shadow .45s var(--ease-out), border-color .3s ease, opacity .35s ease; }
+    }
+    @media (max-width: 760px) { .rs-map-key { display: none; } }
+    .rs-h2 .rw { display: inline-block; opacity: 0; transform: translateY(.3em); filter: blur(8px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out), filter .7s var(--ease-out); }
+    .rs-h2.is-in .rw { opacity: 1; transform: none; filter: none; }
+    @media (prefers-reduced-motion: reduce) { .rs-h2 .rw { opacity: 1; transform: none; filter: none; } }
     @media (prefers-reduced-motion: reduce) { .rs-card.is-pre { opacity: 1; transform: none; } }
     /* ===== Aria mascot (live2d-style widget) ===== */
     .mascot {
@@ -1699,6 +1737,12 @@
           <p class="rs-lead">My research spans <b>self-evolving agents</b>, <b>prompt optimization</b>, <b>privacy-preserving synthetic data</b> and <b>recommendation</b>, much of it in collaboration with <b>eBay</b> and the <b>AdaL / SylphAI</b> research team. I publish as <b>Zhan Shi</b>.</p>
         </div>
         <div class="rs-stats" id="rs-stats"></div>
+      </div>
+      <div class="rs-map" id="rs-map">
+        <span class="rs-map-cap">Research map · 2025 → 2026</span>
+        <div class="rs-map-key"><span><i></i>Peer-reviewed</span><span><i class="is-ring"></i>Preprint / review</span><span>— shared co-authors</span></div>
+        <canvas id="rs-map-canvas" aria-label="Timeline map of papers by theme; lines join papers with shared co-authors"></canvas>
+        <div class="rs-tip" id="rs-tip"></div>
       </div>
       <div class="rs-filters" id="rs-filters" role="toolbar" aria-label="Filter research by theme"></div>
       <div class="rs-grid" id="rs-grid"></div>
@@ -3220,52 +3264,52 @@
       };
       const ME = 'Zhan Shi';
       const P = [
-        { t: 'STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting', th: 'privacy', venue: 'PrivateNLP 2026 · ACL', status: 'Published', role: '1st author', feature: true,
+        { t: 'STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting', d: '2026-07', short: 'STAMP-R', th: 'privacy', venue: 'PrivateNLP 2026 · ACL', status: 'Published', role: '1st author', feature: true,
           au: ['Zhan Shi', 'Yefeng Yuan', 'Liang Cheng', 'Yuhong Liu'],
           sum: 'Risk-adaptive RL anonymization: a style-manifold memory flags stylistic outliers for stronger rewriting, and a 70B teacher is distilled into a 3B student trained with GRPO + LoRA.',
           res: 'Author re-identification F1 0.89 → 0.29 on Yelp while keeping ~0.81 sentiment utility',
           links: [['Paper', 'https://aclanthology.org/2026.privatenlp-main.4/'], ['PDF', 'https://aclanthology.org/2026.privatenlp-main.4.pdf'], ['IEEE S&P poster', 'https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final104.pdf']] },
-        { t: 'Scaling Textual Gradients via Sampling-Based Momentum', th: 'optim', venue: 'CAIS 2026 · ACM', status: 'Published', role: '', feature: true,
+        { t: 'Scaling Textual Gradients via Sampling-Based Momentum', d: '2025-05', short: 'TSGD-M', th: 'optim', venue: 'CAIS 2026 · ACM', status: 'Published', role: '', feature: true,
           au: ['Zixin Ding', 'Junyuan Hong', 'Zhan Shi', 'Jiachen T. Wang', 'Zinan Lin', 'Li Yin', 'Meng Liu', 'Zhangyang Wang', 'Yuxin Chen'],
           sum: 'More examples help textual-gradient prompt optimization until the context fills up. TSGD-M instead samples from past high-performing prompts, weighted by validation accuracy, keeping updates stable under a fixed context budget.',
           res: 'Plugs into TextGrad, DSPy-COPRO and AdalFlow; evaluated on 6 benchmarks',
           links: [['arXiv', 'https://arxiv.org/abs/2506.00400'], ['ACM DOI', 'https://doi.org/10.1145/3786335.3813168']] },
-        { t: 'Reinforcement Learning-Guided LLM Fine-Tuning for Privacy-Preserving Text Rewriting', th: 'privacy', venue: 'EdgeSP 2025 · ACM/IEEE SEC', status: 'Published', role: '1st author',
+        { t: 'Reinforcement Learning-Guided LLM Fine-Tuning for Privacy-Preserving Text Rewriting', d: '2025-08', short: 'RL Rewriter', th: 'privacy', venue: 'EdgeSP 2025 · ACM/IEEE SEC', status: 'Published', role: '1st author',
           au: ['Zhan Shi', 'Yefeng Yuan', 'Liang Cheng', 'Yuhong Liu'],
           sum: 'Fine-tunes Llama-3.2-3B with GRPO + LoRA; the reward balances explicit and latent privacy (an MST over style representations), semantic fidelity and diversity. With eBay.',
           res: 'Evaluated on Yelp, Twitter and IMDb against DIPPER, DP-MLM and StyleMix',
           links: [['arXiv', 'https://arxiv.org/abs/2508.19286'], ['ACM DOI', 'https://doi.org/10.1145/3769102.3774433']] },
-        { t: "The Last Harness You'll Ever Build", th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+        { t: "The Last Harness You'll Ever Build", d: '2026-04', short: 'Last Harness', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
           au: ['Haebin Seong', 'Li Yin', 'Haoran Zhang', 'Zhan Shi'],
           sum: 'Worker, adversarial evaluator and evolution agents iteratively rewrite an agent harness from its own failures, and a meta-evolution loop learns the blueprint across tasks.',
           res: 'Formalizes task-level optimization + cross-task meta-learning',
           links: [['arXiv', 'https://arxiv.org/abs/2604.21003']] },
-        { t: '@skills: Attention Is All You Have', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+        { t: '@skills: Attention Is All You Have', d: '2026-08', short: '@skills', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
           au: ['Li Yin', 'Zhi Li', 'Zhan Shi', 'Haoran Zhang', 'Haebin Seong', 'Zhangyang Wang'],
           sum: 'An open protocol that separates using a skill from installing it: a path to a SKILL.md is enough to use it, and vendoring adds a single prompt line. Install less, use more.',
           res: 'Open spec + AdaL CLI integration',
           links: [['arXiv', 'https://arxiv.org/abs/2608.12610'], ['Spec', 'https://github.com/SylphAI-Inc/atskills']] },
-        { t: 'VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+        { t: 'VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research', d: '2026-11', short: 'VeriLoop', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
           au: ['Shanglin Yang', 'Zhan Shi', 'Yi Fang', 'Yuhong Liu'],
           sum: 'Keeps autonomous research agents honest: claims must pass deterministic evidence gates and an audit by a separate model that cannot see the original reasoning path.',
           res: 'Open-source research loop', links: [['arXiv', 'https://arxiv.org/abs/2611.38363'], ['Code', 'https://github.com/shangliy/VeriLoop']] },
-        { t: 'Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects', th: 'agents', venue: 'TMLR', status: 'Under review', role: 'Co-first',
+        { t: 'Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects', d: '2026-11', short: 'Hypothesis selection', th: 'agents', venue: 'TMLR', status: 'Under review', role: 'Co-first',
           au: ['Shanglin Yang', 'Zhan Shi'],
           sum: 'A pre-registered study on NAS-Bench-201 and HPOBench of whether selecting among LLM-generated hypotheses finds true effects more often than an LLM panel predicts.',
           res: 'Pre-registered · NAS-Bench-201 + HPOBench', links: [['arXiv', 'https://arxiv.org/abs/2611.00643']] },
-        { t: 'Lineage Is Memory: Parent Inheritance and Feedback Disclosure in Short-Budget LLM-Guided Optimization', th: 'optim', venue: 'arXiv 2026', status: 'Preprint', role: '',
+        { t: 'Lineage Is Memory: Parent Inheritance and Feedback Disclosure in Short-Budget LLM-Guided Optimization', d: '2026-10', short: 'Lineage Is Memory', th: 'optim', venue: 'arXiv 2026', status: 'Preprint', role: '',
           au: ['Shanglin Yang', 'Zhan Shi'],
           sum: 'Studies what an LLM optimizer should inherit from parent candidates and how much feedback to disclose when the evaluation budget is small.',
           res: 'Open-source experiments', links: [['arXiv', 'https://arxiv.org/abs/2610.41157'], ['Code', 'https://github.com/shangliy/lineage-is-memory']] },
-        { t: 'Beyond the Stitching Assumption: Multimodal Synthetic Data Evaluation via Semantic Quantization', th: 'privacy', venue: 'PST 2026', status: 'Accepted', role: '',
+        { t: 'Beyond the Stitching Assumption: Multimodal Synthetic Data Evaluation via Semantic Quantization', d: '2026-09', short: 'Semantic Quantization', th: 'privacy', venue: 'PST 2026', status: 'Accepted', role: '',
           au: ['Yefeng Yuan', 'Zhan Shi', 'Liang Cheng', 'Yuhong Liu'],
           sum: 'A unified framework for judging multimodal synthetic data as a whole, rather than stitching together per-modality scores.',
           res: 'Fidelity · utility · diversity · privacy', links: [['arXiv', 'https://arxiv.org/abs/2609.22149']] },
-        { t: 'Privacy-Preserving Synthetic Review Generation with Diverse Writing Styles Using LLMs', th: 'privacy', venue: 'arXiv 2025', status: 'Preprint', role: '',
+        { t: 'Privacy-Preserving Synthetic Review Generation with Diverse Writing Styles Using LLMs', d: '2025-07', short: 'Synthetic Reviews', th: 'privacy', venue: 'arXiv 2025', status: 'Preprint', role: '',
           au: ['Tevin Atwal', 'Chan Nam Tieu', 'Yefeng Yuan', 'Zhan Shi', 'Yuhong Liu', 'Liang Cheng'],
           sum: 'Metrics for the diversity and privacy of LLM-generated synthetic reviews, plus a prompt-based method that improves both.',
           res: 'Diversity + privacy metrics', links: [['arXiv', 'https://arxiv.org/abs/2507.18055']] },
-        { t: 'Selective LLM-Guided Regularization for Enhancing Recommendation Models', th: 'recsys', venue: 'WSDM 2026 Workshop', status: 'Published', role: 'Co-first',
+        { t: 'Selective LLM-Guided Regularization for Enhancing Recommendation Models', d: '2025-12', short: 'S-LLMR', th: 'recsys', venue: 'WSDM 2026 Workshop', status: 'Published', role: 'Co-first',
           au: ['Shanglin Yang', 'Zhan Shi'],
           sum: 'Uses an LLM as a selective regularizer for CTR models, applying its guidance only where it is likely to help.',
           res: 'DeepFM AUC 0.768 → 0.796 on Amazon Toys', links: [['arXiv', 'https://arxiv.org/abs/2512.21526']] },
@@ -3302,6 +3346,203 @@
         </article>`;
       }).join('');
       const cards = [...grid.children];
+
+      // ---- headline: word-by-word blur-in ----
+      const h2 = document.getElementById('rs-h2');
+      (function splitWords(node) {
+        [...node.childNodes].forEach((n) => {
+          if (n.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            n.textContent.split(/(\s+)/).forEach((w) => {
+              if (!w) return;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+              const sp = document.createElement('span'); sp.className = 'rw'; sp.textContent = w; frag.appendChild(sp);
+            });
+            n.replaceWith(frag);
+          } else if (n.nodeType === 1) splitWords(n);
+        });
+      })(h2);
+      h2.querySelectorAll('.rw').forEach((w, i) => { w.style.transitionDelay = `${i * 55}ms`; });
+
+      // ---- research map: time (x) × theme lane (y); links = shared co-authors ----
+      const mapBox = document.getElementById('rs-map');
+      const mc = document.getElementById('rs-map-canvas');
+      const tip = document.getElementById('rs-tip');
+      const ctx = mc.getContext('2d');
+      const LANES = ['agents', 'optim', 'privacy', 'recsys'];
+      const cssv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const COL = { agents: cssv('--harbour-deep'), optim: cssv('--violet'), privacy: cssv('--coral'), recsys: cssv('--sage') };
+      const INK = cssv('--ink') || '#1F2430';
+      const mon = (d) => { const [y, m] = d.split('-').map(Number); return y * 12 + m - 1; };
+      const M0 = mon('2025-04'), M1 = mon('2026-12');
+      const peerR = (p) => p.status === 'Published' || p.status === 'Accepted';
+      const nodes = P.map((p, i) => ({ i, p, x: 0, y: 0, hx: 0, hy: 0, vx: 0, vy: 0, r: (p.role ? 9 : 7) + (p.feature ? 2 : 0), born: 0 }));
+      const links = [];
+      for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) {
+        const shared = P[a].au.filter((x) => x !== ME && P[b].au.includes(x)).length;
+        if (shared) links.push({ a, b, w: shared, ph: Math.random() });
+      }
+      let MW = 0, MH = 0, padL = 0, padR = 0, padT = 0, padB = 0;
+      const layout = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const r = mapBox.getBoundingClientRect(); MW = r.width; MH = r.height;
+        mc.width = Math.round(MW * dpr); mc.height = Math.round(MH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        padL = Math.max(28, MW * 0.05); padR = padL; padT = 58; padB = 40;
+        // same-month papers in a lane fan out vertically
+        const seen = {};
+        nodes.forEach((n) => {
+          const key = n.p.th + n.p.d; const k = seen[key] = (seen[key] || 0) + 1;
+          n.hx = padL + (mon(n.p.d) - M0) / (M1 - M0) * (MW - padL - padR);
+          const lane = LANES.indexOf(n.p.th);
+          n.hy = padT + (lane + 0.5) / LANES.length * (MH - padT - padB) + (k - 1) * 22 - (k > 1 ? 11 : 0);
+          n.lx = 1; // label side: 1 = right, -1 = left
+        });
+        // label collision avoidance: near the right edge labels flip left;
+        // close neighbours in a lane step down a little so names never overlap
+        LANES.forEach((l) => {
+          const lane = nodes.filter((n) => n.p.th === l).sort((a, b) => a.hx - b.hx);
+          lane.forEach((n, k) => {
+            if (n.hx > MW - padR - 150) n.lx = -1;
+            const prev = lane[k - 1];
+            if (prev && n.hx - prev.hx < 90 && Math.abs(n.hy - prev.hy) < 12) n.hy += 20;
+          });
+        });
+        nodes.forEach((n) => { if (!n.x) { n.x = n.hx; n.y = n.hy; } });
+      };
+      layout(); addEventListener('resize', layout);
+
+      let hover = -1, linkedCard = -1, mapVisible = false, bornT = 0;
+      const pick = (mx, my) => {
+        let best = -1, bd = 22 * 22;
+        nodes.forEach((n, i) => { const d = (n.x - mx) ** 2 + (n.y - my) ** 2; if (d < bd) { bd = d; best = i; } });
+        return best;
+      };
+      const showTip = (i) => {
+        if (i < 0) { tip.classList.remove('is-on'); return; }
+        const n = nodes[i];
+        tip.innerHTML = `${esc(n.p.t)}<small>${esc(n.p.venue)} · ${n.p.status}</small>`;
+        tip.style.left = `${Math.min(MW - 140, Math.max(140, n.x))}px`; tip.style.top = `${n.y}px`;
+        tip.classList.add('is-on');
+      };
+      mc.addEventListener('pointermove', (e) => {
+        const r = mc.getBoundingClientRect(); const i = pick(e.clientX - r.left, e.clientY - r.top);
+        if (i !== hover) { hover = i; showTip(i); mc.style.cursor = i >= 0 ? 'pointer' : 'crosshair'; }
+      });
+      mc.addEventListener('pointerleave', () => { hover = -1; showTip(-1); });
+      mc.addEventListener('click', (e) => {
+        const r = mc.getBoundingClientRect(); const i = pick(e.clientX - r.left, e.clientY - r.top);
+        if (i < 0) return;
+        const c = cards[i];
+        if (c.classList.contains('is-out')) bar.querySelector('[data-th="all"]').click();
+        c.classList.remove('is-pre');
+        c.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        c.classList.remove('is-flash'); void c.offsetWidth; c.classList.add('is-flash');
+      });
+      grid.addEventListener('pointerover', (e) => { const c = e.target.closest('.rs-card'); linkedCard = c ? cards.indexOf(c) : -1; });
+      grid.addEventListener('pointerleave', () => { linkedCard = -1; });
+
+      const drawMap = (now) => {
+        const t = now / 1000;
+        ctx.clearRect(0, 0, MW, MH);
+        // lanes + year ticks
+        ctx.font = '600 10.5px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+        LANES.forEach((l, k) => {
+          const y = padT + (k + 0.5) / LANES.length * (MH - padT - padB);
+          ctx.strokeStyle = 'rgba(31,36,48,.07)'; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(padL - 10, y); ctx.lineTo(MW - padR + 10, y); ctx.stroke(); ctx.setLineDash([]);
+        });
+        const activeTh = (bar.querySelector('.rs-chip.is-on') || {}).dataset?.th || 'all';
+        ctx.textAlign = 'center';
+        for (let m = M0; m <= M1; m++) {
+          const x = padL + (m - M0) / (M1 - M0) * (MW - padL - padR);
+          const mm = m % 12;
+          if (mm % 3 === 0) {
+            ctx.fillStyle = mm === 0 ? 'rgba(31,36,48,.7)' : 'rgba(31,36,48,.35)';
+            ctx.fillText(mm === 0 ? String(Math.floor(m / 12)) : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mm], x, MH - 18);
+          }
+        }
+        // physics: spring to home + gentle drift, pushed away from the pointer's node
+        nodes.forEach((n, i) => {
+          const dx = Math.sin(t * 0.6 + i * 1.7) * 3, dy = Math.cos(t * 0.5 + i * 2.3) * 3;
+          n.vx += (n.hx + dx - n.x) * 0.06; n.vy += (n.hy + dy - n.y) * 0.06;
+          n.vx *= 0.82; n.vy *= 0.82; n.x += n.vx; n.y += n.vy;
+          n.born = Math.min(1, Math.max(0, (t - bornT - (mon(n.p.d) - M0) * 0.06) / 0.5));
+        });
+        const focus = hover >= 0 ? hover : linkedCard;
+        // links with flowing sparks
+        links.forEach((L) => {
+          const a = nodes[L.a], b = nodes[L.b];
+          const grow = Math.min(a.born, b.born);
+          if (grow <= 0) return;
+          const on = focus === L.a || focus === L.b;
+          const dim = activeTh !== 'all' && (P[L.a].th !== activeTh && P[L.b].th !== activeTh);
+          const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - Math.abs(a.x - b.x) * 0.18 - 14;
+          ctx.strokeStyle = on ? 'rgba(31,36,48,.55)' : `rgba(31,36,48,${dim ? 0.04 : 0.11 + 0.04 * L.w})`;
+          ctx.lineWidth = on ? 1.6 : 1;
+          ctx.beginPath();
+          // draw the curve progressively as it "grows"
+          const steps = 24, end = Math.ceil(steps * grow);
+          for (let s = 0; s <= end; s++) {
+            const u = s / steps, x = (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * mx + u * u * b.x, y = (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * my + u * u * b.y;
+            s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          ctx.stroke();
+          if (grow >= 1 && !reduced && !dim) {
+            const u = (t * 0.22 + L.ph) % 1;
+            const x = (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * mx + u * u * b.x, y = (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * my + u * u * b.y;
+            ctx.fillStyle = on ? INK : 'rgba(31,36,48,.35)';
+            ctx.beginPath(); ctx.arc(x, y, on ? 2.4 : 1.6, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+        // nodes
+        nodes.forEach((n, i) => {
+          if (n.born <= 0) return;
+          const e = 1 - Math.pow(1 - n.born, 3), pop = n.born < 1 ? 1 + 0.35 * Math.sin(Math.PI * n.born) : 1;
+          const col = COL[n.p.th];
+          const dim = activeTh !== 'all' && n.p.th !== activeTh;
+          const on = i === focus;
+          const r = n.r * e * pop * (on ? 1.3 : 1);
+          ctx.globalAlpha = dim ? 0.25 : 1;
+          // halo pulse
+          const pulse = reduced ? 0 : (Math.sin(t * 2 + i) * 0.5 + 0.5);
+          ctx.fillStyle = col; ctx.globalAlpha *= on ? 0.22 : 0.08 + 0.06 * pulse;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r + 7 + 3 * pulse, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = dim ? 0.25 : 1;
+          ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+          if (peerR(n.p)) { ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2; ctx.stroke(); }
+          else { ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); }
+          if (n.p.role) { ctx.fillStyle = peerR(n.p) ? '#fff' : col; ctx.beginPath(); ctx.arc(n.x, n.y, 2.4, 0, Math.PI * 2); ctx.fill(); }
+          // labels
+          if (MW > 640 && (n.born >= 1)) {
+            ctx.globalAlpha = (dim ? 0.25 : 1) * (on ? 1 : 0.78);
+            ctx.fillStyle = INK; ctx.font = `${on ? 650 : 550} 11.5px Inter, system-ui, sans-serif`;
+            ctx.textAlign = n.lx > 0 ? 'left' : 'right';
+            ctx.fillText(n.p.short, n.x + n.lx * (r + 8), n.y);
+          }
+          ctx.globalAlpha = 1;
+        });
+      };
+      let mapRaf = 0;
+      const mapLoop = (now) => { mapRaf = 0; if (!mapVisible) return; drawMap(now); mapRaf = requestAnimationFrame(mapLoop); };
+      new IntersectionObserver(([en]) => {
+        mapVisible = en.isIntersecting;
+        if (mapVisible && !bornT) { bornT = performance.now() / 1000 + 0.15; h2.classList.add('is-in'); }
+        if (mapVisible && !mapRaf) mapRaf = requestAnimationFrame(mapLoop);
+      }, { threshold: 0.05 }).observe(mapBox);
+      new IntersectionObserver(([en]) => { if (en.isIntersecting) h2.classList.add('is-in'); }, { threshold: 0.3 }).observe(h2);
+
+      // ---- 3D tilt on cards (fine pointers) ----
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced) {
+        grid.addEventListener('pointermove', (e) => {
+          const c = e.target.closest('.rs-card'); if (!c) return;
+          const r = c.getBoundingClientRect(), u = (e.clientX - r.left) / r.width - 0.5, v = (e.clientY - r.top) / r.height - 0.5;
+          c.style.setProperty('--ry', `${(u * 5).toFixed(2)}deg`); c.style.setProperty('--rx', `${(-v * 5).toFixed(2)}deg`);
+          c.classList.add('is-tilting');
+        }, { passive: true });
+        grid.addEventListener('pointerout', (e) => {
+          const c = e.target.closest('.rs-card'); if (!c || c.contains(e.relatedTarget)) return;
+          c.classList.remove('is-tilting'); c.style.removeProperty('--rx'); c.style.removeProperty('--ry');
+        });
+      }
 
       // staggered reveal + count-up when scrolled into view
       const countUp = () => {
