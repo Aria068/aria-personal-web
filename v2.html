@@ -2155,6 +2155,7 @@
       // =======================================================================
       let ty = window.scrollY;
       let sy = window.scrollY;
+      let prevSy = sy, scrollVelE = 0;
       let lastWheelMs = -1000;
 
       if (finePointer && !reducedMotion) {
@@ -2796,6 +2797,11 @@
 
         const p = clamp((sy - storyTop) / storyRange, 0, 1);
         lastStoryP = p;
+        // Scroll-velocity lean: cards tilt with the scroll and settle back when it stops
+        const rawVel = (sy - prevSy) / dt;
+        prevSy = sy;
+        scrollVelE += (rawVel - scrollVelE) * (1 - Math.pow(1 - 0.12, dt / 16.67));
+        const lean = p > 0.004 ? clamp(scrollVelE * 7, -6, 6) : 0;
         scrollHairlineEl.style.transform = `scaleX(${clamp(sy / maxScroll, 0, 1).toFixed(4)})`;
 
         // Hero headline, meta & scroll hint fade before reaching nav (1:1 with native scroll)
@@ -2902,7 +2908,8 @@
           const el = cardEls[i];
           el.style.opacity = cur[4].toFixed(3);
           el.style.pointerEvents = (cardsClickable && cur[4] > 0.55) ? 'auto' : 'none';
-          el.style.transform = `translate3d(${cur[0].toFixed(2)}px, ${cur[1].toFixed(2)}px, 0) rotate(${cur[2].toFixed(2)}deg) scale(${cur[3].toFixed(3)})`;
+          const leanI = lean * (0.7 + (i % 3) * 0.15);
+          el.style.transform = `translate3d(${cur[0].toFixed(2)}px, ${(cur[1] + leanI * 1.5).toFixed(2)}px, 0) rotate(${(cur[2] + leanI).toFixed(2)}deg) scale(${cur[3].toFixed(3)})`;
         }
 
         // Active nav link
