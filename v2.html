@@ -2609,6 +2609,20 @@
         });
       }
 
+      // Touch devices: the ribbon follows a finger on the intro, and drifts on its own otherwise
+      let touchActive = false;
+      if (!finePointer && !reducedMotion) {
+        const introEl = document.getElementById('intro');
+        introEl.addEventListener('touchmove', (e) => {
+          const tp = e.touches[0];
+          if (!tp) return;
+          touchActive = true;
+          ptrX = tp.clientX / W * 2 - 1;
+          ptrY = tp.clientY / H * 2 - 1;
+        }, { passive: true });
+        introEl.addEventListener('touchend', () => { touchActive = false; }, { passive: true });
+      }
+
       // Manual drag / swipe of the hero fan and the milestone wheel
       let fanOff = 0, fanOffTarget = 0, wheelOff = 0, wheelOffTarget = 0;
       let lastStoryP = 0;
@@ -2792,6 +2806,10 @@
           else introRibbonEl.pause();
         }
         if (ribbonVisible) {
+          if (!finePointer && !touchActive) {
+            ptrX = 0.45 * Math.sin(t * 0.35);
+            ptrY = 0.30 * Math.sin(t * 0.27 + 1.1);
+          }
           const kp = 1 - Math.pow(1 - 0.05, dt / 16.67);
           ptrEX += (ptrX - ptrEX) * kp;
           ptrEY += (ptrY - ptrEY) * kp;
