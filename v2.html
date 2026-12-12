@@ -2662,6 +2662,22 @@
         }
       }, true);
       // Keyboard: arrow keys turn the fan / wheel when a card has focus
+      // Wheel idles into a slow carousel; any card interaction pauses it
+      let lastCardInteract = performance.now();
+      let lastAutoTurn = 0;
+      let ptrClientX = -1, ptrClientY = -1;
+      ['pointerdown', 'keydown', 'wheel'].forEach((ev) => cardsWrapEl.addEventListener(ev, () => { lastCardInteract = performance.now(); }, { passive: true }));
+      window.addEventListener('pointermove', (e) => {
+        ptrClientX = e.clientX; ptrClientY = e.clientY;
+        if (e.target.closest && e.target.closest('.card')) lastCardInteract = performance.now();
+      }, { passive: true });
+      // Cards move under a resting pointer, so ask the layout directly instead of trusting enter/leave events
+      function pointerOnCard() {
+        if (ptrClientX < 0) return false;
+        const el = document.elementFromPoint(ptrClientX, ptrClientY);
+        return !!(el && el.closest('.card'));
+      }
+
       cardsWrapEl.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         const mode = cardDragMode();
@@ -2747,6 +2763,10 @@
         // 3D ribbon: fades in as the name forms, parallax on scroll, paused off-screen
         const ribbonVisible = window.scrollY < H * 1.05;
         if (t > 1.2 && !introRibbonEl.classList.contains('is-on')) introRibbonEl.classList.add('is-on');
+        if (t > 3.2 && introRibbonEl.style.transition === '') introRibbonEl.style.transition = 'opacity 0.25s linear';
+        if (introRibbonEl.classList.contains('is-on')) {
+          introRibbonEl.style.opacity = (0.62 * clamp(1 - window.scrollY / (H * 0.8), 0, 1)).toFixed(3);
+        }
         if (!reducedMotion && ribbonVisible !== ribbonPlaying) {
           ribbonPlaying = ribbonVisible;
           if (ribbonVisible) { const pr = introRibbonEl.play(); if (pr && pr.catch) pr.catch(() => {}); }
@@ -2808,6 +2828,12 @@
         const kOff = 1 - Math.pow(1 - 0.14, dt / 16.67);
         if (!cardDrag.dragging) {
           fanOff += (fanOffTarget - fanOff) * kOff;
+          if (p >= 0.85 && !reducedMotion && !drawerOpen && now - lastCardInteract > 3500 && now - lastAutoTurn > 3200) {
+            lastAutoTurn = now;
+            if (pointerOnCard()) lastCardInteract = now;
+            else wheelOffTarget = Math.round(wheelOffTarget) + 1;
+          }
+          if (p < 0.85) lastAutoTurn = now;
           wheelOff += (wheelOffTarget - wheelOff) * kOff;
           if (Math.abs(fanOffTarget - fanOff) < 0.002) fanOff = fanOffTarget;
           if (Math.abs(wheelOffTarget - wheelOff) < 0.002) wheelOff = wheelOffTarget;
@@ -2911,7 +2937,8 @@
           mFade = Math.min(fadeIn, fadeOut);
         }
         const mp = 0.5 - 0.5 * Math.cos(Math.PI * mRaw);
-        mTrackEl.style.opacity = mFade.toFixed(3);
+        const introExit = clamp(1 - window.scrollY / (H * 0.55), 0, 1);
+        mTrackEl.style.opacity = (mFade * introExit).toFixed(3);
         const startX = W * (isMobile ? 0.08 : 0.06);
         const endX = -(trackWidth - W * 0.9);
         const trackX = lerp(startX, endX, mp);
