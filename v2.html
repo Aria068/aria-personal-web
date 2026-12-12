@@ -1057,6 +1057,121 @@
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
+
+    /* ===== Research section ===== */
+    #research {
+      position: relative; z-index: 3;
+      background: var(--bg); border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0 0;
+      box-shadow: 0 -24px 60px rgba(43, 40, 60, 0.07);
+      padding: clamp(96px, 14vh, 160px) clamp(20px, 5vw, 64px) clamp(80px, 12vh, 140px);
+    }
+    .rs-wrap { max-width: 1160px; margin: 0 auto; }
+    .rs-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+    .rs-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+      font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--sub); font-weight: 600;
+    }
+    .rs-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 4px rgba(135,120,184,.18); }
+    .rs-h2 { margin: 0; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 500; color: var(--ink); }
+    .rs-h2 em { font-family: var(--font-serif); font-weight: 400; font-size: 1.1em; color: var(--accent-grey); }
+    .rs-lead { margin: 20px 0 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--sub); }
+    .rs-lead b { color: var(--ink); font-weight: 600; }
+    .rs-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .rs-stat {
+      padding: 16px 18px; border-radius: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .rs-stat-n { display: block; font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .rs-stat-l { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--sub); }
+
+    .rs-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(36px, 5vh, 56px) 0 22px; }
+    .rs-chip {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 15px; border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong); background: rgba(255,255,255,.55); color: var(--sub);
+      font: 500 var(--fs-sm)/1 var(--font-sans); cursor: pointer;
+      transition: background var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+    }
+    .rs-chip:hover { color: var(--ink); transform: translateY(-1px); }
+    .rs-chip.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .rs-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--accent-grey)); }
+    .rs-chip sup { font-size: 10.5px; opacity: .6; font-variant-numeric: tabular-nums; }
+
+    .rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); grid-auto-flow: dense; gap: 16px; }
+    .rs-card {
+      --c: var(--violet);
+      position: relative; display: flex; flex-direction: column; gap: 12px;
+      padding: 22px 22px 18px; border-radius: var(--r-card); overflow: hidden;
+      background: rgba(255,255,255,.72); border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s ease, opacity .35s ease;
+    }
+    .rs-card::before { /* cursor spotlight */
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 16%, transparent), transparent 60%);
+    }
+    .rs-card::after { /* theme accent bar */
+      content: ''; position: absolute; left: 22px; right: 22px; top: 0; height: 3px; border-radius: 0 0 3px 3px;
+      background: var(--c); transform: scaleX(.18); transform-origin: left; transition: transform .5s var(--ease-out);
+    }
+    .rs-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: color-mix(in srgb, var(--c) 40%, transparent); }
+    .rs-card:hover::before { opacity: 1; }
+    .rs-card:hover::after { transform: scaleX(1); }
+    .rs-card.is-feature { grid-column: span 2; }
+    .rs-card.is-feature .rs-title { font-size: 22px; }
+    .rs-card.is-out { display: none; }
+    .rs-card.is-pre { opacity: 0; transform: translateY(26px) scale(.985); }
+    .rs-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+    .rs-venue {
+      display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--c) 14%, white); color: color-mix(in srgb, var(--c) 70%, var(--ink));
+      font-size: var(--fs-micro); font-weight: 650; letter-spacing: .02em;
+    }
+    .rs-venue::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+    .rs-status { font-size: var(--fs-micro); color: var(--sub); letter-spacing: .02em; }
+    .rs-role {
+      margin-left: auto; font-size: 10.5px; font-weight: 650; letter-spacing: var(--track-caps); text-transform: uppercase;
+      color: var(--ink); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line-strong);
+    }
+    .rs-title { position: relative; margin: 0; font-size: 17.5px; line-height: 1.32; font-weight: 600; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
+    .rs-authors { position: relative; margin: 0; font-size: var(--fs-xs); line-height: 1.5; color: var(--sub); }
+    .rs-authors b { color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--c) 60%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .rs-sum { position: relative; margin: 0; font-size: 14px; line-height: 1.55; color: var(--sub); }
+    .rs-result {
+      position: relative; align-self: flex-start; padding: 7px 11px; border-radius: 10px;
+      background: color-mix(in srgb, var(--c) 9%, rgba(255,255,255,.8)); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+      font-size: var(--fs-xs); font-weight: 550; color: var(--ink); line-height: 1.4;
+    }
+    .rs-links { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .rs-link {
+      display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 11px; border-radius: var(--r-pill);
+      border: 1px solid var(--line-strong); font-size: var(--fs-xs); font-weight: 550; color: var(--ink); text-decoration: none;
+      transition: background var(--t-fast) ease, color var(--t-fast) ease, border-color var(--t-fast) ease;
+    }
+    .rs-link:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .rs-oss-h { margin: clamp(48px, 7vh, 72px) 0 16px; font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--sub); font-weight: 600; }
+    .rs-oss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rs-oss a {
+      display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 18px; text-decoration: none; color: var(--ink);
+      background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);
+      transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+    }
+    .rs-oss a:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .rs-oss b { font-size: 16px; font-weight: 650; }
+    .rs-oss span { font-size: var(--fs-sm); color: var(--sub); line-height: 1.5; }
+    .rs-oss em { font-style: normal; font-size: var(--fs-micro); letter-spacing: .04em; color: var(--accent-grey); }
+    .rs-note { margin: 28px 0 0; font-size: var(--fs-xs); color: var(--sub); }
+    @media (max-width: 900px) {
+      .rs-head { grid-template-columns: 1fr; }
+      .rs-card.is-feature { grid-column: auto; }
+      .rs-oss { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .rs-grid { grid-template-columns: 1fr; }
+      .rs-filters { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px 4px; scrollbar-width: none; }
+      .rs-chip { flex: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rs-card.is-pre { opacity: 1; transform: none; } }
     /* ===== Aria mascot (live2d-style widget) ===== */
     .mascot {
       position: fixed; right: clamp(10px, 2vw, 28px); bottom: 0; z-index: 60;
@@ -1479,7 +1594,7 @@
       <a class="nav-link is-current" href="#top" data-jump="home">Overview</a>
       <a class="nav-link" href="#story" data-jump="process">AdaL GTM</a>
       <a class="nav-link" href="#story" data-jump="wheel">12 Milestones</a>
-      <a class="nav-link" href="#papers" data-open-drawer="papers">AI &amp; Papers</a>
+      <a class="nav-link" href="#research" data-jump="research">Research</a>
       <a class="nav-link" href="./index.html">Portal v1 ↗</a>
     </div>
 
@@ -1551,7 +1666,7 @@
             <span class="pw">0→1</span>
           </span>
         </h2>
-        <p class="process-sub" id="process-sub">Head of Growth at AdaL &amp; CS Ph.D. bridging ICP positioning, PLG flywheels, 3 LLM papers &amp; multi-agent GTM. Click any card for full detail.</p>
+        <p class="process-sub" id="process-sub">Head of Growth at AdaL &amp; CS Ph.D. bridging ICP positioning, PLG flywheels, 11 research papers &amp; multi-agent GTM. Click any card for full detail.</p>
         <button class="process-btn" id="process-btn" type="button" data-open-drawer="adal">
           <span>View Full Resume &amp; Papers</span>
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1575,7 +1690,30 @@
   </section>
 
 
-  <!-- 4. FULL RESUME & 3 PUBLISHED PAPERS DRAWER -->
+  <section id="research" aria-labelledby="rs-h2">
+    <div class="rs-wrap">
+      <div class="rs-head">
+        <div>
+          <p class="rs-eyebrow">Research · Ph.D. CS&amp;E, Santa Clara University</p>
+          <h2 class="rs-h2" id="rs-h2">Agents that <em>improve themselves</em>, and text that keeps people <em>private</em>.</h2>
+          <p class="rs-lead">My research spans <b>self-evolving agents</b>, <b>prompt optimization</b>, <b>privacy-preserving synthetic data</b> and <b>recommendation</b>, much of it in collaboration with <b>eBay</b> and the <b>AdaL / SylphAI</b> research team. I publish as <b>Zhan Shi</b>.</p>
+        </div>
+        <div class="rs-stats" id="rs-stats"></div>
+      </div>
+      <div class="rs-filters" id="rs-filters" role="toolbar" aria-label="Filter research by theme"></div>
+      <div class="rs-grid" id="rs-grid"></div>
+
+      <p class="rs-oss-h">Open source &amp; releases</p>
+      <div class="rs-oss">
+        <a href="https://github.com/SylphAI-Inc/AdalFlow" target="_blank" rel="noopener"><em>FRAMEWORK · GITHUB</em><b>AdalFlow · 4.2K★</b><span>Library for building and auto-optimizing LLM workflows; TSGD-M is integrated and evaluated on it.</span></a>
+        <a href="https://github.com/SylphAI-Inc/autoresearch-adal" target="_blank" rel="noopener"><em>BENCHMARK · ADAL</em><b>AutoResearch-AdaL</b><span>Autonomous ML research agents on an A10 for 49 h: 336 vs 76 experiments and lower val bits-per-byte (1.105 vs 1.154) than Claude Code.</span></a>
+        <a href="https://github.com/SylphAI-Inc/atskills" target="_blank" rel="noopener"><em>OPEN SPEC · ADAL CLI</em><b>@skills protocol</b><span>On-demand skill retrieval across 56K+ indexed skills, without stuffing every skill into the system prompt.</span></a>
+      </div>
+      <p class="rs-note">Authorship order as published. Equal-contribution papers are marked co-first.</p>
+    </div>
+  </section>
+
+  <!-- 4. FULL RESUME & PAPERS DRAWER -->
   <div class="mascot" id="mascot">
     <div class="mascot-shadow"></div>
     <canvas class="mascot-canvas" id="mascot-canvas" tabindex="0" role="button" aria-label="Aria mascot: say hi"></canvas>
@@ -1590,7 +1728,7 @@
         <button class="drawer-tab is-active" type="button" data-tab="adal">AdaL GTM</button>
         <button class="drawer-tab" type="button" data-tab="events">Community</button>
         <button class="drawer-tab" type="button" data-tab="autoflow">AutoFlow</button>
-        <button class="drawer-tab" type="button" data-tab="papers">3 Papers</button>
+        <button class="drawer-tab" type="button" data-tab="papers">Papers</button>
         <button class="drawer-tab" type="button" data-tab="career">Meta · EZ · JD</button>
       </div>
       <button class="drawer-close" id="drawer-close" type="button">Close</button>
@@ -1656,7 +1794,7 @@
 
       <section class="drawer-panel" data-tab-panel="papers">
         <p class="d-eyebrow">Santa Clara University · Ph.D. Computer Science &amp; Engineering</p>
-        <h2 class="d-title">Published Research (3)</h2>
+        <h2 class="d-title">Selected Research</h2>
         <p class="d-lead">Doctoral research in Large Language Models, self-evolving AI agents, and responsible AI &amp; evaluation — including applied synthetic data privacy collaboration with <strong>eBay</strong> (ACL &amp; CAIS 2026).</p>
         <ul class="d-pub-list">
           <li class="d-pub">
@@ -1675,6 +1813,7 @@
             <p class="d-pub-d">Reinforcement-learning fine-tuning of LLMs for enterprise-safe synthetic text rewriting and privacy-preserving dataset evaluation.</p>
           </li>
         </ul>
+        <p class="d-lead"><a href="#research" data-jump="research" data-close-drawer>See all 11 papers &amp; preprints →</a></p>
       </section>
 
       <section class="drawer-panel" data-tab-panel="career">
@@ -2063,7 +2202,7 @@
       ctaGroup.innerHTML = `
         <a class="m-cta-pill" href="mailto:zhansz6869@gmail.com">Email Aria</a>
         <a class="m-cta-pill is-ghost" href="https://www.linkedin.com/in/aria-ailearning/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <button class="m-cta-pill is-ghost" type="button" data-open-drawer="papers">Read 3 Papers</button>
+        <button class="m-cta-pill is-ghost" type="button" data-jump="research">Read the Research</button>
       `;
       mRevealables.push(ctaGroup);
       mTrackEl.appendChild(ctaGroup);
@@ -2085,7 +2224,7 @@
       let uUnit = 1, nUnit = 1, hfs = 106, ic = 66, cw = 218;
       let charWidths = [];
       let prefixWidths = [];
-      let storyTop = 0, storyRange = 1;
+      let storyTop = 0, storyRange = 1, researchTop = Infinity;
       let manifestoTop = 0, manifestoRange = 1;
       let trackWidth = 2000;
       let maxScroll = 1;
@@ -2140,6 +2279,7 @@
 
         storyTop = storyEl.offsetTop;
         storyRange = Math.max(1, storyEl.offsetHeight - H);
+        researchTop = document.getElementById('research').offsetTop;
         manifestoTop = manifestoEl.offsetTop;
         manifestoRange = Math.max(1, manifestoEl.offsetHeight - H);
         trackWidth = mTrackEl.scrollWidth;
@@ -2250,6 +2390,7 @@
         if (target === 'home') dest = 0;
         else if (target === 'process') dest = storyTop + storyRange * 0.15;
         else if (target === 'wheel') dest = storyTop + storyRange * 0.9;
+        else if (target === 'research') dest = Math.min(maxScroll, document.getElementById('research').offsetTop);
         ty = dest;
         lastWheelMs = -1000;
         window.scrollTo({ top: dest, behavior: reducedMotion ? 'auto' : 'smooth' });
@@ -2258,6 +2399,7 @@
       document.querySelectorAll('[data-jump]').forEach((el) => {
         el.addEventListener('click', (e) => {
           e.preventDefault();
+          if (dossierDrawer.classList.contains('is-open')) closeDrawer();
           jumpTo(el.dataset.jump);
         });
       });
@@ -3003,6 +3145,7 @@
         // Active nav link
         let currentNav = 'home';
         if (sy < storyTop - H * 0.5) currentNav = 'home';
+        else if (sy >= researchTop - H * 0.5) currentNav = 'research';
         else if (p >= 0.45) currentNav = 'wheel';
         else currentNav = 'process';
 
@@ -3063,6 +3206,159 @@
       });
 
       requestAnimationFrame(tick);
+    })();
+  </script>
+
+  <script>
+    /* Research: data-driven cards, theme filters with FLIP, staggered reveal, count-up stats, cursor spotlight */
+    (() => {
+      const THEMES = {
+        agents:  { label: 'Self-evolving agents',      c: 'var(--harbour-deep)' },
+        optim:   { label: 'Prompt optimization',       c: 'var(--violet)' },
+        privacy: { label: 'Privacy & synthetic data',  c: 'var(--coral)' },
+        recsys:  { label: 'Recommendation',            c: 'var(--sage)' },
+      };
+      const ME = 'Zhan Shi';
+      const P = [
+        { t: 'STAMP-R: Stylometric Text Anonymization with Memory-guided Policy Rewriting', th: 'privacy', venue: 'PrivateNLP 2026 · ACL', status: 'Published', role: '1st author', feature: true,
+          au: ['Zhan Shi', 'Yefeng Yuan', 'Liang Cheng', 'Yuhong Liu'],
+          sum: 'Risk-adaptive RL anonymization: a style-manifold memory flags stylistic outliers for stronger rewriting, and a 70B teacher is distilled into a 3B student trained with GRPO + LoRA.',
+          res: 'Author re-identification F1 0.89 → 0.29 on Yelp while keeping ~0.81 sentiment utility',
+          links: [['Paper', 'https://aclanthology.org/2026.privatenlp-main.4/'], ['PDF', 'https://aclanthology.org/2026.privatenlp-main.4.pdf'], ['IEEE S&P poster', 'https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final104.pdf']] },
+        { t: 'Scaling Textual Gradients via Sampling-Based Momentum', th: 'optim', venue: 'CAIS 2026 · ACM', status: 'Published', role: '', feature: true,
+          au: ['Zixin Ding', 'Junyuan Hong', 'Zhan Shi', 'Jiachen T. Wang', 'Zinan Lin', 'Li Yin', 'Meng Liu', 'Zhangyang Wang', 'Yuxin Chen'],
+          sum: 'More examples help textual-gradient prompt optimization until the context fills up. TSGD-M instead samples from past high-performing prompts, weighted by validation accuracy, keeping updates stable under a fixed context budget.',
+          res: 'Plugs into TextGrad, DSPy-COPRO and AdalFlow; evaluated on 6 benchmarks',
+          links: [['arXiv', 'https://arxiv.org/abs/2506.00400'], ['ACM DOI', 'https://doi.org/10.1145/3786335.3813168']] },
+        { t: 'Reinforcement Learning-Guided LLM Fine-Tuning for Privacy-Preserving Text Rewriting', th: 'privacy', venue: 'EdgeSP 2025 · ACM/IEEE SEC', status: 'Published', role: '1st author',
+          au: ['Zhan Shi', 'Yefeng Yuan', 'Liang Cheng', 'Yuhong Liu'],
+          sum: 'Fine-tunes Llama-3.2-3B with GRPO + LoRA; the reward balances explicit and latent privacy (an MST over style representations), semantic fidelity and diversity. With eBay.',
+          res: 'Evaluated on Yelp, Twitter and IMDb against DIPPER, DP-MLM and StyleMix',
+          links: [['arXiv', 'https://arxiv.org/abs/2508.19286'], ['ACM DOI', 'https://doi.org/10.1145/3769102.3774433']] },
+        { t: "The Last Harness You'll Ever Build", th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+          au: ['Haebin Seong', 'Li Yin', 'Haoran Zhang', 'Zhan Shi'],
+          sum: 'Worker, adversarial evaluator and evolution agents iteratively rewrite an agent harness from its own failures, and a meta-evolution loop learns the blueprint across tasks.',
+          res: 'Formalizes task-level optimization + cross-task meta-learning',
+          links: [['arXiv', 'https://arxiv.org/abs/2604.21003']] },
+        { t: '@skills: Attention Is All You Have', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+          au: ['Li Yin', 'Zhi Li', 'Zhan Shi', 'Haoran Zhang', 'Haebin Seong', 'Zhangyang Wang'],
+          sum: 'An open protocol that separates using a skill from installing it: a path to a SKILL.md is enough to use it, and vendoring adds a single prompt line. Install less, use more.',
+          res: 'Open spec + AdaL CLI integration',
+          links: [['arXiv', 'https://arxiv.org/abs/2608.12610'], ['Spec', 'https://github.com/SylphAI-Inc/atskills']] },
+        { t: 'VeriLoop: Deterministic Evidence Gates and Path-Isolated Cross-Model Auditing for Autonomous Research', th: 'agents', venue: 'arXiv 2026', status: 'Preprint', role: '',
+          au: ['Shanglin Yang', 'Zhan Shi', 'Yi Fang', 'Yuhong Liu'],
+          sum: 'Keeps autonomous research agents honest: claims must pass deterministic evidence gates and an audit by a separate model that cannot see the original reasoning path.',
+          res: 'Open-source research loop', links: [['arXiv', 'https://arxiv.org/abs/2611.38363'], ['Code', 'https://github.com/shangliy/VeriLoop']] },
+        { t: 'Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects', th: 'agents', venue: 'TMLR', status: 'Under review', role: 'Co-first',
+          au: ['Shanglin Yang', 'Zhan Shi'],
+          sum: 'A pre-registered study on NAS-Bench-201 and HPOBench of whether selecting among LLM-generated hypotheses finds true effects more often than an LLM panel predicts.',
+          res: 'Pre-registered · NAS-Bench-201 + HPOBench', links: [['arXiv', 'https://arxiv.org/abs/2611.00643']] },
+        { t: 'Lineage Is Memory: Parent Inheritance and Feedback Disclosure in Short-Budget LLM-Guided Optimization', th: 'optim', venue: 'arXiv 2026', status: 'Preprint', role: '',
+          au: ['Shanglin Yang', 'Zhan Shi'],
+          sum: 'Studies what an LLM optimizer should inherit from parent candidates and how much feedback to disclose when the evaluation budget is small.',
+          res: 'Open-source experiments', links: [['arXiv', 'https://arxiv.org/abs/2610.41157'], ['Code', 'https://github.com/shangliy/lineage-is-memory']] },
+        { t: 'Beyond the Stitching Assumption: Multimodal Synthetic Data Evaluation via Semantic Quantization', th: 'privacy', venue: 'PST 2026', status: 'Accepted', role: '',
+          au: ['Yefeng Yuan', 'Zhan Shi', 'Liang Cheng', 'Yuhong Liu'],
+          sum: 'A unified framework for judging multimodal synthetic data as a whole, rather than stitching together per-modality scores.',
+          res: 'Fidelity · utility · diversity · privacy', links: [['arXiv', 'https://arxiv.org/abs/2609.22149']] },
+        { t: 'Privacy-Preserving Synthetic Review Generation with Diverse Writing Styles Using LLMs', th: 'privacy', venue: 'arXiv 2025', status: 'Preprint', role: '',
+          au: ['Tevin Atwal', 'Chan Nam Tieu', 'Yefeng Yuan', 'Zhan Shi', 'Yuhong Liu', 'Liang Cheng'],
+          sum: 'Metrics for the diversity and privacy of LLM-generated synthetic reviews, plus a prompt-based method that improves both.',
+          res: 'Diversity + privacy metrics', links: [['arXiv', 'https://arxiv.org/abs/2507.18055']] },
+        { t: 'Selective LLM-Guided Regularization for Enhancing Recommendation Models', th: 'recsys', venue: 'WSDM 2026 Workshop', status: 'Published', role: 'Co-first',
+          au: ['Shanglin Yang', 'Zhan Shi'],
+          sum: 'Uses an LLM as a selective regularizer for CTR models, applying its guidance only where it is likely to help.',
+          res: 'DeepFM AUC 0.768 → 0.796 on Amazon Toys', links: [['arXiv', 'https://arxiv.org/abs/2512.21526']] },
+      ];
+      const grid = document.getElementById('rs-grid');
+      const bar = document.getElementById('rs-filters');
+      const stats = document.getElementById('rs-stats');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+      // stats
+      const peer = P.filter((p) => p.status === 'Published' || p.status === 'Accepted').length;
+      const lead = P.filter((p) => p.role).length;
+      const S = [[P.length, 'papers & preprints'], [peer, 'peer-reviewed (CAIS, ACL, SEC, PST, WSDM)'], [lead, 'first / co-first author'], [4.2, 'AdalFlow GitHub stars', 'K★']];
+      stats.innerHTML = S.map(([n, l, u = '']) => `<div class="rs-stat"><span class="rs-stat-n" data-n="${n}" data-u="${u}">0${u}</span><span class="rs-stat-l">${l}</span></div>`).join('');
+
+      // filters
+      const counts = { all: P.length };
+      P.forEach((p) => { counts[p.th] = (counts[p.th] || 0) + 1; });
+      bar.innerHTML = [['all', 'All research', 'var(--ink)'], ...Object.entries(THEMES).map(([k, v]) => [k, v.label, v.c])]
+        .map(([k, l, c], i) => `<button type="button" class="rs-chip${i ? '' : ' is-on'}" data-th="${k}" aria-pressed="${!i}" style="--c:${c}"><i></i>${l}<sup>${counts[k] || 0}</sup></button>`).join('');
+
+      // cards
+      grid.innerHTML = P.map((p) => {
+        const th = THEMES[p.th];
+        const au = p.au.map((a) => a === ME ? `<b>${a}</b>` : esc(a)).join(', ');
+        return `<article class="rs-card${p.feature ? ' is-feature' : ''} is-pre" data-th="${p.th}" style="--c:${th.c}">
+          <div class="rs-top"><span class="rs-venue">${esc(p.venue)}</span><span class="rs-status">${p.status} · ${th.label}</span>${p.role ? `<span class="rs-role">${p.role}</span>` : ''}</div>
+          <h3 class="rs-title">${esc(p.t)}</h3>
+          <p class="rs-authors">${au}</p>
+          <p class="rs-sum">${esc(p.sum)}</p>
+          <p class="rs-result">${esc(p.res)}</p>
+          <div class="rs-links">${p.links.map(([l, u]) => `<a class="rs-link" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>
+        </article>`;
+      }).join('');
+      const cards = [...grid.children];
+
+      // staggered reveal + count-up when scrolled into view
+      const countUp = () => {
+        stats.querySelectorAll('[data-n]').forEach((el) => {
+          const n = +el.dataset.n, dec = n % 1 ? 1 : 0, t0 = performance.now(), D = reduced ? 0 : 1100;
+          const step = (now) => {
+            const k = D ? Math.min(1, (now - t0) / D) : 1, e = 1 - Math.pow(1 - k, 3);
+            el.textContent = (n * e).toFixed(dec) + el.dataset.u;
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((ents) => {
+          ents.forEach((en) => {
+            if (!en.isIntersecting) return;
+            io.unobserve(en.target);
+            if (en.target === stats) { countUp(); return; }
+            const i = cards.indexOf(en.target);
+            en.target.style.transitionDelay = `${(i % 3) * 90}ms`;
+            requestAnimationFrame(() => en.target.classList.remove('is-pre'));
+            setTimeout(() => { en.target.style.transitionDelay = ''; }, 900);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        cards.forEach((c) => io.observe(c)); io.observe(stats);
+      } else { cards.forEach((c) => c.classList.remove('is-pre')); countUp(); }
+
+      // filter with FLIP so the grid reflows smoothly
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('.rs-chip'); if (!b) return;
+        const th = b.dataset.th;
+        bar.querySelectorAll('.rs-chip').forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+        const first = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
+        cards.forEach((c) => {
+          c.classList.remove('is-pre');
+          c.classList.toggle('is-out', th !== 'all' && c.dataset.th !== th);
+          c.classList.toggle('is-feature', th === 'all' && P[cards.indexOf(c)].feature);
+        });
+        if (reduced) return;
+        cards.forEach((c, i) => {
+          if (c.classList.contains('is-out')) return;
+          const a = first.get(c), z = c.getBoundingClientRect();
+          const wasHidden = !a.width;
+          const anim = wasHidden
+            ? [{ opacity: 0, transform: 'translateY(16px) scale(.97)' }, { opacity: 1, transform: 'none' }]
+            : [{ transform: `translate(${a.left - z.left}px, ${a.top - z.top}px)` }, { transform: 'none' }];
+          c.animate(anim, { duration: 520, delay: wasHidden ? i * 25 : 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+        });
+      });
+
+      // cursor spotlight
+      grid.addEventListener('pointermove', (e) => {
+        const c = e.target.closest('.rs-card'); if (!c) return;
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', `${e.clientX - r.left}px`); c.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
     })();
   </script>
 
@@ -3195,6 +3491,7 @@
         intro: ["Hi, I'm <b>Aria</b> 👋 Scroll down to see my story.", "I scale AI products from <b>0 → 1</b>."],
         process: ["Psst, you can <b>drag the cards</b> ← →", "AdaL went <b>9× ARR</b> on my watch."],
         wheel: ["12 milestones! <b>Click a card</b> for the details.", "I'm idle-spinning the wheel for you ✨"],
+        research: ["I publish as <b>Zhan Shi</b>. Filter by theme ↑", "STAMP-R cut author re-ID F1 from <b>0.89 → 0.29</b>."],
         facts: ["CS <b>Ph.D.</b> at Santa Clara University 🎓", "<b>200K</b> builders in the AdaL community.",
                 "AdalFlow has <b>4K+ ★</b> on GitHub.", "Papers at <b>CAIS</b>, <b>PrivateNLP</b> &amp; <b>EdgeSP</b>.",
                 "Want the full story? Hit <b>Full Resume</b> ↗"],
@@ -3209,6 +3506,8 @@
         if (!st) return 'intro';
         const r = st.getBoundingClientRect(), H = innerHeight;
         if (r.top > H * 0.5) return 'intro';
+        const rs = document.getElementById('research');
+        if (rs && rs.getBoundingClientRect().top < H * 0.5) return 'research';
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, st.offsetHeight - H)));
         return p >= 0.47 ? 'wheel' : 'process';
       };
