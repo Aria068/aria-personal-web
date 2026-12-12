@@ -1059,6 +1059,52 @@
     }
 
 
+
+    /* ===== Milestone readout ===== */
+    .card-year { margin-left: .5em; padding-left: .5em; border-left: 1px solid rgba(31,36,48,.18); font-variant-numeric: tabular-nums; opacity: .7; }
+    .card.is-focus .card-face {
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.04);
+      box-shadow:
+        0 calc(var(--cw) * 0.1px) calc(var(--cw) * 0.24px) rgba(31, 36, 48, 0.26),
+        0 0 0 2px rgba(255,255,255,.95), 0 0 0 6px color-mix(in srgb, var(--fc, #fff) 45%, transparent);
+    }
+    .ms-hud {
+      position: absolute; z-index: 4; top: 15%; left: 0; right: 0; padding: 0 16px; text-align: center;
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    .ms-eyebrow { margin: 0; font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--sub); font-weight: 600; }
+    .ms-count { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 10px; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .ms-count #ms-i { font-size: clamp(30px, 3.4vw, 46px); font-weight: 600; letter-spacing: -0.03em; }
+    .ms-count i { font-style: normal; color: var(--accent-grey); font-size: 15px; }
+    .ms-year { margin-left: 6px; padding: 3px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.7); border: 1px solid var(--line); font-size: var(--fs-xs); font-weight: 600; color: var(--sub); }
+    .ms-year:empty { display: none; }
+    .ms-title { margin: 6px 0 0; height: 1.15em; overflow: hidden; font-size: clamp(30px, 4vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+    .ms-roll { display: inline-block; }
+    .ms-roll.is-out { animation: msout .22s var(--ease-out) forwards; }
+    .ms-roll.is-in { animation: msin .5s var(--ease-out); }
+    @keyframes msout { to { transform: translateY(-60%); opacity: 0; filter: blur(4px); } }
+    @keyframes msin { from { transform: translateY(60%); opacity: 0; filter: blur(4px); } }
+    .ms-title b { font-weight: 600; }
+    .ms-title #ms-name { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--accent-grey); font-size: 1.08em; }
+    .ms-sub { margin: 8px auto 0; max-width: 520px; font-size: 15px; color: var(--sub); min-height: 1.4em; transition: opacity .25s ease; }
+    .ms-dots { display: flex; justify-content: center; gap: 6px; margin-top: 16px; }
+    .ms-dot {
+      width: 8px; height: 8px; padding: 0; border: 0; border-radius: var(--r-pill); background: var(--c); opacity: .35; cursor: pointer;
+      transition: width .45s var(--ease-spring), opacity .25s ease;
+    }
+    .ms-dot:hover { opacity: .7; }
+    .ms-dot.is-on { width: 26px; opacity: 1; }
+    .ms-open {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; height: 38px; padding: 0 16px; border-radius: var(--r-pill);
+      background: var(--ink); color: var(--bg); border: 0; font: 500 var(--fs-sm)/1 var(--font-sans); box-shadow: var(--shadow-btn); cursor: pointer;
+      transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) ease;
+    }
+    .ms-open:hover { transform: translateY(-1px); box-shadow: var(--shadow-btn-hover); }
+    body.is-mobile .card-year { display: none; }
+    body.is-mobile .ms-hud { top: 12%; }
+    body.is-mobile .ms-title { font-size: 30px; }
+    body.is-mobile .ms-sub { font-size: 13.5px; padding: 0 12px; }
+    body.is-mobile .ms-dot { width: 6px; height: 6px; } body.is-mobile .ms-dot.is-on { width: 18px; }
     /* ===== Research section ===== */
     #research {
       position: relative; z-index: 3;
@@ -1749,6 +1795,16 @@
         <span>Scroll for more</span>
       </div>
 
+      <!-- MILESTONE READOUT: replaces the process header once the wheel forms -->
+      <div class="ms-hud" id="ms-hud" aria-live="polite">
+        <p class="ms-eyebrow">12 Milestones · newest first</p>
+        <div class="ms-count"><span id="ms-i">01</span><i>/ 12</i><span class="ms-year" id="ms-year">2026</span></div>
+        <h3 class="ms-title"><span class="ms-roll" id="ms-roll"><b id="ms-metric">9×</b> <span id="ms-name">ARR Growth</span></span></h3>
+        <p class="ms-sub" id="ms-sub">AdaL · 0→1 positioning · 5+ launches</p>
+        <div class="ms-dots" id="ms-dots" role="tablist" aria-label="Choose a milestone"></div>
+        <button class="ms-open" id="ms-open" type="button">Open details <span aria-hidden="true">↗</span></button>
+      </div>
+
       <!-- 12 PAINTERLY COASTAL ART CARDS × ARIA SHI MILESTONES (z 2) -->
       <div id="cards"></div>
 
@@ -2090,18 +2146,18 @@
 
       // 12 Museum-Grade Painterly Coastal Cards mapped 1:1 to Aria Shi's Milestones & Papers
       const ARIA_CARDS = [
-        { img: ASSETS.gridB, pos: '100% 100%', dot: 'var(--coral)', tag: 'AdaL · GTM',      metric: '9×',      title: 'ARR Growth',       sub: '0→1 positioning · 5+ launches',   tab: 'adal' },
-        { img: ASSETS.gridA, pos: '100% 0%',   dot: 'var(--coral)', tag: 'PLG Funnel',      metric: '40×',     title: 'Monthly Signups',  sub: '~40% first-request activation',   tab: 'adal' },
-        { img: ASSETS.gridA, pos: '0% 100%',   dot: 'var(--harbour-deep)', tag: 'Community',       metric: '200K',    title: 'Global Builders',  sub: '60+ events · ~21% ambassadors',   tab: 'events' },
-        { img: ASSETS.gridA, pos: '100% 100%', dot: 'var(--harbour-deep)', tag: 'Storytelling',    metric: '~1M',     title: 'Organic Views',    sub: '+1K★ GitHub stars in 2 mos',      tab: 'events' },
-        { img: ASSETS.gridB, pos: '0% 0%',     dot: 'var(--sage)', tag: 'Open Source',     metric: '4.2K★',   title: 'AdalFlow OSS',     sub: 'Auto-optimizing LLM library',     tab: 'autoflow' },
-        { img: ASSETS.gridB, pos: '100% 0%',   dot: 'var(--sage)', tag: 'Auto-GTM',        metric: '6×',      title: 'AI Agent Speed',   sub: 'Multi-agent content & outbound',  tab: 'autoflow' },
-        { img: ASSETS.gridC, pos: '100% 0%',   dot: 'var(--harbour-deep)', tag: 'Bootcamps',       metric: '30K',     title: 'AI Learners',      sub: '10+ agentic engineering cohorts', tab: 'events' },
-        { img: ASSETS.gridC, pos: '0% 0%',     dot: 'var(--violet)', tag: 'CAIS 2026',       metric: 'Paper 1', title: 'Textual Gradients',sub: 'Sampling-based momentum',         tab: 'papers' },
-        { img: ASSETS.gridB, pos: '0% 100%',   dot: 'var(--violet)', tag: 'PrivateNLP 26',   metric: 'STAMP-R', title: 'Privacy Rewrite',  sub: 'Memory-guided stylometry',        tab: 'papers' },
-        { img: ASSETS.gridA, pos: '0% 0%',     dot: 'var(--violet)', tag: 'EdgeSP · eBay',   metric: 'RL-LLM',  title: 'Synthetic Data',   sub: 'Privacy-preserving rewriting',    tab: 'papers' },
-        { img: ASSETS.gridC, pos: '0% 100%',   dot: 'var(--amber)', tag: 'Meta Growth',     metric: '+36%',    title: 'Marginal Rev',     sub: '2M users · +16% ROI · Spark ETL', tab: 'career' },
-        { img: ASSETS.gridC, pos: '100% 100%', dot: 'var(--amber)', tag: 'EZDealer & JD',   metric: '5× · 1M', title: 'ARR & AI DAU',     sub: '20+ dealers · ¥10M AI Lab sales', tab: 'career' },
+        { img: ASSETS.gridB, pos: '100% 100%', dot: 'var(--coral)',        org: 'AdaL',           year: '2026',    tag: 'AdaL · GTM',     metric: '9×',     title: 'ARR Growth',        sub: '0→1 positioning · 5+ launches',          tab: 'adal' },
+        { img: ASSETS.gridA, pos: '100% 0%',   dot: 'var(--coral)',        org: 'AdaL',           year: '2026',    tag: 'PLG Funnel',     metric: '40×',    title: 'Monthly Signups',   sub: '~40% first-request activation',          tab: 'adal' },
+        { img: ASSETS.gridA, pos: '0% 100%',   dot: 'var(--harbour-deep)', org: 'AdaL',           year: '2026',    tag: 'Community',      metric: '200K',   title: 'Global Builders',   sub: '60+ events · ~21% ambassadors',          tab: 'events' },
+        { img: ASSETS.gridB, pos: '100% 0%',   dot: 'var(--sage)',         org: 'AdaL',           year: '2026',    tag: 'AutoResearch',   metric: '4.4×',   title: 'More Experiments',  sub: '336 vs 76 runs vs Claude Code · A10',    tab: 'autoflow' },
+        { img: ASSETS.gridB, pos: '0% 0%',     dot: 'var(--sage)',         org: 'SylphAI',        year: '2024–26', tag: 'Open Source',    metric: '4.2K★',  title: 'AdalFlow OSS',      sub: 'Auto-optimizing LLM library',            tab: 'autoflow' },
+        { img: ASSETS.gridC, pos: '100% 0%',   dot: 'var(--harbour-deep)', org: 'AdaL',           year: '2026',    tag: 'Bootcamps',      metric: '30K',    title: 'AI Learners',       sub: '10+ agentic engineering cohorts',        tab: 'events' },
+        { img: ASSETS.gridC, pos: '0% 0%',     dot: 'var(--violet)',       org: 'Ph.D. · SCU',    year: '2025–26', tag: 'Research',       metric: '11',     title: 'Papers & Preprints', sub: '5 peer-reviewed · 4 first/co-first',    go: 'research' },
+        { img: ASSETS.gridB, pos: '0% 100%',   dot: 'var(--violet)',       org: 'PrivateNLP @ ACL', year: '2026',  tag: 'STAMP-R',        metric: '3×',     title: 'Harder to Re-ID',   sub: 'Author F1 0.89 → 0.29 · first author',   go: 'research' },
+        { img: ASSETS.gridA, pos: '0% 0%',     dot: 'var(--violet)',       org: 'eBay',           year: '2025',    tag: 'eBay Research',  metric: '67%',    title: 'Prod Adoption',     sub: 'RL-tuned LLM product descriptions',      tab: 'papers' },
+        { img: ASSETS.gridC, pos: '0% 100%',   dot: 'var(--amber)',        org: 'Meta',           year: '2022–24', tag: 'Meta Growth',    metric: '+36%',   title: 'Marginal Rev',      sub: '2M users · +16% ROI · Spark ETL',        tab: 'career' },
+        { img: ASSETS.gridC, pos: '100% 100%', dot: 'var(--amber)',        org: 'EZDealer',       year: '',        tag: 'EZDealer',       metric: '5×',     title: 'B2B ARR',           sub: '0→1 launch · 20+ dealerships',           tab: 'career' },
+        { img: ASSETS.gridA, pos: '100% 100%', dot: 'var(--amber)',        org: 'JD.COM AI Lab',  year: '2018–22', tag: 'JD.COM AI Lab',  metric: '+30%',   title: 'Rec CTR',           sub: '1M UGC DAU · +43% retention',            tab: 'career' },
       ];
 
       const cardsWrapEl = document.getElementById('cards');
@@ -2109,12 +2165,12 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'card';
-        btn.dataset.openDrawer = c.tab;
-        btn.setAttribute('aria-label', `${c.tag}: ${c.metric} ${c.title} — click to open full resume detail`);
+        if (c.go) btn.dataset.go = c.go; else btn.dataset.openDrawer = c.tab;
+        btn.setAttribute('aria-label', `${c.tag}${c.year ? ` (${c.year})` : ''}: ${c.metric} ${c.title}: ${c.go ? 'go to the research section' : 'open full resume detail'}`);
         btn.innerHTML = `
           <div class="card-face" style="background-image:url('${c.img}');background-position:${c.pos}">
             <div class="card-top">
-              <span class="card-tag"><span class="card-dot" style="--dot:${c.dot}"></span>${c.tag}</span>
+              <span class="card-tag"><span class="card-dot" style="--dot:${c.dot}"></span>${c.tag}${c.year ? `<span class="card-year">${c.year}</span>` : ''}</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <div class="card-plaque">
@@ -2814,12 +2870,12 @@
       function wheelPose(i, rotSlots) {
         const R = wheelRadius();
         const step = angularStepRad(R);
-        const mod = (((i + rotSlots) % 12) + 12) % 12;
-        const slot = mod - 5.5;
+        const mod = (((i + rotSlots + 6) % 12) + 12) % 12;
+        const slot = mod - 6;
         const rad = slot * step;
         const deg = (rad * 180) / Math.PI;
         const cx = W * 0.5;
-        const cy = H * (isMobile ? 0.76 : 0.82) + R;
+        const cy = H * (isMobile ? 0.72 : 0.75) + R;
         const x = cx + R * Math.sin(rad);
         const y = cy - R * Math.cos(rad);
         const op = Math.abs(deg) < 62 ? 1 : 0;
@@ -2967,6 +3023,51 @@
           e.stopPropagation();
         }
       }, true);
+      cardsWrapEl.addEventListener('click', (e) => {
+        const c = e.target.closest('.card[data-go]');
+        if (c) { e.preventDefault(); jumpTo(c.dataset.go); }
+      });
+      // ---- milestone readout (HUD) ----
+      const msHud = document.getElementById('ms-hud');
+      const msDots = document.getElementById('ms-dots');
+      const msRoll = document.getElementById('ms-roll');
+      let msFocus = -2, msTurnP = 0, msRollT = 0;
+      msDots.innerHTML = ARIA_CARDS.map((c, i) => `<button type="button" class="ms-dot" role="tab" style="--c:${c.dot}" aria-label="${c.tag}: ${c.metric} ${c.title}" data-i="${i}"></button>`).join('');
+      const dotEls = [...msDots.children];
+      function setFocus(f) {
+        if (f === msFocus) return;
+        const prev = msFocus; msFocus = f;
+        cardEls.forEach((el, i) => el.classList.toggle('is-focus', i === f));
+        if (f < 0) return;
+        cardEls[f].style.setProperty('--fc', ARIA_CARDS[f].dot);
+        dotEls.forEach((d, i) => { d.classList.toggle('is-on', i === f); d.setAttribute('aria-selected', i === f); });
+        const c = ARIA_CARDS[f];
+        const fill = () => {
+          document.getElementById('ms-i').textContent = String(f + 1).padStart(2, '0');
+          document.getElementById('ms-year').textContent = c.year;
+          document.getElementById('ms-metric').textContent = c.metric;
+          document.getElementById('ms-name').textContent = c.title;
+          document.getElementById('ms-sub').textContent = `${c.org} · ${c.sub}`;
+          msRoll.classList.remove('is-out'); void msRoll.offsetWidth; msRoll.classList.add('is-in');
+        };
+        if (prev < 0 || reducedMotion) { fill(); return; }
+        clearTimeout(msRollT);
+        msRoll.classList.remove('is-in'); msRoll.classList.add('is-out');
+        msRollT = setTimeout(fill, 200);
+      }
+      msDots.addEventListener('click', (e) => {
+        const d = e.target.closest('.ms-dot'); if (!d) return;
+        const i = +d.dataset.i;
+        // rotSlots = -3*turn + wheelOff, focus i  <=>  rotSlots ≡ -i (mod 12); take the nearest turn
+        const want = -i + 3 * msTurnP;
+        const k = Math.round((wheelOffTarget - want) / 12);
+        wheelOffTarget = Math.round(want + 12 * k);
+        lastCardInteract = performance.now();
+      });
+      document.getElementById('ms-open').addEventListener('click', () => {
+        if (msFocus >= 0) cardEls[msFocus].click();
+      });
+
       // Keyboard: arrow keys turn the fan / wheel when a card has focus
       // Wheel idles into a slow carousel; any card interaction pauses it
       let lastCardInteract = performance.now();
@@ -3124,6 +3225,13 @@
         heroScrollHintEl.style.opacity = introDone && window.scrollY < 40 ? '1' : '0';
         dragHintEl.style.opacity = storyT > 1.8 && p <= 0.01 && window.scrollY >= storyTop - H * 0.15 ? '1' : '0';
 
+        // Milestone readout takes over from the process header as the wheel forms
+        const hudK = clamp((p - 0.45) / 0.08, 0, 1);
+        msHud.style.opacity = hudK.toFixed(3);
+        msHud.style.visibility = hudK > 0.01 ? 'visible' : 'hidden';
+        msHud.style.pointerEvents = hudK > 0.5 ? 'auto' : 'none';
+        msHud.style.transform = `translateY(${((1 - hudK) * 18).toFixed(1)}px)`;
+
         // Process block visibility & one-time reveal
         if (window.scrollY < storyTop - H * 0.6) {
           processEl.classList.remove('is-visible');
@@ -3132,8 +3240,8 @@
           if (processRevealStart !== null) resetProcessReveal();
         } else {
           processEl.classList.add('is-visible');
-          processEl.style.opacity = '1';
-          processEl.style.pointerEvents = 'auto';
+          processEl.style.opacity = (1 - hudK).toFixed(3);
+          processEl.style.pointerEvents = hudK > 0.5 ? 'none' : 'auto';
           if (window.scrollY >= storyTop - H * 0.4) updateProcessReveal(t);
         }
 
@@ -3146,7 +3254,7 @@
           if (p >= 0.85 && !reducedMotion && !drawerOpen && now - lastCardInteract > 3500 && now - lastAutoTurn > 3200) {
             lastAutoTurn = now;
             if (pointerOnCard()) lastCardInteract = now;
-            else wheelOffTarget = Math.round(wheelOffTarget) + 1;
+            else wheelOffTarget = Math.round(wheelOffTarget) - 1;
           }
           if (p < 0.85) lastAutoTurn = now;
           wheelOff += (wheelOffTarget - wheelOff) * kOff;
@@ -3157,6 +3265,8 @@
 
         const wheelTurnP = eInOut(clamp((p - 0.55) / 0.30, 0, 1));
         const rotSlots = -3 * wheelTurnP + wheelOff;
+        msTurnP = wheelTurnP;
+        setFocus(p >= 0.4 ? ((-Math.round(rotSlots) % 12) + 12) % 12 : -1);
         let allCardsSettled = true;
         const cardsClickable = true;
 
