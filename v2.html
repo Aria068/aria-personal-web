@@ -1145,8 +1145,21 @@
       padding: 26px 28px 40px;
     }
     .drawer-panel { display: none; }
-    .drawer-panel.is-active { display: block; animation: pfade 0.28s ease both; }
-    @keyframes pfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .drawer-panel.is-active { display: block; }
+    /* Staggered entrance: each block of the active tab rises in turn */
+    .drawer-panel.is-active > * { animation: pfade 0.5s var(--ease-out) backwards; }
+    .drawer-panel.is-active > *:nth-child(2) { animation-delay: 0.05s; }
+    .drawer-panel.is-active > *:nth-child(3) { animation-delay: 0.10s; }
+    .drawer-panel.is-active > *:nth-child(4) { animation-delay: 0.15s; }
+    .drawer-panel.is-active > *:nth-child(5) { animation-delay: 0.20s; }
+    .drawer-panel.is-active > *:nth-child(n+6) { animation-delay: 0.25s; }
+    .drawer-panel.is-active .d-metric { animation: pfade 0.5s var(--ease-out) backwards; }
+    .drawer-panel.is-active .d-metric:nth-child(1) { animation-delay: 0.14s; }
+    .drawer-panel.is-active .d-metric:nth-child(2) { animation-delay: 0.20s; }
+    .drawer-panel.is-active .d-metric:nth-child(3) { animation-delay: 0.26s; }
+    .d-metric { transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) ease; }
+    .d-metric:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    @keyframes pfade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
     .d-eyebrow {
       margin: 0 0 8px;
@@ -2106,7 +2119,12 @@
 
       function setTab(name) {
         drawerTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.tab === name));
-        drawerPanels.forEach((p) => p.classList.toggle('is-active', p.dataset.tabPanel === name));
+        drawerPanels.forEach((p) => {
+          const on = p.dataset.tabPanel === name;
+          // Re-trigger the staggered entrance every time a panel is shown
+          if (on) { p.classList.remove('is-active'); void p.offsetWidth; }
+          p.classList.toggle('is-active', on);
+        });
         drawerBody.scrollTop = 0;
       }
       function openDrawer(tab = 'adal') {
