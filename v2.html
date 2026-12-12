@@ -234,6 +234,8 @@
       clip-path: inset(0 0 0 100% round var(--r-pill));
       transition: background var(--t-fast) ease, color 0.35s ease, transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) ease;
     }
+    .is-magnetic { transition-property: background, color, transform, box-shadow, border-color, translate; }
+    .nav-cta, .process-btn, .m-cta-pill { translate: 0 0; }
     .nav-cta:hover { background: var(--cta-hover); transform: translateY(-1px); box-shadow: var(--shadow-btn-hover); }
     .nav-cta svg {
       width: calc(16 * var(--n));
@@ -615,7 +617,24 @@
         0 calc(var(--cw) * 0.012px) calc(var(--cw) * 0.032px) rgba(31, 36, 48, 0.08),
         inset 0 0 0 1px rgba(255, 255, 255, 0.56),
         inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       transition: transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.34s ease;
+    }
+    /* Pointer-following glare (desktop tilt) */
+    .card-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0) 52%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .card.is-tilting .card-face::after { opacity: 1; }
+    .card.is-tilting .card-face {
+      transition: transform 0.14s ease-out, box-shadow 0.34s ease;
     }
     /* Diagonal porcelain specular sheen on hover */
     .card-face::before {
@@ -630,7 +649,7 @@
       z-index: 2;
     }
     .card:hover .card-face {
-      transform: translateY(-6px) scale(1.035);
+      transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.035);
       box-shadow:
         0 calc(var(--cw) * 0.09px) calc(var(--cw) * 0.22px) rgba(31, 36, 48, 0.24),
         0 calc(var(--cw) * 0.02px) calc(var(--cw) * 0.06px) rgba(31, 36, 48, 0.10),
@@ -2527,6 +2546,50 @@
 
       const curCardPoses = Array.from({ length: 12 }, (_, i) => fanPose(i));
 
+      // Desktop pointer effects: card tilt + glare, magnetic buttons, ribbon parallax
+      const pointerFx = finePointer && !reducedMotion;
+      let ptrX = 0, ptrY = 0, ptrEX = 0, ptrEY = 0;
+      if (pointerFx) {
+        window.addEventListener('pointermove', (e) => {
+          ptrX = e.clientX / W * 2 - 1;
+          ptrY = e.clientY / H * 2 - 1;
+        }, { passive: true });
+
+        let tiltCard = null;
+        const clearTilt = (card) => {
+          if (!card) return;
+          card.classList.remove('is-tilting');
+          card.style.removeProperty('--rx');
+          card.style.removeProperty('--ry');
+        };
+        cardsWrapEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse' || cardDrag.dragging) return;
+          const card = e.target.closest('.card');
+          if (card !== tiltCard) { clearTilt(tiltCard); tiltCard = card; }
+          if (!card) return;
+          const r = card.querySelector('.card-face').getBoundingClientRect();
+          const px = clamp((e.clientX - r.left) / r.width, 0, 1);
+          const py = clamp((e.clientY - r.top) / r.height, 0, 1);
+          card.classList.add('is-tilting');
+          card.style.setProperty('--rx', `${((0.5 - py) * 14).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${((px - 0.5) * 16).toFixed(2)}deg`);
+          card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+        });
+        cardsWrapEl.addEventListener('pointerleave', () => { clearTilt(tiltCard); tiltCard = null; });
+
+        document.querySelectorAll('.nav-cta, .process-btn, .m-cta-pill').forEach((btn) => {
+          btn.classList.add('is-magnetic');
+          btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            btn.style.translate = `${clamp(dx * 0.22, -7, 7).toFixed(1)}px ${clamp(dy * 0.32, -5, 5).toFixed(1)}px`;
+          });
+          btn.addEventListener('pointerleave', () => { btn.style.translate = '0 0'; });
+        });
+      }
+
       // Manual drag / swipe of the hero fan and the milestone wheel
       let fanOff = 0, fanOffTarget = 0, wheelOff = 0, wheelOffTarget = 0;
       let lastStoryP = 0;
@@ -2690,7 +2753,11 @@
           else introRibbonEl.pause();
         }
         if (ribbonVisible) {
-          introRibbonEl.style.transform = `translate3d(-50%, calc(-50% + ${(window.scrollY * 0.35).toFixed(1)}px), 0)`;
+          const kp = 1 - Math.pow(1 - 0.05, dt / 16.67);
+          ptrEX += (ptrX - ptrEX) * kp;
+          ptrEY += (ptrY - ptrEY) * kp;
+          const rx = -ptrEX * 22, ry = -ptrEY * 14 + window.scrollY * 0.35;
+          introRibbonEl.style.transform = `translate3d(calc(-50% + ${rx.toFixed(1)}px), calc(-50% + ${ry.toFixed(1)}px), 0) rotate(${(ptrEX * 1.6).toFixed(2)}deg)`;
         }
         if (manifestoStartT === null && (reducedMotion || introDone || t > 4.2)) manifestoStartT = t;
         if (storyStartT === null && (reducedMotion || window.scrollY >= storyTop - H * 0.5)) storyStartT = t;
