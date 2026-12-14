@@ -1199,7 +1199,7 @@
     .rs-bib.is-done { background: var(--sage); border-color: var(--sage); color: #fff; border-style: solid; }
 
     .rs-oss-h { margin: clamp(48px, 7vh, 72px) 0 16px; font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--sub); font-weight: 600; }
-    .rs-oss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .rs-oss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .rs-oss a {
       display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 18px; text-decoration: none; color: var(--ink);
       background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);
@@ -1893,6 +1893,7 @@
 
       <p class="rs-oss-h">Open source &amp; releases</p>
       <div class="rs-oss">
+        <a href="https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr+author%3AAria068" target="_blank" rel="noopener"><em>BENCHMARK · MATRAIX · NOV 2026</em><b>Personal Agents' Last Exam</b><span>Three multimodal environments for the open personal-agent benchmark: CutRoom (video review &amp; release), ReelPulse (creator community) and LookBoard (moodboard shopping). Agents read images over MCP and must respect licenses, consent and budgets. CutRoom and ReelPulse are plan-approved.</span></a>
         <a href="https://github.com/SylphAI-Inc/AdalFlow" target="_blank" rel="noopener"><em>FRAMEWORK · GITHUB</em><b>AdalFlow · 4.2K★</b><span>Library for building and auto-optimizing LLM workflows; TSGD-M is integrated and evaluated on it.</span></a>
         <a href="https://github.com/SylphAI-Inc/autoresearch-adal" target="_blank" rel="noopener"><em>BENCHMARK · ADAL</em><b>AutoResearch-AdaL</b><span>Autonomous ML research agents on an A10 for 49 h: 334 vs 76 experiments and lower val bits-per-byte (1.105 vs 1.154) than Claude Code.</span></a>
         <a href="https://github.com/SylphAI-Inc/atskills" target="_blank" rel="noopener"><em>OPEN SPEC · ADAL CLI</em><b>@skills protocol</b><span>On-demand skill retrieval across 56K+ indexed skills, without stuffing every skill into the system prompt.</span></a>
@@ -3870,9 +3871,12 @@
           vec2 p = vec2(uv.x, v * u_aspect);
           float headW = 1.0 - smoothstep(0.30, 0.50, v);
           // face parallax: inner features shift a little more than the hair outline -> fake 3D turn
-          float faceW = 1.0 - smoothstep(0.10, 0.20, length((uv - vec2(0.47, 0.25)) * vec2(1.0, 2.1)));
-          p.x += (u_look.x * 0.020 * headW + u_look.x * 0.012 * faceW);
-          p.y += (u_look.y * 0.010 * headW + u_look.y * 0.010 * faceW) * u_aspect;
+          // wide, gentle falloff so the shift spreads over the whole face instead of tearing a ring around it
+          float fd = length((uv - vec2(0.47, 0.25)) * vec2(1.0, 1.5));
+          float faceW = 1.0 - smoothstep(0.0, 0.34, fd);
+          faceW = faceW * faceW * (3.0 - 2.0 * faceW);
+          p.x += u_look.x * (0.018 * headW + 0.0045 * faceW);
+          p.y += u_look.y * (0.008 * headW + 0.0025 * faceW) * u_aspect;
           vec2 piv = vec2(0.5, 0.37 * u_aspect);
           float a = u_tilt * headW; float c = cos(a), s = sin(a);
           p = piv + mat2(c, s, -s, c) * (p - piv);
