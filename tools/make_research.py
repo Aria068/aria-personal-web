@@ -57,6 +57,52 @@ rsub(r'<p id="hero-meta">.*?</p>',
      '<p id="hero-meta">\n        <strong>CS Ph.D. Researcher</strong> · Santa Clara University · '
      '<strong>Self-evolving agents</strong> · Private text · 11 papers as <strong>Zhan Shi</strong>\n      </p>')
 
+# venue badges for accepted / published work, under the hero line (fade in with it)
+VENUES = [  # (mark, venue, year, paper, colour, link)
+    ('ACL', 'PrivateNLP @ ACL', '2026', 'STAMP-R', 'var(--coral)', 'https://aclanthology.org/2026.privatenlp-main.4/'),
+    ('ACM', 'CAIS', '2026', 'TSGD-M', 'var(--violet)', 'https://doi.org/10.1145/3786335.3813168'),
+    ('PST', 'PST', '2026', 'Semantic Quantization', 'var(--harbour-deep)', 'https://arxiv.org/abs/2609.22149'),
+    ('WSDM', 'WSDM Workshop', '2026', 'S-LLMR', 'var(--amber)', 'https://arxiv.org/abs/2512.21526'),
+    ('S&amp;P', 'IEEE S&amp;P', '2026', 'Poster: STAMP', 'var(--coral)',
+     'https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final104.pdf'),
+    ('SEC', 'EdgeSP @ ACM/IEEE SEC', '2025', 'RL Rewriter', 'var(--violet)', 'https://doi.org/10.1145/3769102.3774433'),
+]
+BADGES = ''.join(
+    f'<a class="hv" style="--c:{c}" href="{u}" target="_blank" rel="noopener" title="{n} {y}: {t}">'
+    f'<i>{m}</i><b>{n}</b><span>{y}</span></a>' for m, n, y, t, c, u in VENUES)
+sub('11 papers as <strong>Zhan Shi</strong>\n      </p>',
+    '11 papers as <strong>Zhan Shi</strong>\n        <span class="hv-row" aria-label="Accepted and published at">'
+    + BADGES + '</span>\n      </p>')
+# #hero is pointer-events:none and the line fades by inline opacity: only take clicks while it is visible
+sub('</body>', """  <script>
+    (() => {
+      const meta = document.getElementById('hero-meta'), row = meta && meta.querySelector('.hv-row');
+      if (!row) return;
+      const sync = () => { row.style.pointerEvents = +getComputedStyle(meta).opacity > 0.5 ? 'auto' : 'none'; };
+      new MutationObserver(sync).observe(meta, { attributes: true, attributeFilter: ['style'] });
+      sync();
+    })();
+  </script>
+</body>""")
+sub('</style>', """    /* research edition: venue badges under the hero line */
+    .hv-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px auto 0; max-width: 1200px; pointer-events: none; }
+    .hv { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 5px; border-radius: 999px;
+      background: rgba(255,255,255,.62); border: 1px solid rgba(0,0,0,.06); color: var(--ink); text-decoration: none;
+      font-size: 12.5px; line-height: 1; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .hv:hover, .hv:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .hv i { font-style: normal; font-weight: 700; font-size: 10.5px; letter-spacing: .02em; color: #fff;
+      background: var(--c); border-radius: 999px; padding: 4px 7px; }
+    .hv b { font-weight: 600; }
+    .hv span { color: var(--sub); font-variant-numeric: tabular-nums; }
+    @media (max-width: 700px) {
+      .hv-row { gap: 6px; margin-top: 10px; }
+      .hv { font-size: 11px; padding: 3px 8px 3px 3px; gap: 5px; }
+      .hv i { font-size: 9.5px; padding: 3px 6px; }
+      .hv span { display: none; }
+    }
+  </style>""")
+
 # ---- manifesto ----------------------------------------------------------
 sub("row1.append(makeWordEl('Scaling', true), makeWordEl('AI', false));",
     "row1.append(makeWordEl('Teaching', true), makeWordEl('agents', false));")
