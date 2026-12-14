@@ -1273,6 +1273,40 @@
     .rs-tip small { display: block; opacity: .65; margin-top: 2px; }
     .rs-card.is-flash { animation: rsflash 1.4s var(--ease-out); }
     @keyframes rsflash { 0%, 30% { box-shadow: 0 0 0 3px var(--c), var(--shadow-md); } 100% { box-shadow: var(--shadow-sm); } }
+    /* ---- Living results: hands-on panels built only from published numbers ---- */
+    .rs-labs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .rs-lab {
+      position: relative; margin: 0; padding: 20px 20px 16px; border-radius: 28px; display: flex; flex-direction: column; gap: 10px;
+      background: radial-gradient(70% 60% at 90% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%), rgba(255,255,255,.55);
+      border: 1px solid var(--glass-border); box-shadow: var(--shadow-sm);
+    }
+    .rs-lab-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .rs-lab-eb { font-size: var(--fs-micro); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--c); font-weight: 650; }
+    .rs-lab h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+    .rs-lab-ask { margin: 0; font-size: var(--fs-sm); color: var(--sub); line-height: 1.45; min-height: 2.9em; }
+    .rs-lab-ask b { color: var(--ink); font-weight: 600; }
+    .rs-lab-stage { position: relative; height: clamp(240px, 30vh, 300px); border-radius: 18px; background: rgba(255,255,255,.62); border: 1px solid var(--line); overflow: hidden; }
+    .rs-lab-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+    #lab-stamp canvas { cursor: crosshair; }
+    #lab-ar canvas { cursor: ew-resize; }
+    .rs-lab-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rs-lab-btn {
+      appearance: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--r-pill);
+      padding: 6px 13px; font: inherit; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    }
+    .rs-lab-btn:hover { border-color: var(--c); }
+    .rs-lab-btn.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .rs-lab-btn.is-go { background: var(--c); color: #fff; border-color: var(--c); }
+    .rs-lab-sp { flex: 1; }
+    .rs-lab-read { display: flex; gap: 18px; flex-wrap: wrap; }
+    .rs-lab-read div { display: flex; flex-direction: column; }
+    .rs-lab-read b { font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .rs-lab-read span { font-size: var(--fs-micro); color: var(--sub); }
+    .rs-lab-read .is-c b { color: var(--c); }
+    .rs-lab-src { margin: 2px 0 0; font-size: var(--fs-micro); color: var(--accent-grey); line-height: 1.45; }
+    .rs-lab-src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .rs-lab input[type=range] { flex: 1; min-width: 120px; accent-color: var(--c); }
+    @media (max-width: 900px) { .rs-labs { grid-template-columns: 1fr; } }
     .rs-card.is-linked { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
     @media (hover: hover) and (pointer: fine) {
       .rs-card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ly, 0px)); }
@@ -1827,6 +1861,32 @@
         <div class="rs-map-key"><span><i></i>Peer-reviewed</span><span><i class="is-ring"></i>Preprint / review</span><span>— shared co-authors</span></div>
         <canvas id="rs-map-canvas" aria-label="Timeline map of papers by theme; lines join papers with shared co-authors"></canvas>
         <div class="rs-tip" id="rs-tip"></div>
+      </div>
+      <p class="rs-oss-h">Try the results · built from the papers' own numbers</p>
+      <div class="rs-labs">
+        <figure class="rs-lab" id="lab-stamp" style="--c: var(--coral)">
+          <div class="rs-lab-top"><span class="rs-lab-eb">STAMP-R · PrivateNLP @ ACL 2026</span>
+            <div class="rs-lab-row" role="group" aria-label="Dataset"><button type="button" class="rs-lab-btn is-on" data-ds="0">Yelp</button><button type="button" class="rs-lab-btn" data-ds="1">Twitter</button><button type="button" class="rs-lab-btn" data-ds="2">IMDb</button></div></div>
+          <h3>After rewriting, can an attacker still tell who wrote it?</h3>
+          <p class="rs-lab-ask" id="stamp-ask"><b>Guess first:</b> tap the chart where you think STAMP-R lands. Further right means harder to re-identify; higher means more useful text.</p>
+          <div class="rs-lab-stage"><canvas id="stamp-canvas" aria-label="Privacy versus utility of text rewriting methods"></canvas></div>
+          <div class="rs-lab-row">
+            <div class="rs-lab-read"><div class="is-c"><b id="stamp-f1">0.89</b><span>Author-ID F1 ↓</span></div><div><b id="stamp-ut">0.92</b><span>Utility F1 ↑</span></div></div>
+            <span class="rs-lab-sp"></span><button type="button" class="rs-lab-btn is-go" id="stamp-go">Reveal STAMP-R</button>
+          </div>
+          <p class="rs-lab-src">Data: Table 1 of <a href="https://aclanthology.org/2026.privatenlp-main.4/" target="_blank" rel="noopener">the paper</a>. Privacy is the attacker's author-ID macro-F1; utility is downstream sentiment macro-F1.</p>
+        </figure>
+        <figure class="rs-lab" id="lab-ar" style="--c: var(--harbour-deep)">
+          <div class="rs-lab-top"><span class="rs-lab-eb">AutoResearch-AdaL · A10, 49 h</span></div>
+          <h3>Two agents, one GPU, two days. Who keeps experimenting?</h3>
+          <p class="rs-lab-ask" id="ar-ask">Every dot is one real training run from the logs. Drag across the chart to replay it.</p>
+          <div class="rs-lab-stage"><canvas id="ar-canvas" aria-label="Validation bits-per-byte of every experiment run by AdaL and Claude Code"></canvas></div>
+          <div class="rs-lab-row">
+            <div class="rs-lab-read"><div class="is-c"><b id="ar-a">0 · —</b><span>AdaL runs · best BPB</span></div><div><b id="ar-c">0 · —</b><span>Claude Code runs · best BPB</span></div></div>
+            <span class="rs-lab-sp"></span><button type="button" class="rs-lab-btn is-go" id="ar-go">Replay</button>
+          </div>
+          <p class="rs-lab-src">Data: <a href="https://github.com/SylphAI-Inc/autoresearch-adal" target="_blank" rel="noopener">results-a10-*.tsv</a>, x = experiment number, y = validation bits-per-byte (lower is better). The AdaL log holds 334 runs; the README's 336 counts two blank lines.</p>
+        </figure>
       </div>
       <div class="rs-filters" id="rs-filters" role="toolbar" aria-label="Filter research by theme"></div>
       <div class="rs-grid" id="rs-grid"></div>
@@ -4040,6 +4100,213 @@
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
       };
       requestAnimationFrame(frame);
+    })();
+  </script>
+  <script>
+    // ---- Living results: two hands-on panels, every number from the papers / logs ----
+    (() => {
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cssv = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+      const INK = cssv('--ink') || '#1F2430', SUB = cssv('--sub') || '#5B5A62';
+      const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+      // canvas helper: DPR-capped backing store, draws only while on screen and asked to
+      function stage(canvas, draw) {
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, raf = 0, vis = false;
+        const fit = () => {
+          const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+          W = r.width; H = r.height; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
+          ctx.setTransform(d, 0, 0, d, 0, 0); kick();
+        };
+        const loop = (now) => { raf = 0; if (!vis || !W) return; ctx.clearRect(0, 0, W, H); if (draw(ctx, W, H, now / 1000)) raf = requestAnimationFrame(loop); };
+        const kick = () => { if (vis && !raf) raf = requestAnimationFrame(loop); };
+        new ResizeObserver(fit).observe(canvas);
+        const api = { kick, onShow: null, get W() { return W; }, get H() { return H; } };
+        new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis) { api.onShow && api.onShow(); kick(); } }, { threshold: 0.35 }).observe(canvas);
+        return api;
+      }
+      // greedy label placement: try right, left, above, below; skip spots that hit placed boxes
+      function placeLabels(ctx, items, W, H, minX = 2) {
+        const boxes = items.map((it) => ({ x: it.x - it.r - 2, y: it.y - it.r - 2, w: 2 * it.r + 4, h: 2 * it.r + 4 }));
+        const hit = (b) => boxes.some((o) => b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y);
+        items.forEach((it) => {
+          if (!it.label) return;
+          ctx.font = it.font; const w = ctx.measureText(it.label).width, h = 13, g = it.r + 5;
+          const c = [[it.x + g, it.y - h / 2], [it.x - g - w, it.y - h / 2], [it.x - w / 2, it.y - g - h], [it.x - w / 2, it.y + g]];
+          let pick = c.find(([x, y]) => x > minX && x + w < W - 2 && y > 2 && y + h < H - 2 && !hit({ x, y, w, h })) || c[0];
+          boxes.push({ x: pick[0], y: pick[1], w, h }); it.lx = pick[0]; it.ly = pick[1] + h / 2;
+        });
+      }
+
+      // ===== STAMP-R: privacy–utility plane (Table 1: author-ID F1 ↓, sentiment F1 ↑) =====
+      const T1 = [ // [method, Yelp F1, Yelp U, Twitter F1, Twitter U, IMDb F1, IMDb U]
+        ['Original text', .8915, .9240, .9142, .8850, .8672, .9120],
+        ['Presidio', .8041, .8571, .8925, .8227, .8237, .8341],
+        ['StyleMix', .5837, .7792, .4970, .8130, .6025, .8020],
+        ['DIPPER', .6737, .7227, .5274, .6962, .6812, .7614],
+        ['DP-MLM', .6640, .7231, .6027, .7500, .4695, .7583],
+        ['TAROT-PPO', .5149, .8051, .6412, .7912, .8889, .7754],
+        ['TAROT-DPO', .3074, .7715, .5500, .7635, .3474, .5714],
+        ['STAMP-R', .2917, .8085, .3107, .8137, .3519, .8192],
+      ];
+      const DS_NOTE = [
+        'the lowest attacker F1 of every method, and the best utility of any rewriter.',
+        'the lowest attacker F1 of every method, and the best utility of any rewriter.',
+        'the second-lowest F1, 0.005 behind TAROT-DPO, which pays for it with utility 0.57; STAMP-R keeps the best utility.',
+      ];
+      const scv = document.getElementById('stamp-canvas');
+      if (scv) {
+        const CORAL = cssv('--coral') || '#E07A5F';
+        const ask = document.getElementById('stamp-ask'), askHTML = ask.innerHTML;
+        const f1El = document.getElementById('stamp-f1'), utEl = document.getElementById('stamp-ut'), go = document.getElementById('stamp-go');
+        let ds = 0, guess = null, revealAt = -1, nowS = 0;
+        const pts = T1.map((r) => ({ name: r[0], f: r[1], u: r[2], tf: r[1], tu: r[2] }));
+        const PAD = { l: 40, r: 14, t: 14, b: 34 };
+        const X = (f, W) => PAD.l + (1 - f) / 0.8 * (W - PAD.l - PAD.r);       // F1 1.0 (left) → 0.2 (right)
+        const Y = (u, H) => PAD.t + (1 - u) / 0.5 * (H - PAD.t - PAD.b);       // utility 1.0 (top) → 0.5
+        const invX = (x, W) => 1 - (x - PAD.l) / (W - PAD.l - PAD.r) * 0.8;
+        const invY = (y, H) => 1 - (y - PAD.t) / (H - PAD.t - PAD.b) * 0.5;
+        const ST = pts[pts.length - 1], OR = pts[0];
+        const revealK = () => revealAt < 0 ? 0 : reduced ? 1 : ease((nowS - revealAt) / 1.3);
+        const setRead = () => {
+          const k = revealK();
+          f1El.textContent = (OR.tf + (ST.tf - OR.tf) * k).toFixed(2);
+          utEl.textContent = (OR.tu + (ST.tu - OR.tu) * k).toFixed(2);
+        };
+        const finishText = () => {
+          const g = guess ? ` You guessed F1 ${guess.f.toFixed(2)}.` : '';
+          ask.innerHTML = `<b>STAMP-R:</b> author-ID F1 <b>${OR.tf.toFixed(2)} → ${ST.tf.toFixed(2)}</b>, ${DS_NOTE[ds]}${g}`;
+        };
+        const st = stage(scv, (ctx, W, H, t) => {
+          nowS = t; let moving = false;
+          pts.forEach((p) => { const df = p.tf - p.f, du = p.tu - p.u; if (Math.abs(df) + Math.abs(du) > 1e-4) moving = true; const a = reduced ? 1 : 0.14; p.f += df * a; p.u += du * a; });
+          // better corner
+          const g0 = ctx.createRadialGradient(W, PAD.t, 0, W, PAD.t, W * 0.55);
+          g0.addColorStop(0, 'rgba(224,122,95,.10)'); g0.addColorStop(1, 'rgba(224,122,95,0)'); ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = 'rgba(31,36,48,.07)'; ctx.lineWidth = 1; ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = SUB;
+          for (let f = 1; f >= 0.2 - 1e-9; f -= 0.2) { const x = Math.round(X(f, W)) + .5; ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, H - PAD.b); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText(f.toFixed(1), x, H - PAD.b + 13); }
+          for (let u = 0.5; u <= 1 + 1e-9; u += 0.1) { const y = Math.round(Y(u, H)) + .5; ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(u.toFixed(1), PAD.l - 6, y + 3.5); }
+          ctx.textAlign = 'center'; ctx.fillText('Attacker author-ID F1  ·  harder to re-identify →', (PAD.l + W - PAD.r) / 2, H - 6);
+          ctx.save(); ctx.translate(11, (PAD.t + H - PAD.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Utility ↑', 0, 0); ctx.restore();
+          ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(224,122,95,.85)'; ctx.fillText('better', W - PAD.r - 6, PAD.t + 12);
+
+          const k = revealK();
+          const items = [];
+          pts.forEach((p, i) => {
+            if (p === ST) return;
+            const x = X(p.f, W), y = Y(p.u, H);
+            ctx.beginPath(); ctx.arc(x, y, i ? 4.5 : 6, 0, Math.PI * 2);
+            if (i) { ctx.fillStyle = 'rgba(91,90,98,.55)'; ctx.fill(); } else { ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
+            items.push({ x, y, r: i ? 4.5 : 6, label: p.name, font: (i ? '' : '600 ') + '11px system-ui, sans-serif', col: i ? SUB : INK });
+          });
+          // guess
+          if (guess) {
+            const gx = X(guess.f, W), gy = Y(guess.u, H);
+            ctx.setLineDash([3, 3]); ctx.lineWidth = 1.6; ctx.strokeStyle = CORAL; ctx.beginPath(); ctx.arc(gx, gy, 9, 0, Math.PI * 2); ctx.stroke();
+            if (k >= 1) { ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(X(ST.f, W), Y(ST.u, H)); ctx.stroke(); }
+            ctx.setLineDash([]);
+            items.push({ x: gx, y: gy, r: 9, label: 'your guess', font: 'italic 11px system-ui, sans-serif', col: CORAL });
+          }
+          // STAMP-R travels from the original text to where the rewrite lands
+          if (k > 0) {
+            const ox = X(OR.f, W), oy = Y(OR.u, H), sx = X(ST.f, W), sy = Y(ST.u, H);
+            const cx = (ox + sx) / 2, cy = Math.min(oy, sy) - 40;
+            const at = (q) => [(1 - q) * (1 - q) * ox + 2 * (1 - q) * q * cx + q * q * sx, (1 - q) * (1 - q) * oy + 2 * (1 - q) * q * cy + q * q * sy];
+            ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(224,122,95,.55)'; ctx.beginPath();
+            for (let q = 0; q <= k + 1e-6; q += 0.02) { const [x, y] = at(Math.min(q, k)); q ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+            ctx.stroke();
+            const [x, y] = at(k);
+            const halo = ctx.createRadialGradient(x, y, 0, x, y, 26); halo.addColorStop(0, 'rgba(224,122,95,.35)'); halo.addColorStop(1, 'rgba(224,122,95,0)');
+            ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = CORAL; ctx.beginPath(); ctx.arc(x, y, 7.5, 0, Math.PI * 2); ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+            if (k >= 1) items.unshift({ x, y, r: 9, label: 'STAMP-R', font: '700 12px system-ui, sans-serif', col: CORAL });
+          }
+          placeLabels(ctx, items, W, H, PAD.l + 2);
+          items.forEach((it) => { if (!it.label) return; ctx.font = it.font; ctx.fillStyle = it.col; ctx.textAlign = 'left'; ctx.fillText(it.label, it.lx, it.ly + 4); });
+          setRead();
+          if (revealAt >= 0 && k >= 1 && !ask.dataset.done) { ask.dataset.done = 1; finishText(); }
+          return moving || (revealAt >= 0 && k < 1);
+        });
+        const reveal = () => { revealAt = nowS || performance.now() / 1000; delete ask.dataset.done; go.textContent = 'Guess again'; go.classList.remove('is-go'); st.kick(); };
+        const reset = () => { guess = null; revealAt = -1; ask.innerHTML = askHTML; delete ask.dataset.done; go.textContent = 'Reveal STAMP-R'; go.classList.add('is-go'); st.kick(); };
+        go.addEventListener('click', () => (revealAt >= 0 ? reset() : reveal()));
+        scv.addEventListener('click', (e) => {
+          if (revealAt >= 0) return;
+          const r = scv.getBoundingClientRect();
+          guess = { f: Math.min(1, Math.max(0.2, invX(e.clientX - r.left, r.width))), u: Math.min(1, Math.max(0.5, invY(e.clientY - r.top, r.height))) };
+          st.kick(); setTimeout(reveal, reduced ? 0 : 380);
+        });
+        document.querySelectorAll('#lab-stamp [data-ds]').forEach((b) => b.addEventListener('click', () => {
+          ds = +b.dataset.ds;
+          document.querySelectorAll('#lab-stamp [data-ds]').forEach((o) => { o.classList.toggle('is-on', o === b); o.setAttribute('aria-pressed', o === b); });
+          pts.forEach((p, i) => { p.tf = T1[i][1 + ds * 2]; p.tu = T1[i][2 + ds * 2]; });
+          if (revealAt >= 0) { guess = null; finishText(); }
+          st.kick();
+        }));
+      }
+
+      // ===== AutoResearch-AdaL: replay of every logged A10 run (val_bpb, lower is better) =====
+      const AR = {"adal":{"v":[1.3226,0.0,1.5478,1.2005,1.2076,1.1989,1.196,1.1947,1.1982,1.1978,0.0,1.2004,1.197,1.1982,1.2367,1.1703,1.1643,1.1647,1.1603,1.1382,0.0,1.1578,1.1438,1.1414,1.2628,1.1451,1.1426,1.1371,1.1406,1.1371,1.1436,1.1399,1.1392,1.1299,1.1284,1.1292,1.128,1.1377,1.1294,1.1282,1.1785,1.1311,1.1282,1.1393,1.1248,1.1331,1.1297,1.188,1.1261,1.1374,1.2085,1.1349,1.1479,1.1228,1.1221,1.1221,1.1262,1.1231,1.1224,1.1237,1.126,1.123,1.1229,1.1445,1.1268,1.1291,1.1193,1.1169,1.1163,1.1154,1.1155,1.1221,1.1203,1.1161,1.1155,1.1181,1.1159,1.1162,1.1198,1.1142,1.1137,1.1151,1.1145,1.115,1.115,1.1126,1.1138,1.1128,1.1753,1.1137,1.1142,1.114,1.1129,1.1181,1.1118,1.1144,1.1179,1.1126,1.1184,1.1135,1.1138,1.1148,1.1125,1.1127,1.1119,1.1128,1.112,1.1134,1.1115,1.111,1.113,1.1128,1.1108,1.1109,1.1107,1.112,1.1102,1.1104,1.1104,1.1096,1.11,1.1099,1.1097,1.1105,1.111,1.1097,1.1097,0.0,1.1094,1.1095,1.1097,1.1096,1.1111,1.1097,1.1081,1.1115,1.1076,1.1077,1.1077,1.1077,1.1077,1.1114,1.1073,1.1071,1.1069,1.1069,1.107,1.1068,1.1067,1.1068,1.1073,1.1065,1.1068,1.1066,1.1075,1.1082,1.1069,1.1066,1.1066,1.1068,1.1068,1.1062,1.1056,1.1055,1.1056,1.1058,1.1055,1.1053,1.1055,1.1053,1.1053,1.1054,1.1058,1.1053,1.1055,1.1053,1.1054,1.1055,1.1053,1.1052,1.1051,1.1051,1.1052,1.1051,1.1052,1.1052,1.1052,1.1053,1.1052,1.1052,1.1053,1.105,1.1052,1.1052,1.1051,1.1052,1.1052,1.1052,1.1052,1.1056,1.1053,1.1052,1.1052,1.1053,1.1051,1.1057,1.1054,1.1054,1.1054,1.1051,1.1053,1.1053,1.1054,1.1134,1.105,1.1052,1.1051,1.1051,1.1052,1.105,1.1053,1.1053,1.1084,1.1052,1.1054,1.1052,1.1052,1.105,1.1051,1.1051,1.1053,1.105,1.1053,1.1049,1.1053,1.1054,1.1053,1.1053,1.1051,1.1052,1.1051,1.1051,1.1051,1.105,1.1049,1.1053,1.105,1.105,1.105,1.1051,1.1051,1.1049,1.105,1.1051,1.1051,1.1051,1.1049,1.1051,1.1052,1.1052,1.1053,1.105,1.1051,1.1052,1.1049,1.1051,1.1051,1.1049,1.1051,1.1052,1.1051,1.105,1.1052,1.1052,1.1052,1.1053,1.105,1.105,1.105,1.1053,1.105,1.1052,1.1049,1.1049,1.1053,1.1053,1.1052,1.1051,1.105,1.1051,1.1052,1.1053,1.1053,1.105,1.1052,1.1052,1.1051,1.1054,1.105,1.1061,1.1055,1.1053,1.105,1.1051,1.1051,1.1051,1.1052,1.1053,1.1053,1.1051,1.1053,1.1053,1.1051,1.1051,1.1049,1.1052,1.1053,1.1051,1.1048,1.105,1.105,1.1052,1.1051,1.105,1.1051,1.1051,1.1052,1.1054,1.1053,1.1052,1.1051,1.1053,1.1055,1.1051],"s":"kcdkdkkkddcddddkkdkkcddddddkdkdddkkdkdddddddkddddddddkkdddddddddddkkkkdddddddddkkddddkddddddddkdddddddkdddddkkddkdkdkddkdddddddckdddddkdkdddddkkkddkkddkdddddddddkkkdddkdddddkddddkkkddddddddddkddddddddddddddddddddddkddddddddddddkdddddkddddddddddkddddddkddddkdddddddkddddddkddddddddddddddddddddddddddddddddddddddddddddddkddddddddddddddd"},"claude":{"v":[1.3241,0.0,1.4929,1.2777,1.2639,1.2638,1.1983,1.2193,1.2159,1.1991,1.2032,1.1988,1.2139,1.1725,1.1633,1.167,1.1768,1.1719,1.1895,1.1638,1.1689,1.1935,1.1732,1.1701,1.2003,1.1733,1.1718,1.1569,1.169,1.1565,1.16,1.1552,1.1622,1.1547,1.1545,1.2238,1.1627,1.154,1.1608,1.1634,1.1548,1.1607,1.1547,1.1587,1.1609,1.1581,1.1572,1.1606,1.1687,1.1554,1.2194,1.1563,1.1551,1.1642,1.1542,1.2082,1.1551,1.1624,1.1653,1.1749,1.1562,1.1562,1.1686,1.1539,1.1595,1.1664,1.1626,1.1561,1.1552,1.1542,1.1605,1.1621,1.1696,1.1546,1.1573,1.1551],"s":"kcdkkkkddddddkkddddddddddddkdkdkdkkddkdddddddddddddddddddddddddkdddddddddddd"}};
+      const acv = document.getElementById('ar-canvas');
+      if (acv) {
+        const HB = cssv('--harbour-deep') || '#5B92B4', GREY = '#9A9096';
+        const runs = [AR.adal, AR.claude].map((a) => {
+          let best = Infinity; const bestAt = [];
+          a.v.forEach((v, i) => { if (a.s[i] === 'k' && v > 0) best = Math.min(best, v); bestAt.push(best); });
+          return { v: a.v, s: a.s, bestAt, n: a.v.length };
+        });
+        const N = runs[0].n, Y0 = 1.09, Y1 = 1.36, PAD = { l: 40, r: 14, t: 14, b: 26 };
+        const ask = document.getElementById('ar-ask'), aEl = document.getElementById('ar-a'), cEl = document.getElementById('ar-c'), go = document.getElementById('ar-go');
+        let tRun = 0, playFrom = -1, playing = false, nowS = 0, started = false;
+        const DUR = 7.5;
+        const X = (i, W) => PAD.l + i / (N - 1) * (W - PAD.l - PAD.r);
+        const Y = (v, H) => PAD.t + (Y1 - Math.min(Y1, Math.max(Y0, v))) / (Y1 - Y0) * (H - PAD.t - PAD.b);
+        const fmt = (r, n) => { const m = Math.min(r.n, n); const b = m ? r.bestAt[m - 1] : Infinity; return `${m} · ${isFinite(b) ? b.toFixed(4) : '—'}`; };
+        const st = stage(acv, (ctx, W, H, t) => {
+          nowS = t;
+          if (playing) { tRun = reduced ? N : Math.min(N, ease((t - playFrom) / DUR) * N); if (tRun >= N) playing = false; }
+          ctx.strokeStyle = 'rgba(31,36,48,.07)'; ctx.lineWidth = 1; ctx.font = '10.5px system-ui, sans-serif'; ctx.fillStyle = SUB;
+          for (let v = 1.10; v <= 1.35 + 1e-9; v += 0.05) { const y = Math.round(Y(v, H)) + .5; ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(v.toFixed(2), PAD.l - 6, y + 3.5); }
+          ctx.textAlign = 'center';
+          for (let i = 0; i <= 300; i += 100) ctx.fillText(i ? `#${i}` : '#1', X(i, W), H - 8);
+          const n = Math.floor(tRun);
+          runs.slice().reverse().forEach((r, ri) => {
+            const col = ri ? HB : GREY, m = Math.min(r.n, n);
+            for (let i = 0; i < m; i++) {
+              const v = r.v[i], s = r.s[i], x = X(i, W);
+              if (s === 'c' || !(v > 0)) { const y = H - PAD.b - 4; ctx.strokeStyle = col; ctx.globalAlpha = .6; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(x - 2.5, y - 2.5); ctx.lineTo(x + 2.5, y + 2.5); ctx.moveTo(x + 2.5, y - 2.5); ctx.lineTo(x - 2.5, y + 2.5); ctx.stroke(); continue; }
+              const y = Y(v, H);
+              ctx.globalAlpha = s === 'k' ? 0.95 : 0.22; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, s === 'k' ? 2.8 : 2, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            if (m) {
+              ctx.strokeStyle = col; ctx.lineWidth = ri ? 2.4 : 2; ctx.beginPath();
+              for (let i = 0; i < m; i++) { const b = r.bestAt[i]; if (!isFinite(b)) continue; const x = X(i, W), y = Y(b, H); i && isFinite(r.bestAt[i - 1]) ? (ctx.lineTo(x, Y(r.bestAt[i - 1], H)), ctx.lineTo(x, y)) : ctx.moveTo(x, y); }
+              ctx.lineTo(X(m - 1, W), Y(r.bestAt[m - 1], H)); ctx.stroke();
+              const ex = X(m - 1, W), ey = Y(r.bestAt[m - 1], H);
+              ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ex, ey, 4, 0, Math.PI * 2); ctx.fill();
+              ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = ex > W * 0.7 ? 'right' : 'left';
+              const lab = ri ? `AdaL ${r.bestAt[m - 1].toFixed(4)}` : (n >= r.n ? `Claude Code stopped at run ${r.n}` : `Claude Code ${r.bestAt[m - 1].toFixed(4)}`);
+              ctx.fillText(lab, ex + (ex > W * 0.7 ? -8 : 8), ey + (ri ? 16 : -9));
+            }
+          });
+          if (n < N) { const x = Math.round(X(Math.max(0, tRun - 1), W)) + .5; ctx.strokeStyle = 'rgba(31,36,48,.25)'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, H - PAD.b); ctx.stroke(); ctx.setLineDash([]); }
+          aEl.textContent = fmt(runs[0], n); cEl.textContent = fmt(runs[1], n);
+          if (n >= N && !ask.dataset.done) { ask.dataset.done = 1; ask.innerHTML = `AdaL ran <b>${runs[0].n}</b> experiments to Claude Code's <b>${runs[1].n}</b>, and reached <b>${runs[0].bestAt[N - 1].toFixed(4)}</b> BPB vs ${runs[1].bestAt[runs[1].n - 1].toFixed(4)}. Drag to replay any moment.`; }
+          if (n < N) delete ask.dataset.done;
+          return playing;
+        });
+        const play = () => { playFrom = nowS || performance.now() / 1000; playing = true; st.kick(); };
+        st.onShow = () => { if (!started) { started = true; play(); } };
+        go.addEventListener('click', play);
+        let drag = false;
+        const scrub = (e) => { const r = acv.getBoundingClientRect(); playing = false; tRun = Math.max(1, Math.min(N, ((e.clientX - r.left - PAD.l) / (r.width - PAD.l - PAD.r)) * (N - 1) + 1)); st.kick(); };
+        acv.addEventListener('pointerdown', (e) => { drag = true; started = true; scrub(e); });
+        addEventListener('pointermove', (e) => { if (drag) scrub(e); });
+        addEventListener('pointerup', () => { drag = false; });
+        addEventListener('pointercancel', () => { drag = false; });
+      }
     })();
   </script>
 </body>
