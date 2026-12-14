@@ -58,18 +58,23 @@ rsub(r'<p id="hero-meta">.*?</p>',
      '<strong>Self-evolving agents</strong> · Private text · 11 papers as <strong>Zhan Shi</strong>\n      </p>')
 
 # venue badges for accepted / published work, under the hero line (fade in with it)
-VENUES = [  # (mark, venue, year, paper, colour, link)
-    ('ACL', 'PrivateNLP @ ACL', '2026', 'STAMP-R', 'var(--coral)', 'https://aclanthology.org/2026.privatenlp-main.4/'),
-    ('ACM', 'CAIS', '2026', 'TSGD-M', 'var(--violet)', 'https://doi.org/10.1145/3786335.3813168'),
-    ('PST', 'PST', '2026', 'Semantic Quantization', 'var(--harbour-deep)', 'https://arxiv.org/abs/2609.22149'),
-    ('WSDM', 'WSDM Workshop', '2026', 'S-LLMR', 'var(--amber)', 'https://arxiv.org/abs/2512.21526'),
-    ('S&amp;P', 'IEEE S&amp;P', '2026', 'Poster: STAMP', 'var(--coral)',
+# Logos: ACL, ACM (CAIS; WSDM is an ACM conference) and IEEE from Wikimedia Commons / ACL Anthology,
+# PST from pstnet.ca (white artwork, so it sits on a dark chip). SEC has no logo: its sponsors' marks.
+VENUES = [  # (logos, venue, year, paper, link)
+    (['acl.svg'], 'PrivateNLP @ ACL', '2026', 'STAMP-R', 'https://aclanthology.org/2026.privatenlp-main.4/'),
+    (['acm.svg'], 'CAIS', '2026', 'TSGD-M', 'https://doi.org/10.1145/3786335.3813168'),
+    (['pst.png'], 'PST', '2026', 'Semantic Quantization', 'https://arxiv.org/abs/2609.22149'),
+    (['acm.svg'], 'WSDM Workshop', '2026', 'S-LLMR', 'https://arxiv.org/abs/2512.21526'),
+    (['ieee.svg'], 'S&amp;P Symposium', '2026', 'Poster: STAMP',
      'https://www.ieee-security.org/TC/SP2026/downloads/posters/sp2026posters-final104.pdf'),
-    ('SEC', 'EdgeSP @ ACM/IEEE SEC', '2025', 'RL Rewriter', 'var(--violet)', 'https://doi.org/10.1145/3769102.3774433'),
+    (['acm.svg', 'ieee.svg'], 'EdgeSP @ SEC', '2025', 'RL Rewriter', 'https://doi.org/10.1145/3769102.3774433'),
 ]
+def logo(f):
+    cls = 'hv-l is-dark' if f == 'pst.png' else 'hv-l is-' + f.split('.')[0]
+    return f'<img class="{cls}" src="./assets/venues/{f}" alt="" width="40" height="18" decoding="async">'
 BADGES = ''.join(
-    f'<a class="hv" style="--c:{c}" href="{u}" target="_blank" rel="noopener" title="{n} {y}: {t}">'
-    f'<i>{m}</i><b>{n}</b><span>{y}</span></a>' for m, n, y, t, c, u in VENUES)
+    f'<a class="hv" href="{u}" target="_blank" rel="noopener" title="{n} {y}: {t}">'
+    f'<i>{"".join(logo(f) for f in ls)}</i><b>{n}</b><span>{y}</span></a>' for ls, n, y, t, u in VENUES)
 sub('11 papers as <strong>Zhan Shi</strong>\n      </p>',
     '11 papers as <strong>Zhan Shi</strong>\n        <span class="hv-row" aria-label="Accepted and published at">'
     + BADGES + '</span>\n      </p>')
@@ -86,19 +91,22 @@ sub('</body>', """  <script>
 </body>""")
 sub('</style>', """    /* research edition: venue badges under the hero line */
     .hv-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px auto 0; max-width: 1200px; pointer-events: none; }
-    .hv { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 5px; border-radius: 999px;
+    .hv { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 8px; border-radius: 999px;
       background: rgba(255,255,255,.62); border: 1px solid rgba(0,0,0,.06); color: var(--ink); text-decoration: none;
       font-size: 12.5px; line-height: 1; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
     .hv:hover, .hv:focus-visible { transform: translateY(-2px); background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-    .hv i { font-style: normal; font-weight: 700; font-size: 10.5px; letter-spacing: .02em; color: #fff;
-      background: var(--c); border-radius: 999px; padding: 4px 7px; }
+    .hv i { display: inline-flex; align-items: center; gap: 4px; height: 22px; }
+    .hv-l { height: 18px; width: auto; display: block; }
+    .hv-l.is-acl { height: 14px; margin-left: 4px; }
+    .hv-l.is-ieee { height: 15px; }
+    .hv-l.is-dark { height: 22px; padding: 3px 7px; border-radius: 999px; background: #1c2733; box-sizing: border-box; }
     .hv b { font-weight: 600; }
     .hv span { color: var(--sub); font-variant-numeric: tabular-nums; }
     @media (max-width: 700px) {
       .hv-row { gap: 6px; margin-top: 10px; }
       .hv { font-size: 11px; padding: 3px 8px 3px 3px; gap: 5px; }
-      .hv i { font-size: 9.5px; padding: 3px 6px; }
+      .hv i { height: 18px; } .hv-l { height: 15px; } .hv-l.is-acl { height: 12px; } .hv-l.is-ieee { height: 12px; } .hv-l.is-dark { height: 18px; padding: 2px 6px; }
       .hv span { display: none; }
     }
   </style>""")
